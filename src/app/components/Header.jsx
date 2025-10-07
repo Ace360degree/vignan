@@ -10,7 +10,7 @@ export default function Header() {
 
   return (
     <header className="bg-gradient-to-r from-[#021B3A] to-[#032C52] text-white shadow-md">
-      <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+      <div className="max-w-[86rem] mx-auto px-6 py-3 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center space-x-2">
           <Image

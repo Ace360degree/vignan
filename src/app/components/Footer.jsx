@@ -4,7 +4,7 @@ import Link from "next/link";
 export default function Footer() {
   return (
     <footer className="bg-[#021B3A] text-gray-300 pt-12 pb-6 px-6 md:px-12">
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-[85rem] mx-auto">
         {/* === Top CTA Section === */}
         <section className="relative w-full bg-[#021B3A]">
           {/* Background Image */}
