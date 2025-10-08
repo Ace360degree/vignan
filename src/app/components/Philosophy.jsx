@@ -1,0 +1,50 @@
+import React from "react";
+import Image from "next/image";
+
+const Philosophy = () => {
+  return (
+    <section className="bg-[#02101c] text-white py-24 px-6 md:px-12">
+      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-24">
+        {/* 🖼️ Left Image */}
+        <div className="relative w-full md:w-1/2 flex justify-center">
+          <div className="relative rounded-xl border border-[#1e5b8c] p-2">
+            <div className="overflow-hidden rounded-lg">
+              <Image
+                src="/images/philosophy.png" // Replace with your actual image path
+                alt="Precision Engineering"
+                width={600}
+                height={400}
+                className="rounded-lg object-cover"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* 📝 Right Text Content */}
+        <div className="w-full md:w-1/2 text-center md:text-left">
+          <p className="text-[#F7C948] uppercase text-xs font-semibold mb-4 tracking-widest">
+            Philosophy We Believe
+          </p>
+
+          <h2 className="text-3xl md:text-4xl font-bold mb-6 leading-snug">
+            <span className="text-white">
+              “Engineering precision is<br/> not just our goal, it’s our<br/>
+              responsibility.”
+            </span>
+          </h2>
+
+          <p className="text-gray-300 mb-8 leading-relaxed">
+            We partner with our clients to simplify operations,<br/> enhance
+            productivity, and prepare their factories<br/> for the future.
+          </p>
+
+          <button className="theme-btn uppercase tracking-wider text-xs">
+            See Our Approach
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Philosophy;

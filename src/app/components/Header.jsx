@@ -47,10 +47,7 @@ export default function Header() {
         {/* Desktop Button */}
         <Link
           href="/request-demo"
-          className="text-white font-semibold text-sm px-6 py-2 rounded-full
-             bg-[linear-gradient(90deg,#2974B3_0%,#68ADCE_63%,#97D0DA_82%,#FFB07B_100%)]
-             shadow-md transition-all duration-200
-             hover:opacity-90 hover:scale-105 active:scale-95"
+          className="theme-btn"
         >
           REQUEST A DEMO!
         </Link>

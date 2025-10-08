@@ -1,9 +1,13 @@
 import Image from "next/image";
 import Hero from "./components/Hero";
+import WhoWeAre from "./components/WhoWeAre";
+import Philosophy from "./components/Philosophy";
+import ExploreProducts from "./components/ExploreProducts";
+import StatsBar from "./components/StatsBar";
 
 export default function Home() {
   return (
-    <div className="w-screen">
+    <div className="w-screen overflow-x-hidden">
       <Hero
         title="Precision in"
         highlight="Motion Control."
@@ -11,6 +15,10 @@ export default function Home() {
         mainImage="/images/SG101 Model img 1.png"
         secondaryImage="/images/Rectangle 60.png"
       />
+      <WhoWeAre/>
+      <Philosophy/>
+      <ExploreProducts/>
+      <StatsBar/>
     </div>
   );
 }

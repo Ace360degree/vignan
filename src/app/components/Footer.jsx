@@ -31,9 +31,7 @@ export default function Footer() {
 
               <Link
                 href="/contact"
-                className="inline-block text-white font-semibold text-xs md:text-sm px-6 py-2 rounded-full
-              bg-[linear-gradient(90deg,#2974B3_0%,#68ADCE_63%,#97D0DA_82%,#FFB07B_100%)]
-              shadow-md transition-all duration-300 hover:opacity-90 hover:scale-105 active:scale-95"
+                className="theme-btn"
               >
                 REQUEST PRODUCT CONSULTATION!
               </Link>
