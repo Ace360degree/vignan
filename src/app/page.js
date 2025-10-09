@@ -4,6 +4,10 @@ import WhoWeAre from "./components/WhoWeAre";
 import Philosophy from "./components/Philosophy";
 import ExploreProducts from "./components/ExploreProducts";
 import StatsBar from "./components/StatsBar";
+import ExpoGallery from "./components/ExpoGallery";
+import IndustriesSection from "./components/IndustriesSection";
+import WhyVignan from "./components/WhyVignan";
+import BlogsInsights from "./components/BlogsInsights";
 
 export default function Home() {
   return (
@@ -19,6 +23,10 @@ export default function Home() {
       <Philosophy/>
       <ExploreProducts/>
       <StatsBar/>
+      <ExpoGallery/>
+      <IndustriesSection/>
+      {/* <WhyVignan/> */}
+      {/* <BlogsInsights/> */}
     </div>
   );
 }

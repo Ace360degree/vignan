@@ -4,7 +4,7 @@ const WhoWeAre = () => {
   return (
     <section className="relative bg-[#02101c] pb-20 z-20 -mt-34 flex justify-center px-6">
       {/* Outer Card */}
-      <div className="w-full max-w-7xl font-outfit bg-gradient-to-b from-[#8ED3E3] to-[#09243D] rounded-lg shadow-lg text-center py-12 px-6 md:px-12 text-white">
+      <div className="w-full fade-in-up max-w-7xl font-outfit bg-gradient-to-b from-[#8ED3E3] to-[#09243D] rounded-lg shadow-lg text-center py-12 px-6 md:px-12 text-white">
         <p className="uppercase tracking-wider text-sm font-semibold mb-3 text-gray-200">
           Who We Are
         </p>

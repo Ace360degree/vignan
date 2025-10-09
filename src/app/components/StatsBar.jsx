@@ -49,7 +49,7 @@ export default function StatsBar() {
   ];
 
   return (
-    <section className="w-full">
+    <section className="w-full ">
       {/* full-bleed gradient wrapper */}
       <div
         ref={ref}
@@ -60,7 +60,7 @@ export default function StatsBar() {
         "
       >
         {/* inner container adds the side padding you want */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="max-w-7xl fade-in-up mx-auto px-4 sm:px-6 lg:px-10">
           <div
             className="
               grid grid-cols-1 md:grid-cols-5

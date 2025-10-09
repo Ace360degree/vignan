@@ -5,7 +5,7 @@ const ExploreProducts = () => {
   return (
     <section className="bg-[#07172c] text-white py-24 ">
       {/* 👇 left ~64% / right ~36% */}
-      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[64%_36%] gap-12 items-start px-6 md:px-8">
+      <div className="max-w-6xl mx-auto fade-in-up grid grid-cols-1 lg:grid-cols-[64%_36%] gap-12 items-start px-6 md:px-8">
         {/* LEFT (wider) */}
         <div className="min-w-0 space-y-10">
           <div className="bg-white rounded-xl p-4 px-8 shadow-lg">

@@ -10,7 +10,7 @@ const Hero = () => {
   return (
     <div className="Hero">
       <div className="background w-screen overflow-hidden box-border bg-gradient-to-b from-[#07172c] to-[#09253d]">
-        <div className="relative w-full h-[calc(100vh-20vh)] overflow-hidden">
+        <div className="relative fade-in-up w-full h-[calc(100vh-20vh)] overflow-hidden">
           <Swiper
             modules={[Autoplay, Pagination]}
             slidesPerView={1}

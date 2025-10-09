@@ -4,7 +4,7 @@ import Image from "next/image";
 const Philosophy = () => {
   return (
     <section className="bg-[#02101c] text-white py-24 px-6 md:px-12">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-24">
+      <div className="max-w-6xl fade-in-up mx-auto flex flex-col md:flex-row items-center gap-24">
         {/* 🖼️ Left Image */}
         <div className="relative w-full md:w-1/2 flex justify-center">
           <div className="relative rounded-xl border border-[#1e5b8c] p-2">
