@@ -28,14 +28,16 @@ const Philosophy = () => {
 
           <h2 className="text-3xl md:text-4xl font-bold mb-6 leading-snug">
             <span className="text-white">
-              “Engineering precision is<br/> not just our goal, it’s our<br/>
+              “Engineering precision is<br /> not just our goal, it’s our<br />
               responsibility.”
             </span>
           </h2>
 
           <p className="text-gray-300 mb-8 leading-relaxed">
-            We partner with our clients to simplify operations,<br/> enhance
-            productivity, and prepare their factories<br/> for the future.
+            For over three decades, Vignan Electronics has championed engineering excellence.
+            We believe great automation is built on accuracy, consistency, and deep domain experience.
+
+            Each solution we create is designed to reduce downtime, deliver long-term consistency, and support<br/> sustainable manufacturing.
           </p>
 
           <button className="theme-btn uppercase tracking-wider text-xs">

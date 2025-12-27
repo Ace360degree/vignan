@@ -36,7 +36,7 @@ export default function BlogsInsights() {
           {blogs.map((blog, index) => (
             <div
               key={index}
-              className="bg-[#0b1e31] hover:scale-104 rounded-lg overflow-hidden shadow-lg hover:shadow-blue-900/40 transition duration-300 flex flex-col"
+              className={`bg-[#0b1e31] hover:scale-104 rounded-lg overflow-hidden shadow-lg hover:shadow-blue-900/40 transition duration-300 flex flex-col ${index > 0 ? "hidden md:flex" : "flex"}`}
             >
               {/* Image */}
               <div className="relative w-full aspect-[4/3]">

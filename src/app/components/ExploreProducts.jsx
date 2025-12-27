@@ -4,11 +4,11 @@ import Image from "next/image";
 const ExploreProducts = () => {
   return (
     <section className="bg-[#07172c] text-white py-24 ">
-      {/* 👇 left ~64% / right ~36% */}
-      <div className="max-w-6xl mx-auto fade-in-up grid grid-cols-1 lg:grid-cols-[64%_36%] gap-12 items-start px-6 md:px-8">
+      {/* 👇 left ~50% / right ~50% */}
+      <div className="max-w-[85rem] mx-auto fade-in-up grid grid-cols-1 lg:grid-cols-[50%_50%] gap-8 items-start px-6 md:px-8">
         {/* LEFT (wider) */}
         <div className="min-w-0 space-y-10">
-          <div className="bg-white rounded-xl p-4 px-8 shadow-lg">
+          <div className="bg-white rounded-xl p-4 px-8 shadow-lg w-full">
             <Image
               src="/images/products.png"
               alt="Product Showcase"
@@ -25,7 +25,7 @@ const ExploreProducts = () => {
             </p>
             <h2 className="text-3xl md:text-4xl font-bold">Explore Products</h2>
             <p className="text-gray-300 max-w-2xl lg:max-w-none mt-3 leading-relaxed">
-              Discover our advanced range of HMIs, controllers, and customized<br/>
+              Discover our advanced range of HMIs, controllers, and customized<br />
               automation systems engineered for motion-intensive industries.
             </p>
             <button className="theme-btn uppercase tracking-widest text-xs mt-6">
@@ -34,53 +34,124 @@ const ExploreProducts = () => {
           </div>
         </div>
 
-        {/* RIGHT (slimmer) */}
-        <div className="min-w-0 space-y-8 h-full flex flex-col justify-center gap-4">
-          <div className="relative rounded-xl p-6 bg-[#8ED3E3] text-[#07172c] shadow-md">
-            <button className="absolute group top-4 right-4 rounded-full p-4 bg-[#0d273f] text-white border border-white/20">
-              <svg className="transition-transform duration-200 group-hover:scale-130" width="30" height="30" viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M7 17L17 7M17 7H9M17 7V15"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </button>
-            <div className="flex flex-col gap-10">
-              <h3 className="text-xl font-semibold">
-                Injection Molding Machine
-                <br /> HMIs
+        {/* RIGHT (cards grid) */}
+        <div className="min-w-0 h-full flex items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+            {/* Electronic Driver Cards & I/O Modules - Mobile: 1st, Desktop: 4th */}
+            <div className="relative rounded-xl p-6 bg-[#d7b264] text-[#07172c] shadow-md order-1 md:order-4">
+              <button className="absolute group top-4 right-4 rounded-full p-3 bg-[#0d273f] text-white border border-white/20">
+                <svg
+                  className="transition-transform duration-200 group-hover:scale-110"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                >
+                  <path
+                    d="M7 17L17 7M17 7H9M17 7V15"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
+              <h3 className="text-lg md:text-xl font-semibold mb-3">
+                Electronic Driver Cards
+                <br />
+                &amp; I/O Modules
               </h3>
-              <p className="mt-2 text-sm leading-relaxed">
-                Our HMIs for injection molding machines provide intuitive
-                control, precise motion management, and reliable operation to
-                maximize productivity while ensuring consistent product quality.
+              <p className="mt-1 text-sm leading-relaxed">
+                Analogue and digital electrohydraulic driver cards engineered for
+                precise open/closed-loop valve control and robust field I/O.
               </p>
             </div>
-          </div>
 
-          <div className="relative rounded-xl p-6 bg-[#D7B264] text-[#07172c] shadow-md">
-            <button className="absolute group top-4 right-4 rounded-full p-4 bg-[#0d273f] text-white border border-white/20 ">
-              <svg className="transition-transform duration-200 group-hover:scale-130" width="30" height="30" viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M7 17L17 7M17 7H9M17 7V15"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </button>
-            <div className="flex flex-col gap-10">
-              <h3 className="text-xl font-semibold">
-                Blow Molding Machine<br/> HMIs
+            {/* Other Automation Solutions - Mobile: 2nd, Desktop: 2nd */}
+            <div className="relative rounded-xl p-6 bg-[#8ed3e3] text-[#07172c] shadow-md order-2 md:order-2">
+              <button className="absolute group top-4 right-4 rounded-full p-3 bg-[#0d273f] text-white border border-white/20">
+                <svg
+                  className="transition-transform duration-200 group-hover:scale-110"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                >
+                  <path
+                    d="M7 17L17 7M17 7H9M17 7V15"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
+              <h3 className="text-lg md:text-xl font-semibold mb-3">
+                Other Automation
+                <br />
+                Solutions
               </h3>
-              <p className="mt-2 text-sm leading-relaxed">
-                Designed to support efficient blow molding operations, our HMIs
-                ensure accurate parison control, consistent wall thickness, and
-                smooth process monitoring for enhanced productivity.
+              <p className="mt-1 text-sm leading-relaxed">
+                Specialised controllers and modules for packaging, CNC machines,
+                diamond tools, and industrial automation software.
+              </p>
+            </div>
+
+            {/* Injection Molding HMIs - Mobile: 3rd, Desktop: 1st */}
+            <div className="relative rounded-xl p-6 bg-[#d7b264] text-[#07172c] shadow-md order-3 md:order-1">
+              <button className="absolute group top-4 right-4 rounded-full p-3 bg-[#0d273f] text-white border border-white/20">
+                <svg
+                  className="transition-transform duration-200 group-hover:scale-110"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                >
+                  <path
+                    d="M7 17L17 7M17 7H9M17 7V15"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
+              <h3 className="text-lg md:text-xl font-semibold mb-3">
+                Injection Molding
+                <br />
+                Machine HMIs
+              </h3>
+              <p className="mt-1 text-sm leading-relaxed">
+                High-performance HMIs &amp; controllers designed for toggle and
+                direct-locking injection molding machines up to 2000T.
+              </p>
+            </div>
+
+            {/* Retrofit Solutions - Mobile: 4th, Desktop: 3rd */}
+            <div className="relative rounded-xl p-6 bg-[#8ed3e3] text-[#07172c] shadow-md order-4 md:order-3">
+              <button className="absolute group top-4 right-4 rounded-full p-3 bg-[#0d273f] text-white border border-white/20">
+                <svg
+                  className="transition-transform duration-200 group-hover:scale-110"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                >
+                  <path
+                    d="M7 17L17 7M17 7H9M17 7V15"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
+              <h3 className="text-lg md:text-xl font-semibold mb-3">
+                Retrofit Solutions
+              </h3>
+              <p className="mt-1 text-sm leading-relaxed">
+                Upgrade legacy machines with modern PLCs, intuitive HMIs, and
+                production-ready automation without full system replacement.
               </p>
             </div>
           </div>

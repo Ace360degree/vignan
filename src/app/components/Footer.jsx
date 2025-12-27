@@ -1,16 +1,38 @@
+"use client"; // Make sure this is a client-side component
+import { usePathname } from "next/navigation"; // Use for server-side navigation
 import Image from "next/image";
 import Link from "next/link";
+import { MapPin, Mail, Phone } from "lucide-react";
 
 export default function Footer() {
+  const pathname = usePathname(); // This works for server-side rendering and path access
+
+  const getCtaText = () => {
+    switch (pathname) {
+      case "/Solutions":
+        return "Have a topic you'd like us to cover or need specific guidance?";
+      case "/Products":
+        return "Looking for the right HMI for your machine? Our team is here to guide you.";
+      case "/Contact":
+        return "Prefer a direct conversation? Call us now to discuss your requirements.";
+      case "/IndustriesWeServe":
+        return "Interested in learning how Vignan can enhance your industry operations with precision automation?";
+      case "/":
+        return "Looking for the right HMI for your machine? Our team is here to guide you.";
+      default:
+        return "Looking for the right HMI for your machine? Our team is here to guide you.";
+    }
+  };
+
   return (
-    <footer className="bg-[#021B3A] text-gray-300 pt-12 pb-6 px-6 md:px-12">
-      <div className="max-w-[85rem] fade-in-up mx-auto">
+    <footer className="bg-[#021B3A] font-outfit text-gray-300 pt-12 pb-6">
+      <div className="max-w-[85rem] fade-in-up mx-auto px-6 md:px-12">
         {/* === Top CTA Section === */}
-        <section className="relative w-full bg-[#021B3A]">
+        <section className="relative w-full bg-[#021B3A] overflow-hidden">
           {/* Background Image */}
           <div className="absolute inset-0">
             <Image
-              src="/background.png" // <-- replace with your background image path
+              src="/background.png"
               alt="Team working background"
               fill
               priority
@@ -19,19 +41,18 @@ export default function Footer() {
           </div>
 
           {/* Overlay Content */}
-          <div className="relative max-w-6xl mx-auto px-6 md:px-12 py-16 flex justify-center md:justify-start">
-            <div className="bg-[#032C52] bg-opacity-90 p-8 md:p-10 rounded-xl shadow-lg max-w-xl">
-              <h2 className="text-white text-3xl font-semibold mb-3">
+          <div className="relative max-w-6xl mx-auto px-4 sm:px-6 md:px-12 py-16 flex justify-center md:justify-start">
+            <div className="bg-[#032C52] bg-opacity-90 p-6 sm:p-8 md:p-10 rounded-xl shadow-lg w-full max-w-xl text-center md:text-left">
+              <h2 className="text-white text-2xl sm:text-3xl font-semibold mb-3">
                 Connect With Us
               </h2>
-              <p className="text-gray-300 text-sm md:text-base mb-6">
-                Looking for the right HMI for your machine? Our team is here to
-                guide you.
+              <p className="text-gray-300 text-sm sm:text-base mb-6 leading-relaxed">
+                {getCtaText()}
               </p>
 
               <Link
                 href="/contact"
-                className="theme-btn"
+                className="theme-btn w-full sm:w-auto text-sm sm:text-base px-6 py-3 sm:px-8 sm:py-4 text-center block sm:inline-block whitespace-normal break-words"
               >
                 REQUEST PRODUCT CONSULTATION!
               </Link>
@@ -55,25 +76,41 @@ export default function Footer() {
               Precision motion control solutions trusted by machine builders and
               OEMs globally.
             </p>
-            <div className="flex space-x-4 text-lg">
+            <div className="flex space-x-2 text-lg">
               <Link href="#" aria-label="LinkedIn">
-                <i className="fab fa-linkedin"></i>
+                <img
+                  src="/images/linkedin.png"
+                  alt="LinkedIn"
+                  className="w-8 h-8 cursor-pointer"
+                />
               </Link>
               <Link href="#" aria-label="Instagram">
-                <i className="fab fa-instagram"></i>
+                <img
+                  src="/images/instagram.png"
+                  alt="Instagram"
+                  className="w-8 h-8 cursor-pointer"
+                />
               </Link>
               <Link href="#" aria-label="Facebook">
-                <i className="fab fa-facebook"></i>
+                <img
+                  src="/images/facebook.png"
+                  alt="Facebook"
+                  className="w-8 h-8 cursor-pointer"
+                />
               </Link>
               <Link href="#" aria-label="YouTube">
-                <i className="fab fa-youtube"></i>
+                <img
+                  src="/images/youtube.png"
+                  alt="YouTube"
+                  className="w-8 h-8 cursor-pointer"
+                />
               </Link>
             </div>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-white font-semibold mb-3">Quick Links</h4>
+            <h4 className="text-[#8ED3E3] text-lg font-medium mb-3">Quick Links</h4>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link href="/about" className="hover:text-yellow-400">
@@ -110,7 +147,7 @@ export default function Footer() {
 
           {/* Resources */}
           <div>
-            <h4 className="text-white font-semibold mb-3">Resources</h4>
+            <h4 className="text-[#8ED3E3] text-lg font-medium mb-3">Resources</h4>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link href="#" className="hover:text-yellow-400">
@@ -136,61 +173,86 @@ export default function Footer() {
           </div>
 
           {/* Contact */}
-          <div>
-            <h4 className="text-white font-semibold mb-3">Contact & Support</h4>
-            <p className="text-sm mb-3">
-              F-26, Marol Nand Dham Ind. Estate, Marol-Maroshi Road, Andheri(E),
-              Mumbai - 400059, Maharashtra, India.
-            </p>
-            <p className="text-sm">
-              📧{" "}
-              <Link
-                href="mailto:vignan@vignanelectronics.com"
-                className="hover:text-yellow-400"
-              >
-                vignan@vignanelectronics.com
+          <div className="flex flex-col gap-4">
+            <h4 className="text-[#8ED3E3] text-lg font-medium">Reach Us</h4>
+            <div className="flex gap-3">
+              <MapPin className="text-[#D7B264] shrink-0" size={20} />
+              <p className="text-sm leading-relaxed">
+                F-36, Marol Nand Dham Ind. Estate, Marol-Maroshi Road, Marol, Andheri(E), Mumbai-400059, Maharashtra, India.
+              </p>
+            </div>
+            <div className="flex items-center gap-3">
+              <Mail className="text-[#D7B264] shrink-0" size={20} />
+              <Link href="mailto:info@vignanelectronics.com" className="text-sm hover:text-yellow-400">
+                info@vignanelectronics.com
               </Link>
-            </p>
+            </div>
+            <div className="flex items-center gap-3">
+              <Phone className="text-[#D7B264] shrink-0" size={20} />
+              <Link href="tel:+9102240030193" className="text-sm underline hover:text-yellow-400">
+                +91 022 40030193
+              </Link>
+            </div>
           </div>
         </div>
+      </div>
 
-        {/* === Map Section === */}
-        <div className="mt-12">
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3770.862008240789!2d72.86829287507624!3d19.0681559870861!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c8510a27ac8d%3A0x4b3127b340f495c1!2sMarol%20Nand%20Dham%20Ind%20Estate!5e0!3m2!1sen!2sin!4v1696876777880!5m2!1sen!2sin"
-            width="100%"
-            height="250"
-            style={{ border: 0 }}
-            allowFullScreen
-            loading="lazy"
-          ></iframe>
-        </div>
-
-        {/* === Branches === */}
+      {/* === Branches Section & Bottom Footer (Aligned with Main Content) === */}
+      <div className="max-w-[85rem] mx-auto px-6 md:px-12">
         <div className="mt-8 border-t border-gray-700 pt-6 text-center">
-          <h4 className="text-yellow-400 font-medium mb-2">Our Branches</h4>
-          <div className="text-xs md:text-sm space-y-1">
-            <p>Mumbai: +91 9820053792 / 022 40030193</p>
-            <p>Ahmedabad: +91 9824048676</p>
-            <p>Chennai: +91 9566155552 / +91 9841314874</p>
-            <p>Hyderabad: +91 8332028893</p>
-            <p>Bangalore: +91 9845819573</p>
-            <p>Delhi: +91 9811658301</p>
-            <p>Kerala: +91 9846790346</p>
+          <h4 className="text-yellow-400 font-medium mb-4 uppercase tracking-wide">
+            Our Branches
+          </h4>
+
+          <div className="text-xs md:text-sm text-gray-300 flex flex-wrap justify-center items-center gap-x-4 gap-y-2 leading-relaxed">
+            <span>
+              <span className="text-[#D7B264] font-medium">Mumbai:</span> +91
+              9820053792 / 022 40030193
+            </span>
+            <span className="text-gray-500">|</span>
+            <span>
+              <span className="text-[#D7B264] font-medium">Ahmedabad:</span> +91
+              9824048676
+            </span>
+            <span className="text-gray-500">|</span>
+            <span>
+              <span className="text-[#D7B264] font-medium">Chennai:</span> +91
+              9566155552 / +91 9841314874
+            </span>
+            <span className="text-gray-500">|</span>
+            <span>
+              <span className="text-[#D7B264] font-medium">Hyderabad:</span> +91
+              8332028893
+            </span>
+            <span className="text-gray-500">|</span>
+            <span>
+              <span className="text-[#D7B264] font-medium">Bangalore:</span> +91
+              9845819573
+            </span>
+            <span className="text-gray-500">|</span>
+            <span>
+              <span className="text-[#D7B264] font-medium">Delhi:</span> +91
+              9811658301
+            </span>
+            <span className="text-gray-500">|</span>
+            <span>
+              <span className="text-[#D7B264] font-medium">Kerala:</span> +91
+              9846790346
+            </span>
           </div>
         </div>
 
         {/* === Bottom Footer === */}
-        <div className="mt-8 border-t border-gray-700 pt-4 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 gap-2">
+        <div className="mt-8 border-t border-gray-700 pt-4 flex flex-col md:flex-row justify-between items-center text-xs gap-2 text-[#8ED3E3]">
           <p>© 2025 Vignan Electronics Pvt. Ltd. All rights reserved.</p>
           <div className="space-x-4">
-            <Link href="#" className="hover:text-yellow-400">
-              Terms of use
+            <Link href="#" className="hover:text-yellow-400 transition-colors">
+              Terms of Use
             </Link>
-            <Link href="#" className="hover:text-yellow-400">
+            <Link href="#" className="hover:text-yellow-400 transition-colors">
               Privacy Policy
             </Link>
-            <Link href="#" className="hover:text-yellow-400">
+            <Link href="#" className="hover:text-yellow-400 transition-colors">
               Cookie Policy
             </Link>
           </div>

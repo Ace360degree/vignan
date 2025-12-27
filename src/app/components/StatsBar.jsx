@@ -41,16 +41,15 @@ export default function StatsBar() {
   const [ref, inView] = useInView();
 
   const stats = [
-    { to: 34,   suffix: "+", label: "YEARS OF EXPERTISE" },
+    { to: 34, suffix: "+", label: "YEARS OF EXPERTISE" },
     { to: 1000, suffix: "+", label: "INSTALLATIONS ANNUALLY" },
-    { to: 30,   suffix: "%", label: "ANNUAL GROWTH" },
-    { to: 50,   suffix: "+", label: "OEM & MACHINE BUILDER PARTNERSHIPS" },
-    { to: 20,   suffix: "+", label: "CITIES ACROSS GLOBE & INDIA" },
+    { to: 30, suffix: "%", label: "ANNUAL GROWTH" },
+    { to: 50, suffix: "+", label: "OEM & MACHINE BUILDER PARTNERSHIPS" },
+    { to: 20, suffix: "+", label: "CITIES ACROSS GLOBE & INDIA" },
   ];
 
   return (
-    <section className="w-full ">
-      {/* full-bleed gradient wrapper */}
+    <section className="w-full">
       <div
         ref={ref}
         className="
@@ -59,24 +58,26 @@ export default function StatsBar() {
           shadow-lg border-y border-white/10
         "
       >
-        {/* inner container adds the side padding you want */}
         <div className="max-w-7xl fade-in-up mx-auto px-4 sm:px-6 lg:px-10">
           <div
             className="
-              grid grid-cols-1 md:grid-cols-5
-              divide-y md:divide-y-0 md:divide-x divide-white/30
-              text-white py-8 md:py-10 font-outfit
+              grid grid-cols-2 md:grid-cols-5
+              divide-y-0 md:divide-y-0 md:divide-x divide-white/30
+              text-white py-12 sm:py-16 md:py-10 font-outfit
             "
           >
             {stats.map((s, i) => (
               <div
                 key={i}
-                className="flex flex-col items-center justify-center text-center px-4 sm:px-6"
+                className="
+                  flex flex-col items-center justify-center text-center
+                  px-6 sm:px-8 py-6 sm:py-8 md:py-4
+                "
               >
-                <div className="text-4xl md:text-5xl font-extrabold leading-none">
+                <div className="text-5xl sm:text-6xl md:text-5xl font-extrabold leading-none">
                   <CountUp to={s.to} suffix={s.suffix} run={inView} />
                 </div>
-                <div className="mt-3 text-[11px] md:text-xs tracking-widest uppercase text-white/80">
+                <div className="mt-4 sm:mt-5 text-xs sm:text-sm md:text-[11px] tracking-widest uppercase text-white/80 max-w-[180px]">
                   {s.label}
                 </div>
               </div>

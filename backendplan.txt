@@ -1,0 +1,298 @@
+✅ CONFIRMED FINAL PLAN (LOCKED)
+
+Frontend: Next.js (already built / elsewhere)
+
+Backend: Laravel API-only
+
+Hosting: cPanel
+
+Database: MySQL (cPanel)
+
+Git: ❌ NOT used
+
+Deployment: Manual upload (cPanel File Manager)
+
+Purpose of backend (ONLY):
+
+Fetch products from MySQL
+
+Handle contact/enquiry form mail
+
+This is simple, stable, and future-proof.
+
+🧭 WHAT WE WILL DO (IN ORDER)
+
+We will ignore Git completely and do this:
+
+Create a Laravel API-only project (local)
+
+Upload it to cPanel
+
+Configure environment + MySQL
+
+Design products table
+
+Create API routes + controller
+
+Test API in browser/Postman
+
+Connect Next.js → Laravel API
+
+1️⃣ CREATE LARAVEL API-ONLY PROJECT (LOCAL)
+
+On your local machine:
+
+composer create-project laravel/laravel vignan-backend
+cd vignan-backend
+
+
+Laravel version: latest stable (good)
+
+🔒 Make it API-only (IMPORTANT)
+Delete what you DON’T need
+
+You can safely ignore / not use:
+
+Blade views
+
+Web routes
+
+Auth scaffolding
+
+We’ll use:
+
+routes/api.php
+app/Http/Controllers
+
+2️⃣ PREPARE PROJECT FOR CPANEL
+✅ Update .env (local for now)
+APP_NAME=VignanBackend
+APP_ENV=production
+APP_KEY=base64:will-generate-later
+APP_DEBUG=false
+APP_URL=https://api.yourdomain.com
+
+DB_CONNECTION=mysql
+DB_HOST=localhost
+DB_PORT=3306
+DB_DATABASE=vignan_db
+DB_USERNAME=db_user
+DB_PASSWORD=db_password
+
+MAIL_MAILER=smtp
+MAIL_HOST=mail.yourdomain.com
+MAIL_PORT=587
+MAIL_USERNAME=no-reply@yourdomain.com
+MAIL_PASSWORD=mail_password
+MAIL_ENCRYPTION=tls
+MAIL_FROM_ADDRESS=no-reply@yourdomain.com
+MAIL_FROM_NAME="Vignan Automation"
+
+
+⚠️ APP_KEY will be generated later on server
+
+3️⃣ UPLOAD LARAVEL TO CPANEL (NO GIT)
+📁 cPanel Structure (VERY IMPORTANT)
+/home/username/
+├── vignan-backend/     ← Laravel project
+│   ├── app/
+│   ├── bootstrap/
+│   ├── storage/
+│   ├── vendor/
+│   └── .env
+└── public_html/
+    └── index.php       ← points to Laravel public
+
+✅ Steps in cPanel
+
+Open File Manager
+
+Upload entire vignan-backend folder outside public_html
+
+Upload only contents of vignan-backend/public into:
+
+public_html/
+
+✏️ Fix public_html/index.php
+
+Edit paths:
+
+require __DIR__.'/../vignan-backend/vendor/autoload.php';
+$app = require_once __DIR__.'/../vignan-backend/bootstrap/app.php';
+
+4️⃣ FIX STORAGE & CACHE PERMISSIONS
+
+In cPanel → File Manager:
+
+Set permissions:
+
+storage/ → 755
+bootstrap/cache → 755
+
+
+If mail or logs fail → set 775
+
+5️⃣ GENERATE APP KEY (NO TERMINAL)
+
+In browser, temporarily add route:
+
+routes/web.php
+Route::get('/generate-key', function () {
+    Artisan::call('key:generate');
+    return 'APP KEY GENERATED';
+});
+
+
+Visit:
+
+https://api.yourdomain.com/generate-key
+
+
+Then delete this route immediately ❌
+
+6️⃣ DATABASE DESIGN (PRODUCTS TABLE)
+📦 products table
+CREATE TABLE products (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255),
+  model VARCHAR(100),
+  category VARCHAR(100),
+  badge VARCHAR(50),
+  description TEXT,
+  image VARCHAR(255),
+  status ENUM('active','inactive') DEFAULT 'active',
+  created_at TIMESTAMP NULL,
+  updated_at TIMESTAMP NULL
+);
+
+
+You can extend later safely.
+
+7️⃣ API ROUTES
+📄 routes/api.php
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ContactController;
+
+Route::get('/products', [ProductController::class, 'index']);
+Route::post('/contact', [ContactController::class, 'send']);
+
+8️⃣ PRODUCT CONTROLLER
+📄 app/Http/Controllers/ProductController.php
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Product;
+
+class ProductController extends Controller
+{
+    public function index()
+    {
+        return response()->json([
+            'success' => true,
+            'data' => Product::where('status', 'active')->get()
+        ]);
+    }
+}
+
+📄 Product Model
+
+app/Models/Product.php
+
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Product extends Model
+{
+    protected $fillable = [
+        'name',
+        'model',
+        'category',
+        'badge',
+        'description',
+        'image',
+        'status'
+    ];
+}
+
+9️⃣ CONTACT CONTROLLER (MAIL)
+📄 app/Http/Controllers/ContactController.php
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
+
+class ContactController extends Controller
+{
+    public function send(Request $request)
+    {
+        $data = $request->validate([
+            'name' => 'required',
+            'email' => 'required|email',
+            'phone' => 'nullable',
+            'company' => 'nullable',
+            'machineType' => 'nullable',
+            'message' => 'nullable',
+        ]);
+
+        Mail::raw(json_encode($data, JSON_PRETTY_PRINT), function ($mail) {
+            $mail->to('sales@yourdomain.com')
+                 ->subject('New Product Enquiry');
+        });
+
+        return response()->json(['success' => true]);
+    }
+}
+
+🔌 10️⃣ NEXT.JS → LARAVEL FETCH
+Products fetch (Server or Client)
+const res = await fetch("https://api.yourdomain.com/api/products");
+const data = await res.json();
+
+Contact form submit
+await fetch("https://api.yourdomain.com/api/contact", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(formData),
+});
+
+🚫 WHAT WE INTENTIONALLY SKIPPED
+
+❌ Git
+
+❌ Auth
+
+❌ Admin panel
+
+❌ Queue workers
+
+❌ Sanctum
+
+❌ Blade views
+
+This is correct for your needs.
+
+🧠 FINAL STATE YOU ARE IN NOW
+
+You now have a pure API backend,
+running on cPanel,
+talking to MySQL,
+consumed by Next.js frontend.
+
+This setup is production-safe and scales cleanly.
+
+🔜 NEXT (Tell me ONE)
+
+1️⃣ Secure API (CORS / rate-limit)
+2️⃣ Improve email template
+3️⃣ Pagination for products
+4️⃣ Category-based product filtering
+5️⃣ Admin panel (later)
+
+Say the number and we’ll continue.

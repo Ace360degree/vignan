@@ -11,12 +11,36 @@ export default function IndustriesSection() {
   const [activeTag, setActiveTag] = useState("Injection Molding");
 
   const industries = [
-    { src: "/images/industry2.png", title: "OEMs & System Integrators" },
-    { src: "/images/industry1.png", title: "Injection Molding" },
-    { src: "/images/industry3.png", title: "Hydraulic Presses" },
-    { src: "/images/industry2.png", title: "OEMs & System Integrators" },
-    { src: "/images/industry1.png", title: "Injection Molding" },
-    { src: "/images/industry3.png", title: "Hydraulic Presses" },
+    {
+      src: "/images/industry2.png",
+      title: "OEMs & System Integrators",
+      subtitle: "Custom motion control solutions for complex industrial machinery."
+    },
+    {
+      src: "/images/industry1.png",
+      title: "Injection Molding",
+      subtitle: "Precision controllers designed for accuracy, consistency & cycle-optimization."
+    },
+    {
+      src: "/images/industry3.png",
+      title: "Hydraulic Presses",
+      subtitle: "High-performance control systems for heavy-duty applications."
+    },
+    {
+      src: "/images/industry2.png",
+      title: "OEMs & System Integrators",
+      subtitle: "Custom motion control solutions for complex industrial machinery."
+    },
+    {
+      src: "/images/industry1.png",
+      title: "Injection Molding",
+      subtitle: "Precision controllers designed for accuracy, consistency & cycle-optimization."
+    },
+    {
+      src: "/images/industry3.png",
+      title: "Hydraulic Presses",
+      subtitle: "High-performance control systems for heavy-duty applications."
+    },
   ];
 
   const tags = [
@@ -38,10 +62,10 @@ export default function IndustriesSection() {
     <section className="relative bg-[#071424] text-white py-20 overflow-hidden">
       {/* GRID BACKGROUND */}
       <div
-        className="absolute inset-0 opacity-20"
+        className="absolute inset-0 opacity-40"
         style={{
           backgroundImage:
-            "linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px)",
+            "linear-gradient(to right, rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.1) 1px, transparent 1px)",
           backgroundSize: "60px 60px",
         }}
       />
@@ -60,10 +84,9 @@ export default function IndustriesSection() {
               key={index}
               onClick={() => handleTagClick(tag)}
               className={`px-5 py-2 rounded-full text-sm font-medium transition-all
-                ${
-                  activeTag === tag
-                    ? "bg-black text-white uppercase shadow-lg scale-105"
-                    : "theme-btn bg-[#0e2438] "
+                ${activeTag === tag
+                  ? "bg-black text-white uppercase shadow-lg scale-105"
+                  : "theme-btn bg-[#0e2438] "
                 }`}
             >
               {tag}
@@ -105,10 +128,15 @@ export default function IndustriesSection() {
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-90" />
-                <h3 className="absolute bottom-4 left-4 text-xl md:text-2xl font-semibold">
-                  {item.title}
-                </h3>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-90" />
+                <div className="absolute bottom-6 left-6 right-6">
+                  <h3 className="text-xl md:text-2xl font-semibold mb-2">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm md:text-base text-gray-300 leading-snug opacity-90">
+                    {item.subtitle}
+                  </p>
+                </div>
               </div>
             </SwiperSlide>
           ))}

@@ -11,7 +11,7 @@ import BlogsInsights from "./components/BlogsInsights";
 
 export default function Home() {
   return (
-    <div className="w-screen overflow-x-hidden">
+    <div className="w-screen font-outfit overflow-x-hidden">
       <Hero
         title="Precision in"
         highlight="Motion Control."
@@ -25,8 +25,8 @@ export default function Home() {
       <StatsBar/>
       <ExpoGallery/>
       <IndustriesSection/>
-      {/* <WhyVignan/> */}
-      {/* <BlogsInsights/> */}
+      <WhyVignan/>
+      <BlogsInsights/>
     </div>
   );
 }

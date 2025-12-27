@@ -10,7 +10,7 @@ export default function ExpoGallery() {
   ];
 
   return (
-    <section className="bg-[#071424] text-white py-16 px-6 md:px-12 lg:px-20">
+    <section className="hidden md:block bg-[#071424] text-white py-16 px-6 md:px-12 lg:px-20">
       <div className="max-w-7xl fade-in-up mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
@@ -21,7 +21,7 @@ export default function ExpoGallery() {
             Showcasing Vignan at Industry Events
           </h2>
           <p className="text-gray-300 max-w-2xl mx-auto mb-8">
-            We actively participate in leading industry expos, displaying our<br/>
+            We actively participate in leading industry expos, displaying our<br />
             innovations and engaging with partners and clients globally.
           </p>
           <button className="theme-btn tracking-widest">

@@ -1,20 +1,46 @@
+// Ther are two versions of the header desktop & mobile so make changes in both of them
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { HiMenu, HiX } from "react-icons/hi"; // for hamburger + close icons
+import { usePathname } from "next/navigation";
+import { HiMenu, HiX } from "react-icons/hi";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolling, setScrolling] = useState(false);
+  const pathname = usePathname(); // ✅ Detect current route
+
+  useEffect(() => {
+    let lastScrollY = window.scrollY;
+
+    const handleScroll = () => {
+      if (window.scrollY > lastScrollY) {
+        setScrolling(true);
+      } else {
+        setScrolling(false);
+      }
+      lastScrollY = window.scrollY;
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // ✅ Utility to check active link
+  const isActive = (path) => pathname === path;
 
   return (
-    <header className="bg-gradient-to-r from-[#021B3A] to-[#032C52] text-white shadow-md">
+    <header
+      className={`fixed font-outfit top-0 left-0 w-full z-50 transition-transform duration-500 bg-gradient-to-r from-[#021B3A] to-[#032C52] text-white shadow-md ${scrolling ? "translate-y-0 animate-fade-down" : "translate-y-0"
+        }`}
+    >
       <div className="max-w-[86rem] mx-auto px-6 py-3 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center space-x-2">
           <Image
-            src="/logo.png" // replace with your actual logo path
+            src="/logo.png"
             alt="Logo"
             width={80}
             height={40}
@@ -23,32 +49,31 @@ export default function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex space-x-8 text-sm font-medium">
-          <Link
-            href="/solutions"
-            className="text-yellow-400 hover:text-yellow-300 transition"
-          >
-            Solutions
-          </Link>
-          <Link href="/products" className="hover:text-yellow-400 transition">
-            Products
-          </Link>
-          <Link href="/industries" className="hover:text-yellow-400 transition">
-            Industries We Serve
-          </Link>
-          <Link href="/blog" className="hover:text-yellow-400 transition">
-            Blog
-          </Link>
-          <Link href="/contact" className="hover:text-yellow-400 transition">
-            Contact Us
-          </Link>
+        <nav className="hidden md:flex space-x-6 text-sm font-medium">
+            {[
+            { href: "/Solutions", label: "Solutions" },
+            { href: "/product-main", label: "Products" },
+            { href: "/Application", label: "Application" },
+            { href: "/IndustriesWeServe", label: "Industries We Serve" },
+            { href: "/Support", label: "Support & Resources" },
+            { href: "/blog", label: "Blogs & Insights" },
+            { href: "/Contact", label: "Contact Us" },
+          ].map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={`transition whitespace-nowrap ${isActive(link.href)
+                ? "text-yellow-400 pb-1"
+                : "hover:text-yellow-400"
+                }`}
+            >
+              {link.label}
+            </Link>
+          ))}
         </nav>
 
         {/* Desktop Button */}
-        <Link
-          href="/request-demo"
-          className="theme-btn"
-        >
+        <Link href="/Contact" className="theme-btn text-xs px-4">
           REQUEST A DEMO!
         </Link>
 
@@ -66,29 +91,32 @@ export default function Header() {
       {menuOpen && (
         <div className="md:hidden bg-[#021B3A] border-t border-gray-700">
           <nav className="flex flex-col items-center space-y-4 py-4 text-sm font-medium">
+            {[
+              { href: "/Solutions", label: "Solutions" },
+              { href: "/product-main", label: "Products" },
+              { href: "/Application", label: "Application" },
+              { href: "/IndustriesWeServe", label: "Industries We Serve" },
+              { href: "/Support", label: "Support & Resources" },
+              { href: "/blog", label: "Blogs & Insights" },
+              { href: "/Contact", label: "Contact Us" },
+            ].map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                className={`transition ${isActive(link.href)
+                  ? "text-yellow-400 font-semibold"
+                  : "text-white hover:text-yellow-400"
+                  }`}
+              >
+                {link.label}
+              </Link>
+            ))}
+
             <Link
-              href="/solutions"
-              className="text-yellow-400"
+              href="/Contact"
               onClick={() => setMenuOpen(false)}
-            >
-              Solutions
-            </Link>
-            <Link href="/products" onClick={() => setMenuOpen(false)}>
-              Products
-            </Link>
-            <Link href="/industries" onClick={() => setMenuOpen(false)}>
-              Industries We Serve
-            </Link>
-            <Link href="/blog" onClick={() => setMenuOpen(false)}>
-              Blog
-            </Link>
-            <Link href="/contact" onClick={() => setMenuOpen(false)}>
-              Contact Us
-            </Link>
-            <Link
-              href="/request-demo"
-              onClick={() => setMenuOpen(false)}
-              className="bg-gradient-to-r from-blue-500 to-orange-400 text-white px-4 py-2 rounded-full text-sm font-semibold hover:opacity-90 transition"
+              className="theme-btn"
             >
               REQUEST A DEMO!
             </Link>
