@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { FaCheck, FaTimes } from "react-icons/fa";
 
 const comparisonData = {
@@ -43,12 +44,13 @@ const ModelComparison = () => {
                             <span className="text-xl font-bold text-white/90">Feature</span>
                         </div>
                         {comparisonData.models.map((model, idx) => (
-                            <div
+                            <Link
                                 key={idx}
-                                className="bg-[#0f2a42]/60 backdrop-blur-md rounded-xl p-6 flex items-center justify-center border border-white/5 shadow-2xl"
+                                href="/product/1"
+                                className="bg-[#0f2a42]/60 backdrop-blur-md rounded-xl p-6 flex items-center justify-center border border-white/5 shadow-2xl hover:bg-[#0f2a42]/80 transition-all cursor-pointer"
                             >
                                 <span className="text-xl font-bold text-[#7cc6ff]">{model}</span>
-                            </div>
+                            </Link>
                         ))}
 
                         {/* Feature Rows */}

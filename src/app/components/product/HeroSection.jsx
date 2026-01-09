@@ -1,0 +1,131 @@
+import Link from "next/link";
+
+export default function HeroSection({ product }) {
+    return (
+        <section className="relative w-full min-h-screen flex items-center pt-24 pb-12 overflow-hidden">
+            {/* Background Image */}
+            <div
+                className="absolute inset-0 z-0 w-full h-full bg-cover bg-center bg-no-repeat"
+                style={{ backgroundImage: `url('/images/products-inner/hero/image.png')` }}
+            >
+                <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent z-10" />
+            </div>
+
+            <div className="container mx-auto px-4 relative z-20 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                {/* Left Content */}
+                <div className="space-y-6 animate-fade-in-up">
+                    {/* Badge */}
+                    <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full border border-white/20 bg-white/5 backdrop-blur-sm">
+                        <span className="w-1.5 h-1.5 rounded-full bg-yellow-400" />
+                        <span className="text-white text-[10px] font-bold tracking-[0.2em] uppercase">
+                            Injection Molding Controllers
+                        </span>
+                    </div>
+
+                    {/* Title & Tagline */}
+                    <div className="space-y-2">
+                        <h1 className="text-5xl md:text-7xl font-bold text-white font-outfit leading-tight">
+                            {product.name}
+                        </h1>
+                        <h2 className="text-xl md:text-2xl text-gray-300 font-light tracking-wide">
+                            {product.tagline}
+                        </h2>
+                    </div>
+
+                    {/* Description */}
+                    <p className="text-gray-400 text-lg leading-relaxed max-w-xl">
+                        {product.hero_description}
+                    </p>
+
+                    {/* Tech Stats - Styled boxes matching reference design */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-8 mt-8">
+                        {(() => {
+                            // Helper function to find spec by label
+                            const findSpec = (label) => product.specs?.find(s => s.label === label);
+
+                            const screenSize = findSpec("Screen Size");
+                            const resolution = findSpec("Resolution");
+                            const connectivity = findSpec("Communication Ports");
+                            const ioCapacity = findSpec("I/O Capacity");
+                            const bestFor = findSpec("Best For");
+
+                            const stats = [
+                                {
+                                    label: "Screen Size",
+                                    value: screenSize?.value,
+                                    icon: "📱" // Placeholder
+                                },
+                                {
+                                    label: "Resolution",
+                                    value: resolution?.value,
+                                    icon: "🖥️" // Placeholder
+                                },
+                                {
+                                    label: "Connectivity",
+                                    value: "WiFi / USB / Ethernet",
+                                    icon: "📡", // Placeholder
+                                    show: !!connectivity
+                                },
+                                {
+                                    label: "I/O Capacity",
+                                    value: ioCapacity?.value,
+                                    icon: "⚡" // Placeholder
+                                },
+                                {
+                                    label: "Best For",
+                                    value: bestFor?.value,
+                                    icon: "🏭", // Placeholder
+                                    colSpan: "sm:col-span-2"
+                                },
+                            ];
+
+                            return stats.filter(stat => stat.value && stat.show !== false).map((stat, index) => (
+                                <div
+                                    key={index}
+                                    className={`flex items-center gap-4 px-5 py-4 rounded-xl bg-gradient-to-br from-blue-900/40 to-blue-800/20 border border-blue-700/30 backdrop-blur-sm hover:border-blue-600/50 transition-all ${stat.colSpan || ""}`}
+                                >
+                                    {/* Icon placeholder */}
+                                    <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-2xl">
+                                        {stat.icon}
+                                    </div>
+
+                                    {/* Content */}
+                                    <div className="flex-1 min-w-0">
+                                        <p className="text-white font-bold text-base md:text-lg leading-tight mb-1">
+                                            {stat.value}
+                                        </p>
+                                        <p className="text-blue-300/70 text-xs uppercase tracking-wider font-medium">
+                                            {stat.label}
+                                        </p>
+                                    </div>
+                                </div>
+                            ));
+                        })()}
+                    </div>
+
+                    {/* CTA Buttons - Moved below stats */}
+                    <div className="flex flex-wrap gap-4 pt-10">
+                        <button className="theme-btn tracking-widest text-xs md:text-sm">
+                            Download Brochure
+                        </button>
+                        <button className="px-6 py-2.5 text-xs md:text-sm tracking-widest uppercase border border-white rounded-full hover:bg-white hover:text-black transition">
+                            Request A Quote
+                        </button>
+                    </div>
+                </div>
+
+                {/* Right Image */}
+                <div className="relative flex justify-center lg:justify-end">
+                    {/* Glow Effect */}
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-blue-500/20 blur-[100px] rounded-full pointers-events-none" />
+
+                    <img
+                        src={product.image}
+                        alt={product.name}
+                        className="relative z-10 w-full max-w-lg object-contain drop-shadow-2xl animate-float"
+                    />
+                </div>
+            </div>
+        </section>
+    );
+}

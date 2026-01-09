@@ -50,13 +50,13 @@ export default function Header() {
 
         {/* Desktop Navigation */}
         <nav className="hidden md:flex space-x-6 text-sm font-medium">
-            {[
+          {[
             { href: "/Solutions", label: "Solutions" },
             { href: "/product-main", label: "Products" },
             { href: "/Application", label: "Application" },
             { href: "/IndustriesWeServe", label: "Industries We Serve" },
             { href: "/Support", label: "Support & Resources" },
-            { href: "/blog", label: "Blogs & Insights" },
+            { href: "/blogs-main", label: "Blogs & Insights" },
             { href: "/Contact", label: "Contact Us" },
           ].map((link) => (
             <Link
@@ -97,7 +97,7 @@ export default function Header() {
               { href: "/Application", label: "Application" },
               { href: "/IndustriesWeServe", label: "Industries We Serve" },
               { href: "/Support", label: "Support & Resources" },
-              { href: "/blog", label: "Blogs & Insights" },
+              { href: "/blogs-main", label: "Blogs & Insights" },
               { href: "/Contact", label: "Contact Us" },
             ].map((link) => (
               <Link

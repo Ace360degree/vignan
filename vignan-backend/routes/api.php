@@ -18,4 +18,6 @@ Route::get('/products/{categorySlug}', [ProductController::class, 'byCategory'])
 Route::get('/product/{id}', [ProductController::class, 'show']);
 
 Route::post('/contact', [ContactController::class, 'send']);
+
+
  

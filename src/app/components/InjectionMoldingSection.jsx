@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 const products = [
     {
@@ -133,7 +134,8 @@ const InjectionMoldingSection = () => {
                 {/* Product Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     {products.map((product, index) => (
-                        <div
+                        <Link
+                            href={`/product/${index + 1}`}
                             key={index}
                             className="group relative rounded-2xl transition-all duration-300 hover:-translate-y-1"
                         >
@@ -180,7 +182,7 @@ const InjectionMoldingSection = () => {
 
                                     {/* Buttons */}
                                     <div className="flex gap-4 mt-6">
-                                        <button className="theme-btn tracking-widest">
+                                        <button className="theme-btn tracking-widest" href={`/product/${index + 1}`}>
                                             VIEW DETAILS
                                         </button>
                                         <button className="px-5 py-4 text-xs rounded-full border border-white/40 text-white tracking-widest hover:opacity-90 hover:scale-105 active:scale-95">
@@ -192,7 +194,7 @@ const InjectionMoldingSection = () => {
                                 {/* Inner Glow */}
                                 <div className="absolute top-0 right-0 w-40 h-40 bg-white/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
                             </div>
-                        </div>
+                        </Link>
                     ))}
                 </div>
             </div>

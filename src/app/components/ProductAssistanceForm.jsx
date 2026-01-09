@@ -4,8 +4,10 @@ import React from "react";
 
 const ProductAssistanceForm = ({
     badge = "Get Assistance",
-    title = <>Need help choosing the <span className="text-cyan-300">right controller?</span></>,
-    subtitle = "Whether you're upgrading a legacy machine or specifying a controller for a new project, our engineers can guide you to the perfect solution."
+    title = <>Need help choosing the <span className="text-[#8ed3e3]">right controller?</span></>,
+    subtitle = "Whether you're upgrading a legacy machine or specifying a controller for a new project, our engineers can guide you to the perfect solution.",
+    showControllerSelect = false,
+    formTitle = "REQUEST A QUOTE"
 }) => {
     return (
         <section className="relative w-full py-28 px-6 bg-gradient-to-b from-[#061629] via-[#071d33] to-[#061629] overflow-hidden">
@@ -31,8 +33,8 @@ const ProductAssistanceForm = ({
                 {/* Form Card */}
                 <div className="relative mx-auto max-w-xl rounded-2xl border border-cyan-300/50 bg-white/5 backdrop-blur-xl p-8 md:p-10 shadow-[0_0_40px_rgba(0,180,255,0.15)]">
 
-                    <h3 className="text-lg tracking-widest text-cyan-300 mb-6">
-                        REQUEST A QUOTE
+                    <h3 className="text-lg tracking-widest text-[#8ed3e3] mb-6 font-outfit text-center">
+                        {formTitle}
                     </h3>
 
                     <form className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -47,8 +49,8 @@ const ProductAssistanceForm = ({
                             />
                         ))}
 
-                        {/* Machine Type Select with Yellow Arrow */}
-                        <div className="relative md:col-span-2">
+                        {/* Machine Type Select */}
+                        <div className={`relative ${showControllerSelect ? "md:col-span-1" : "md:col-span-2"}`}>
                             <select
                                 className="w-full bg-transparent border border-cyan-300/40 rounded-full px-5 pr-12 py-3 text-sm text-white focus:outline-none focus:border-cyan-300 focus:ring-2 focus:ring-cyan-300/20 transition appearance-none"
                             >
@@ -62,10 +64,30 @@ const ProductAssistanceForm = ({
                             </select>
 
                             {/* Yellow Dropdown Arrow */}
-                            <span className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 text-yellow-400 text-lg">
+                            <span className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 text-yellow-400 text-xs">
                                 ▼
                             </span>
                         </div>
+
+                        {/* Optional Controller Select */}
+                        {showControllerSelect && (
+                            <div className="relative md:col-span-1">
+                                <select
+                                    className="w-full bg-transparent border border-cyan-300/40 rounded-full px-5 pr-12 py-3 text-sm text-white focus:outline-none focus:border-cyan-300 focus:ring-2 focus:ring-cyan-300/20 transition appearance-none"
+                                >
+                                    <option className="bg-[#071d33]">Select Controller</option>
+                                    <option className="bg-[#071d33]">Vignan SG101</option>
+                                    <option className="bg-[#071d33]">Vignan SG200</option>
+                                    <option className="bg-[#071d33]">Vignan Elite Series</option>
+                                    <option className="bg-[#071d33]">Other</option>
+                                </select>
+
+                                {/* Yellow Dropdown Arrow */}
+                                <span className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 text-yellow-400 text-xs">
+                                    ▼
+                                </span>
+                            </div>
+                        )}
 
                         {/* Required Solution */}
                         <input
