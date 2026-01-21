@@ -9,7 +9,7 @@ import IndustriesSection from "./components/IndustriesSection";
 import WhyVignan from "./components/WhyVignan";
 import BlogsInsights from "./components/BlogsInsights";
 
-export default function Home() {
+export default async function Home() {
   return (
     <div className="w-screen font-outfit overflow-x-hidden">
       <Hero
@@ -19,14 +19,14 @@ export default function Home() {
         mainImage="/images/SG101 Model img 1.png"
         secondaryImage="/images/Rectangle 60.png"
       />
-      <WhoWeAre/>
-      <Philosophy/>
-      <ExploreProducts/>
-      <StatsBar/>
-      <ExpoGallery/>
-      <IndustriesSection/>
-      <WhyVignan/>
-      <BlogsInsights/>
+      <WhoWeAre />
+      <Philosophy />
+      <ExploreProducts />
+      <StatsBar />
+      <ExpoGallery />
+      <IndustriesSection />
+      <WhyVignan />
+      <BlogsInsights />
     </div>
   );
 }

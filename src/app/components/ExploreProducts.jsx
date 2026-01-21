@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 const ExploreProducts = () => {
   return (
@@ -38,10 +39,13 @@ const ExploreProducts = () => {
         <div className="min-w-0 h-full flex items-stretch">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
             {/* Electronic Driver Cards & I/O Modules - Mobile: 1st, Desktop: 4th */}
-            <div className="relative rounded-xl p-6 bg-[#d7b264] text-[#07172c] shadow-md order-1 md:order-4">
-              <button className="absolute group top-4 right-4 rounded-full p-3 bg-[#0d273f] text-white border border-white/20">
+            <Link
+              href="/electronic-driver-cards"
+              className="group relative rounded-xl p-6 bg-[#d7b264] text-[#07172c] shadow-md order-1 md:order-4 group transition-all duration-300 hover:-translate-y-1 hover:shadow-xl no-underline"
+            >
+              <div className="absolute top-4 right-4 rounded-full p-3 bg-[#0d273f] text-white border border-white/20 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12">
                 <svg
-                  className="transition-transform duration-200 group-hover:scale-110"
+                  className="transition-transform duration-300 group-hover:scale-200"
                   width="24"
                   height="24"
                   viewBox="0 0 24 24"
@@ -50,28 +54,31 @@ const ExploreProducts = () => {
                   <path
                     d="M7 17L17 7M17 7H9M17 7V15"
                     stroke="currentColor"
-                    strokeWidth="2"
+                    strokeWidth="2.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
                 </svg>
-              </button>
+              </div>
               <h3 className="text-lg md:text-xl font-semibold mb-3">
                 Electronic Driver Cards
                 <br />
                 &amp; I/O Modules
               </h3>
-              <p className="mt-1 text-sm leading-relaxed">
+              <p className="mt-1 text-sm leading-relaxed opacity-80">
                 Analogue and digital electrohydraulic driver cards engineered for
                 precise open/closed-loop valve control and robust field I/O.
               </p>
-            </div>
+            </Link>
 
             {/* Other Automation Solutions - Mobile: 2nd, Desktop: 2nd */}
-            <div className="relative rounded-xl p-6 bg-[#8ed3e3] text-[#07172c] shadow-md order-2 md:order-2">
-              <button className="absolute group top-4 right-4 rounded-full p-3 bg-[#0d273f] text-white border border-white/20">
+            <Link
+              href="/other-solutions"
+              className="group relative rounded-xl p-6 bg-[#8ed3e3] text-[#07172c] shadow-md order-2 md:order-2 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl no-underline"
+            >
+              <div className="absolute top-4 right-4 rounded-full p-3 bg-[#0d273f] text-white border border-white/20 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12">
                 <svg
-                  className="transition-transform duration-200 group-hover:scale-110"
+                  className="transition-transform duration-300 group-hover:scale-200"
                   width="24"
                   height="24"
                   viewBox="0 0 24 24"
@@ -80,28 +87,31 @@ const ExploreProducts = () => {
                   <path
                     d="M7 17L17 7M17 7H9M17 7V15"
                     stroke="currentColor"
-                    strokeWidth="2"
+                    strokeWidth="2.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
                 </svg>
-              </button>
+              </div>
               <h3 className="text-lg md:text-xl font-semibold mb-3">
                 Other Automation
                 <br />
                 Solutions
               </h3>
-              <p className="mt-1 text-sm leading-relaxed">
+              <p className="mt-1 text-sm leading-relaxed opacity-80">
                 Specialised controllers and modules for packaging, CNC machines,
                 diamond tools, and industrial automation software.
               </p>
-            </div>
+            </Link>
 
             {/* Injection Molding HMIs - Mobile: 3rd, Desktop: 1st */}
-            <div className="relative rounded-xl p-6 bg-[#d7b264] text-[#07172c] shadow-md order-3 md:order-1">
-              <button className="absolute group top-4 right-4 rounded-full p-3 bg-[#0d273f] text-white border border-white/20">
+            <Link
+              href="/injection-molding"
+              className="group relative rounded-xl p-6 bg-[#d7b264] text-[#07172c] shadow-md order-3 md:order-1 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl no-underline"
+            >
+              <div className="absolute top-4 right-4 rounded-full p-3 bg-[#0d273f] text-white border border-white/20 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12">
                 <svg
-                  className="transition-transform duration-200 group-hover:scale-110"
+                  className="transition-transform duration-300 group-hover:scale-200"
                   width="24"
                   height="24"
                   viewBox="0 0 24 24"
@@ -110,28 +120,31 @@ const ExploreProducts = () => {
                   <path
                     d="M7 17L17 7M17 7H9M17 7V15"
                     stroke="currentColor"
-                    strokeWidth="2"
+                    strokeWidth="2.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
                 </svg>
-              </button>
+              </div>
               <h3 className="text-lg md:text-xl font-semibold mb-3">
                 Injection Molding
                 <br />
                 Machine HMIs
               </h3>
-              <p className="mt-1 text-sm leading-relaxed">
+              <p className="mt-1 text-sm leading-relaxed opacity-80">
                 High-performance HMIs &amp; controllers designed for toggle and
                 direct-locking injection molding machines up to 2000T.
               </p>
-            </div>
+            </Link>
 
             {/* Retrofit Solutions - Mobile: 4th, Desktop: 3rd */}
-            <div className="relative rounded-xl p-6 bg-[#8ed3e3] text-[#07172c] shadow-md order-4 md:order-3">
-              <button className="absolute group top-4 right-4 rounded-full p-3 bg-[#0d273f] text-white border border-white/20">
+            <Link
+              href="/retrofit"
+              className="group relative rounded-xl p-6 bg-[#8ed3e3] text-[#07172c] shadow-md order-4 md:order-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl no-underline"
+            >
+              <div className="absolute top-4 right-4 rounded-full p-3 bg-[#0d273f] text-white border border-white/20 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12">
                 <svg
-                  className="transition-transform duration-200 group-hover:scale-110"
+                  className="transition-transform duration-300 group-hover:scale-200"
                   width="24"
                   height="24"
                   viewBox="0 0 24 24"
@@ -140,20 +153,20 @@ const ExploreProducts = () => {
                   <path
                     d="M7 17L17 7M17 7H9M17 7V15"
                     stroke="currentColor"
-                    strokeWidth="2"
+                    strokeWidth="2.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
                 </svg>
-              </button>
+              </div>
               <h3 className="text-lg md:text-xl font-semibold mb-3">
                 Retrofit Solutions
               </h3>
-              <p className="mt-1 text-sm leading-relaxed">
+              <p className="mt-1 text-sm leading-relaxed opacity-80">
                 Upgrade legacy machines with modern PLCs, intuitive HMIs, and
                 production-ready automation without full system replacement.
               </p>
-            </div>
+            </Link>
           </div>
         </div>
       </div>

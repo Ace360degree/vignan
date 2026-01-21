@@ -14,7 +14,7 @@ const Philosophy = () => {
                 alt="Precision Engineering"
                 width={600}
                 height={400}
-                className="rounded-lg object-cover"
+                className="rounded-lg object-cover transition-all duration-500 hover:brightness-125 hover:scale-[1.02] cursor-pointer"
               />
             </div>
           </div>
@@ -37,7 +37,7 @@ const Philosophy = () => {
             For over three decades, Vignan Electronics has championed engineering excellence.
             We believe great automation is built on accuracy, consistency, and deep domain experience.
 
-            Each solution we create is designed to reduce downtime, deliver long-term consistency, and support<br/> sustainable manufacturing.
+            Each solution we create is designed to reduce downtime, deliver long-term consistency, and support<br /> sustainable manufacturing.
           </p>
 
           <button className="theme-btn uppercase tracking-wider text-xs">

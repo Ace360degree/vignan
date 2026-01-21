@@ -7,18 +7,18 @@ import { FaCheckSquare } from "react-icons/fa"; // Using react-icons for the che
 const AboutDetails = () => {
     return (
         <section className="relative w-full bg-[#021B3A] py-20 px-6 overflow-hidden font-outfit">
-            <div className="container mx-auto flex flex-col lg:flex-row items-center gap-16">
+            <div className="container fade-in-up mx-auto flex flex-col lg:flex-row items-center gap-16">
 
                 {/* === Left Side: Image === */}
                 <div className="relative w-full lg:w-1/2 flex justify-center lg:justify-end">
                     {/* Glow effect behind the image */}
                     <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] h-[90%] bg-blue-500/20 blur-[100px] rounded-full pointer-events-none"></div>
 
-                    <div className="relative w-full max-w-[600px] aspect-[5/4]">
+                    <div className="relative w-full max-w-[600px] aspect-[5/4] group cursor-pointer">
                         {/* Image Container with Overflow Hidden */}
-                        <div className="absolute inset-0 rounded-3xl overflow-hidden shadow-2xl">
+                        <div className="absolute inset-0 rounded-3xl overflow-hidden shadow-2xl opacity-50 transition-all duration-700 group-hover:opacity-100 group-hover:scale-[1.02]">
                             <Image
-                                src="/images/about/business-people-meeting 1.png"
+                                src="/images/about/whoweare.png"
                                 alt="Business team meeting"
                                 fill
                                 className="object-cover"

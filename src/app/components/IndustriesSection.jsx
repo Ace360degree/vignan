@@ -59,10 +59,10 @@ export default function IndustriesSection() {
   };
 
   return (
-    <section className="relative bg-[#071424] text-white py-20 overflow-hidden">
+    <section className="relative bg-[#09243d] text-white py-20 overflow-hidden">
       {/* GRID BACKGROUND */}
       <div
-        className="absolute inset-0 opacity-40"
+        className="absolute inset-0 opacity-60"
         style={{
           backgroundImage:
             "linear-gradient(to right, rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.1) 1px, transparent 1px)",

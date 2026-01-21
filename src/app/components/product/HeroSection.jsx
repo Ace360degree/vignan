@@ -2,16 +2,16 @@ import Link from "next/link";
 
 export default function HeroSection({ product }) {
     return (
-        <section className="relative w-full min-h-screen flex items-center pt-24 pb-12 overflow-hidden">
+        <section className="relative w-full min-h-screen flex items-center pt-40 pb-24 overflow-hidden">
             {/* Background Image */}
             <div
                 className="absolute inset-0 z-0 w-full h-full bg-cover bg-center bg-no-repeat"
                 style={{ backgroundImage: `url('/images/products-inner/hero/image.png')` }}
             >
-                <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent z-10" />
+                <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-black/40 to-transparent z-10" />
             </div>
 
-            <div className="container mx-auto px-4 relative z-20 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="container mx-auto px-6 md:px-16 lg:px-24 relative z-20 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 {/* Left Content */}
                 <div className="space-y-6 animate-fade-in-up">
                     {/* Badge */}
@@ -24,21 +24,21 @@ export default function HeroSection({ product }) {
 
                     {/* Title & Tagline */}
                     <div className="space-y-2">
-                        <h1 className="text-5xl md:text-7xl font-bold text-white font-outfit leading-tight">
+                        <h1 className="text-4xl md:text-6xl font-bold text-white font-outfit leading-tight">
                             {product.name}
                         </h1>
-                        <h2 className="text-xl md:text-2xl text-gray-300 font-light tracking-wide">
+                        <h2 className="text-lg md:text-xl text-gray-400 font-light tracking-wide">
                             {product.tagline}
                         </h2>
                     </div>
 
                     {/* Description */}
-                    <p className="text-gray-400 text-lg leading-relaxed max-w-xl">
+                    <div className="text-gray-400 text-base leading-relaxed max-w-xl whitespace-pre-line">
                         {product.hero_description}
-                    </p>
+                    </div>
 
                     {/* Tech Stats - Styled boxes matching reference design */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-8 mt-8">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-6 mt-6">
                         {(() => {
                             // Helper function to find spec by label
                             const findSpec = (label) => product.specs?.find(s => s.label === label);
@@ -82,19 +82,19 @@ export default function HeroSection({ product }) {
                             return stats.filter(stat => stat.value && stat.show !== false).map((stat, index) => (
                                 <div
                                     key={index}
-                                    className={`flex items-center gap-4 px-5 py-4 rounded-xl bg-gradient-to-br from-blue-900/40 to-blue-800/20 border border-blue-700/30 backdrop-blur-sm hover:border-blue-600/50 transition-all ${stat.colSpan || ""}`}
+                                    className={`flex items-center gap-3 px-3 py-2.5 rounded-xl bg-gradient-to-br from-blue-900/40 to-blue-800/20 border border-blue-700/30 backdrop-blur-sm hover:border-blue-600/50 transition-all ${stat.colSpan || ""}`}
                                 >
                                     {/* Icon placeholder */}
-                                    <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-2xl">
+                                    <div className="flex-shrink-0 w-8 h-8 rounded-lg bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-lg">
                                         {stat.icon}
                                     </div>
 
                                     {/* Content */}
                                     <div className="flex-1 min-w-0">
-                                        <p className="text-white font-bold text-base md:text-lg leading-tight mb-1">
+                                        <p className="text-white font-bold text-sm md:text-base leading-tight mb-0.5">
                                             {stat.value}
                                         </p>
-                                        <p className="text-blue-300/70 text-xs uppercase tracking-wider font-medium">
+                                        <p className="text-blue-300/70 text-[10px] uppercase tracking-wider font-medium">
                                             {stat.label}
                                         </p>
                                     </div>

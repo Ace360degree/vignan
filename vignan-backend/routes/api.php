@@ -4,6 +4,10 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\EventController;
+use App\Http\Controllers\CareerController;
+use App\Http\Controllers\VideoTutorialController;
+use App\Http\Controllers\Api\DownloadController;
 
 /*
 |--------------------------------------------------------------------------
@@ -19,5 +23,13 @@ Route::get('/product/{id}', [ProductController::class, 'show']);
 
 Route::post('/contact', [ContactController::class, 'send']);
 
+Route::get('/events', [EventController::class, 'index']);
+Route::get('/events/{id}', [EventController::class, 'show']);
 
- 
+Route::get('/careers', [CareerController::class, 'index']);
+Route::get('/careers/{id}', [CareerController::class, 'show']);
+
+Route::get('/video-tutorials', [VideoTutorialController::class, 'index']);
+Route::get('/video-tutorials/{id}', [VideoTutorialController::class, 'show']);
+
+Route::get('/downloads', [DownloadController::class, 'index']);

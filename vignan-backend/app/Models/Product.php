@@ -13,8 +13,10 @@ class Product extends Model
         'category_id',
         'name',
         'model',
+        'tagline',
         'badge',
         'short_description',
+        'hero_description',
         'image',
         'status'
     ];

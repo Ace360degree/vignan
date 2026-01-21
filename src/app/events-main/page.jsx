@@ -1,5 +1,7 @@
 import CommonHero from "../components/CommonHero";
 import EventsPresence from "../components/EventsPresence";
+import EventHighlights from "../components/EventHighlights";
+import UpcomingExhibitions from "../components/UpcomingExhibitions";
 
 export default function EventsMainPage() {
     return (
@@ -21,6 +23,8 @@ export default function EventsMainPage() {
                 }}
             />
             <EventsPresence />
+            <EventHighlights />
+            <UpcomingExhibitions />
         </main>
     );
 }

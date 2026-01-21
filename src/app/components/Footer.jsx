@@ -25,10 +25,10 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#021B3A] font-outfit text-gray-300 pt-12 pb-6">
+    <footer className="font-outfit text-gray-300 pt-12 pb-6" style={{ background: 'linear-gradient(to bottom, #021b3a, #02101c)' }}>
       <div className="max-w-[85rem] fade-in-up mx-auto px-6 md:px-12">
         {/* === Top CTA Section === */}
-        <section className="relative w-full bg-[#021B3A] overflow-hidden">
+        <section className="relative w-full overflow-hidden">
           {/* Background Image */}
           <div className="absolute inset-0">
             <Image
@@ -66,10 +66,10 @@ export default function Footer() {
           <div>
             <div className="flex items-center mb-3">
               <Image
-                src="/logo.png"
+                src="/images/new-logo.png"
                 alt="Vignan Logo"
-                width={120}
-                height={40}
+                width={272}
+                height={90}
               />
             </div>
             <p className="text-sm mb-4">
@@ -118,12 +118,12 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/products" className="hover:text-yellow-400">
+                <Link href="/product-main" className="hover:text-yellow-400">
                   Products
                 </Link>
               </li>
               <li>
-                <Link href="/solutions" className="hover:text-yellow-400">
+                <Link href="/Solutions" className="hover:text-yellow-400">
                   Solutions
                 </Link>
               </li>
@@ -133,12 +133,12 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/blog" className="hover:text-yellow-400">
+                <Link href="/blogs-main" className="hover:text-yellow-400">
                   Blog
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-yellow-400">
+                <Link href="/Contact" className="hover:text-yellow-400">
                   Contact Us
                 </Link>
               </li>
@@ -199,12 +199,12 @@ export default function Footer() {
 
       {/* === Branches Section & Bottom Footer (Aligned with Main Content) === */}
       <div className="max-w-[85rem] mx-auto px-6 md:px-12">
-        <div className="mt-8 border-t border-gray-700 pt-6 text-center">
-          <h4 className="text-yellow-400 font-medium mb-4 uppercase tracking-wide">
+        <div className="mt-8 border-t hidden border-gray-700 pt-6 text-center">
+          <h4 className="text-yellow-400 hidden font-medium mb-4 uppercase tracking-wide">
             Our Branches
           </h4>
 
-          <div className="text-xs md:text-sm text-gray-300 flex flex-wrap justify-center items-center gap-x-4 gap-y-2 leading-relaxed">
+          <div className="text-xs hidden md:text-sm text-gray-300 flex flex-wrap justify-center items-center gap-x-4 gap-y-2 leading-relaxed">
             <span>
               <span className="text-[#D7B264] font-medium">Mumbai:</span> +91
               9820053792 / 022 40030193
@@ -245,7 +245,7 @@ export default function Footer() {
         {/* === Bottom Footer === */}
         <div className="mt-8 border-t border-gray-700 pt-4 flex flex-col md:flex-row justify-between items-center text-xs gap-2 text-[#8ED3E3]">
           <p>© 2025 Vignan Electronics Pvt. Ltd. All rights reserved.</p>
-          <div className="space-x-4">
+          <div className="space-x-4 hidden">
             <Link href="#" className="hover:text-yellow-400 transition-colors">
               Terms of Use
             </Link>

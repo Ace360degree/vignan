@@ -53,8 +53,8 @@ export default function Header() {
           {[
             { href: "/Solutions", label: "Solutions" },
             { href: "/product-main", label: "Products" },
-            { href: "/Application", label: "Application" },
-            { href: "/IndustriesWeServe", label: "Industries We Serve" },
+            { href: "/applications", label: "Application" },
+            { href: "/industries", label: "Industries We Serve" },
             { href: "/Support", label: "Support & Resources" },
             { href: "/blogs-main", label: "Blogs & Insights" },
             { href: "/Contact", label: "Contact Us" },

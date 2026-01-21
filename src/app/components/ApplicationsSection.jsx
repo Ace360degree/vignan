@@ -44,8 +44,16 @@ export default function ApplicationsSection() {
   ];
 
   return (
-    <section className="py-20 bg-transparent">
-      <div className="max-w-[86rem] mx-auto px-6">
+    <section className="relative py-20 bg-transparent">
+      {/* Background Grid Pattern */}
+      <div className="absolute inset-0 z-0 opacity-20"
+        style={{
+          backgroundImage: `linear-gradient(#2974B3 1px, transparent 1px), linear-gradient(90deg, #2974B3 1px, transparent 1px)`,
+          backgroundSize: '60px 60px'
+        }}>
+      </div>
+
+      <div className="relative z-10 max-w-[86rem] mx-auto px-6">
         {/* Header */}
         <div className="text-center mb-12">
           <div className="text-sm text-yellow-400 uppercase tracking-wider mb-2">Applications</div>

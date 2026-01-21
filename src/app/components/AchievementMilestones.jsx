@@ -49,7 +49,7 @@ const AchievementMilestones = () => {
 
   return (
     <section className="relative w-full bg-[#0A2235] py-20 px-6 font-outfit overflow-hidden">
-      <div className="max-w-[1500px] mx-auto flex flex-col lg:flex-row items-start gap-10">
+      <div className="max-w-[1500px] fade-in-up mx-auto flex flex-col lg:flex-row items-start gap-10">
         {/* Left: Title and Description */}
         <div className="flex-1 min-w-[320px] max-w-lg md:max-w-xl lg:pl-12">
           <p className="text-[#D7B264] text-xs uppercase font-semibold tracking-widest mb-2">Our Achievements</p>
@@ -64,7 +64,7 @@ const AchievementMilestones = () => {
         <div ref={ref} className="flex-1 w-full grid grid-cols-1 md:grid-cols-2 gap-6">
           {stats.map((s, i) => (
             <div key={i}
-                 className="bg-[#8fdaed] rounded-md drop-shadow-sm flex flex-col justify-center items-start px-10 py-9 min-h-[150px] md:min-h-[180px] lg:min-h-[190px] mb-1">
+              className="bg-[#8fdaed] rounded-md drop-shadow-sm flex flex-col justify-center items-start px-10 py-9 min-h-[150px] md:min-h-[180px] lg:min-h-[190px] mb-1">
               <span className="text-[#2878d9] font-extrabold text-5xl md:text-6xl mb-3"><CountUp to={s.to} suffix={s.suffix} run={inView} /></span>
               <span className="text-[#06263a] text-lg md:text-xl font-medium leading-snug">{s.label}</span>
             </div>

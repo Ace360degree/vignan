@@ -37,7 +37,7 @@ const AboutPhilosophy = () => {
                 }}>
             </div>
 
-            <div className="max-w-7xl mx-auto text-center relative z-10">
+            <div className="max-w-7xl fade-in-up mx-auto text-center relative z-10">
                 <p className="text-[#D7B264] uppercase text-xs font-bold tracking-widest mb-4">
                     Philosophy We Believe
                 </p>

@@ -99,7 +99,7 @@ export default function ProductMainHero() {
 
           {/* Right image */}
           <div className="w-full lg:w-1/2 flex justify-center lg:justify-end">
-            <div className="w-full max-w-[820px] lg:max-w-[920px]">
+            <div className="w-full max-w-[820px] lg:max-w-[920px] opacity-50 transition-all duration-700 hover:opacity-100 hover:scale-[1.02] cursor-pointer">
               <Image
                 src="/images/product-main/hero.png"
                 alt="Product"

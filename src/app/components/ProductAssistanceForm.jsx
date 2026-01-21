@@ -7,7 +7,9 @@ const ProductAssistanceForm = ({
     title = <>Need help choosing the <span className="text-[#8ed3e3]">right controller?</span></>,
     subtitle = "Whether you're upgrading a legacy machine or specifying a controller for a new project, our engineers can guide you to the perfect solution.",
     showControllerSelect = false,
-    formTitle = "REQUEST A QUOTE"
+    formTitle = "REQUEST A QUOTE",
+    mainBtnText = "Submit Enquiry",
+    secondaryBtnText = null
 }) => {
     return (
         <section className="relative w-full py-28 px-6 bg-gradient-to-b from-[#061629] via-[#071d33] to-[#061629] overflow-hidden">
@@ -104,10 +106,17 @@ const ProductAssistanceForm = ({
                         />
 
                         {/* Button */}
-                        <div className="md:col-span-2 mt-4">
-                            <button className="theme-btn w-full py-3 tracking-widest text-sm">
-                                Submit Enquiry
+                        <div className="md:col-span-2 mt-4 space-y-4">
+                            <button className="theme-btn w-full py-3 tracking-widest text-sm flex items-center justify-center gap-2">
+                                {mainBtnText}
+                                {mainBtnText === "Request a demo" && <span className="text-white">🚀</span>}
                             </button>
+
+                            {secondaryBtnText && (
+                                <button className="w-full py-3 border border-cyan-300/40 rounded-full text-xs font-bold tracking-widest text-white uppercase hover:bg-white/5 transition-all">
+                                    {secondaryBtnText}
+                                </button>
+                            )}
                         </div>
 
                     </form>

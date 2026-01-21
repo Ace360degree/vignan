@@ -22,8 +22,10 @@ class ProductController extends Controller
                     'category_id',
                     'name',
                     'model',
+                    'tagline',
                     'badge',
                     'short_description',
+                    'hero_description',
                     'image'
                 ])
                 ->get()

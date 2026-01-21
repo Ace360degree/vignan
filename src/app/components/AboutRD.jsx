@@ -30,7 +30,7 @@ const features = [
 const AboutRD = () => {
     return (
         <section className="bg-[#02101c] py-32 px-6 font-outfit relative overflow-hidden">
-            <div className="container max-w-screen-xl mx-auto flex flex-col md:flex-row items-center gap-16 md:gap-24 px-6 md:px-12">
+            <div className="container fade-in-up max-w-screen-xl mx-auto flex flex-col md:flex-row items-center gap-16 md:gap-24 px-6 md:px-12">
 
                 {/* === Left Side: Text Content === */}
                 <div className="w-full md:w-1/2 text-left">
@@ -67,12 +67,12 @@ const AboutRD = () => {
                 {/* Reusing AboutDetails layout style as requested */}
                 <div className="relative w-full md:w-1/2 flex justify-center md:justify-end">
 
-                    <div className="relative w-full max-w-[800px] aspect-[5/4]">
+                    <div className="relative w-full max-w-[800px] aspect-[5/4] group cursor-pointer">
                         {/* Image Container with Overflow Hidden */}
-                        <div className="absolute inset-0 rounded-3xl overflow-hidden">
+                        <div className="absolute inset-0 rounded-3xl overflow-hidden opacity-50 transition-all duration-700 group-hover:opacity-100 group-hover:scale-[1.02]">
                             {/* Using business-people-meeting 1.png as placeholder since no specific R&D image was found in 'about' folder */}
                             <Image
-                                src="/images/about/business-people-meeting 1.png"
+                                src="/images/about/engineer.png"
                                 alt="R&D Lab"
                                 fill
                                 className="object-cover"

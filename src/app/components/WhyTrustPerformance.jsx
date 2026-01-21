@@ -5,34 +5,34 @@ import { FiMaximize, FiCheckCircle, FiSettings, FiTrendingUp, FiRepeat, FiTool }
 
 const items = [
   {
-    icon: <FiMaximize size={28} color="#fff" />, 
+    icon: <FiMaximize size={28} color="#fff" />,
     text: "Compact, ergonomic designs"
   },
   {
-    icon: <FiCheckCircle size={28} color="#fff" />, 
+    icon: <FiCheckCircle size={28} color="#fff" />,
     text: "Durability in harsh production area"
   },
   {
-    icon: <FiSettings size={28} color="#fff" />, 
+    icon: <FiSettings size={28} color="#fff" />,
     text: "Features tailored to industrial needs"
   },
   {
-    icon: <FiTrendingUp size={28} color="#fff" />, 
+    icon: <FiTrendingUp size={28} color="#fff" />,
     text: "long product life cycles"
   },
   {
-    icon: <FiRepeat size={28} color="#fff" />, 
+    icon: <FiRepeat size={28} color="#fff" />,
     text: "High accuracy and stable control loops"
   },
   {
-    icon: <FiTool size={28} color="#fff" />, 
+    icon: <FiTool size={28} color="#fff" />,
     text: "Easy serviceability"
   }
 ];
 
 const WhyTrustPerformance = () => (
   <section className="relative w-full bg-[#0A2235] py-20 px-6 font-outfit overflow-hidden">
-    <div className="max-w-[1100px] mx-auto">
+    <div className="max-w-[1100px] fade-in-up mx-auto">
       <div className="text-center mb-6">
         <p className="text-xs tracking-[.175em] text-[#D7B264] font-semibold uppercase mb-1">Why Industries Trust Vignan</p>
         <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">

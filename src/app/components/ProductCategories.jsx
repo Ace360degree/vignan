@@ -32,7 +32,7 @@ export default function ProductCategories() {
         "Quick commissioning",
         "Successful deployments Globally",
       ],
-      href: "/products/retrofit",
+      href: "/retrofit",
       cta: "VIEW RETROFIT SOLUTIONS",
     },
     {
@@ -47,7 +47,7 @@ export default function ProductCategories() {
         "Wi-Fi / IoT-enabled remote access",
         "Precise, stable process control",
       ],
-      href: "/products/drivers",
+      href: "/electronic-driver-cards",
       cta: "VIEW PRODUCTS",
     },
     {
@@ -62,7 +62,7 @@ export default function ProductCategories() {
         "Diamond tool press controllers",
         "HMI/SCADA industrial s/w modules",
       ],
-      href: "/products/other",
+      href: "/other-solutions",
       cta: "VIEW RETROFIT SOLUTIONS",
     },
   ];
@@ -78,35 +78,51 @@ export default function ProductCategories() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {cards.map((c, i) => (
-            <div key={i} style={{ background: c.bg }} className={`relative rounded-xl p-6 shadow-md flex flex-col justify-between`}>
-              {/* icon aligned left above title */}
-              <div className="mb-3 flex items-start gap-3">
-                <div className="rounded-md p-2" style={{ background: 'rgba(0,0,0,0.06)' }}>
-                  <img src={c.icon} alt={`icon-${i}`} className="w-10 h-10 object-contain" />
+            <Link
+              key={i}
+              href={c.href}
+              style={{ background: c.bg }}
+              className="group relative rounded-[2rem] p-8 shadow-2xl flex flex-col justify-between transition-all duration-500 hover:shadow-[0_20px_50px_rgba(0,0,0,0.2)] hover:-translate-y-2 cursor-pointer border border-white/5 no-underline"
+            >
+              {/* Header with Title and Arrow */}
+              <div className="flex justify-between items-start gap-4 mb-6">
+                <h3 className="font-bold text-2xl md:text-2xl text-[#07172c] leading-tight font-outfit">
+                  {c.title}
+                </h3>
+                <div className="flex-shrink-0 w-14 h-14 rounded-full bg-[#07172c] flex items-center justify-center text-white shadow-lg transition-transform duration-500 group-hover:scale-110 group-hover:rotate-12">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="transition-transform duration-500 group-hover:scale-200">
+                    <path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
                 </div>
               </div>
 
-              <div className="pt-2 text-[#07172c]">
-                <h3 className="font-semibold text-xl md:text-2xl mb-3 text-[#07172c]">{c.title}</h3>
-                <p className="text-sm mb-4 leading-relaxed">{c.text}</p>
-                <ul className="list-disc list-inside text-sm space-y-1 mb-6">
-                  {c.bullets.map((b, idx) => (
-                    <li key={idx}>{b}</li>
+              {/* Icon and Description */}
+              <div className="space-y-4">
+                <div className="w-12 h-12 rounded-xl bg-black/5 flex items-center justify-center backdrop-blur-sm border border-black/5">
+                  <img src={c.icon} alt={`icon-${i}`} className="w-7 h-7 object-contain opacity-80" />
+                </div>
+
+                <p className="text-[#07172c]/80 text-[15px] leading-relaxed font-medium">
+                  {c.text}
+                </p>
+
+                <ul className="space-y-2 pt-2">
+                  {c.bullets.slice(0, 3).map((b, idx) => (
+                    <li key={idx} className="flex items-start gap-2 text-[#07172c]/70 text-sm font-medium">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#07172c]/30 mt-1.5 flex-shrink-0" />
+                      {b}
+                    </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="mt-4">
-                <Link href={c.href} className="inline-flex items-center justify-between w-full px-5 py-3 bg-white/5 hover:bg-white/10 transition-colors rounded-full text-sm border border-[#07172c]/20">
-                  <span className="text-xs font-semibold text-[#07172c] uppercase tracking-wide">{c.cta}</span>
-                  <span className="ml-4 inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#0d273f] text-white">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                      <path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </span>
-                </Link>
+              {/* CTA Link */}
+              <div className="mt-8">
+                <span className="inline-block text-[#07172c] text-xs font-bold uppercase tracking-[0.2em] border-b-2 border-[#07172c]/10 group-hover:border-[#07172c] transition-all pb-1">
+                  {c.cta}
+                </span>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

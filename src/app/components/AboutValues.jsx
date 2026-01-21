@@ -34,7 +34,7 @@ const values = [
 const AboutValues = () => {
     return (
         <section className="bg-[#02101c] py-24 px-6 font-outfit relative overflow-hidden border-t border-white/5">
-            <div className="max-w-[1400px] mx-auto text-center">
+            <div className="max-w-[1400px] fade-in-up mx-auto text-center">
                 <p className="text-[#D7B264] text-xs font-bold tracking-widest uppercase mb-4">
                     Our Values
                 </p>

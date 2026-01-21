@@ -1,23 +1,15 @@
 import Image from "next/image";
+import Link from "next/link";
+import { fetchBlogs } from "@/lib/api";
 
-export default function BlogsInsights() {
-  const blogs = [
-    {
-      image: "/images/blog1.png",
-      title: "The Role of IoT in Machine Automation",
-      link: "#",
-    },
-    {
-      image: "/images/blog2.png",
-      title: "Choosing the Right Controller for Injection Molding",
-      link: "#",
-    },
-    {
-      image: "/images/blog3.png",
-      title: "How Automation Increases Factory Efficiency",
-      link: "#",
-    },
-  ];
+export default async function BlogsInsights() {
+  let blogs = [];
+  try {
+    const allBlogs = await fetchBlogs({ per_page: 3 });
+    blogs = allBlogs || [];
+  } catch (error) {
+    console.error("Error fetching blogs:", error);
+  }
 
   return (
     <section className="relative bg-[#071424] text-white py-20 overflow-hidden">
@@ -35,14 +27,14 @@ export default function BlogsInsights() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
           {blogs.map((blog, index) => (
             <div
-              key={index}
+              key={blog.id || index}
               className={`bg-[#0b1e31] hover:scale-104 rounded-lg overflow-hidden shadow-lg hover:shadow-blue-900/40 transition duration-300 flex flex-col ${index > 0 ? "hidden md:flex" : "flex"}`}
             >
               {/* Image */}
               <div className="relative w-full aspect-[4/3]">
                 <Image
-                  src={blog.image}
-                  alt={blog.title}
+                  src={blog.acf?.cover_image?.url || "/images/placeholder.jpg"}
+                  alt={blog.acf?.title || blog.title?.rendered || "Blog post"}
                   fill
                   className="object-cover"
                 />
@@ -51,17 +43,17 @@ export default function BlogsInsights() {
               {/* Text Content */}
               <div className="p-6 flex flex-col flex-grow">
                 <h3 className="text-lg md:text-xl text-center font-semibold mb-6 leading-snug min-h-[64px]">
-                  {blog.title}
+                  {blog.acf?.title || blog.title?.rendered}
                 </h3>
 
                 {/* Right-aligned Read More */}
                 <div className="mt-auto flex justify-end">
-                  <a
-                    href={blog.link}
+                  <Link
+                    href={`/blogs/${blog.slug}`}
                     className="text-[#8ed3e3]  hover:text-teal-500 text-m font-bold uppercase tracking-wider transition-colors"
                   >
                     READ MORE –
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -69,9 +61,11 @@ export default function BlogsInsights() {
         </div>
 
         {/* CTA Button */}
-        <button className="theme-btn tracking-widest">
-          READ OUR BLOGS
-        </button>
+        <Link href="/blogs-main">
+          <button className="theme-btn tracking-widest">
+            READ OUR BLOGS
+          </button>
+        </Link>
       </div>
     </section>
   );

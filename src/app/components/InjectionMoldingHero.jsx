@@ -6,7 +6,7 @@ import React from "react";
 
 export default function InjectionMoldingHero() {
     return (
-        <section className="relative overflow-hidden bg-[#0a1929] py-40 md:py-32">
+        <section className="relative overflow-hidden bg-[#0a1929] py-40 md:py-62">
             {/* Background image */}
             <div className="absolute inset-0 z-0">
                 <Image
@@ -57,7 +57,7 @@ export default function InjectionMoldingHero() {
                     </div>
                     {/* Right image - HMI Controller */}
                     <div className="w-full lg:w-1/2 flex justify-center lg:justify-end">
-                        <div className="relative w-full max-w-[500px]">
+                        {/* <div className="relative w-full max-w-[500px]">
                             <Image
                                 src="/images/injection-molding/hmi-controller.png"
                                 alt="HMI Controller"
@@ -65,7 +65,7 @@ export default function InjectionMoldingHero() {
                                 height={500}
                                 className="w-full h-auto"
                             />
-                        </div>
+                        </div> */}
                     </div>
 
                 </div>

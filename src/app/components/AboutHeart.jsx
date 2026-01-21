@@ -49,7 +49,7 @@ export default function AboutHeart() {
 
   return (
     <section className="bg-[#02101c] py-20 px-6 font-outfit relative overflow-hidden">
-      <div className="container max-w-screen-xl mx-auto flex flex-col md:flex-row items-center gap-16 md:gap-24 px-6 md:px-12">
+      <div className="container fade-in-up max-w-screen-xl mx-auto flex flex-col md:flex-row items-center gap-16 md:gap-24 px-6 md:px-12">
 
         {/* Left: Text Content */}
         <div className="w-full md:w-1/2 text-left text-white">
@@ -80,16 +80,15 @@ export default function AboutHeart() {
         </div>
 
         {/* Right: Image */}
-        <div className="relative w-full md:w-1/2 flex justify-center md:justify-end">
-          <div className="relative w-full max-w-[420px] aspect-[5/4]">
-            <div className="absolute inset-0 rounded-3xl overflow-hidden shadow-xl ring-4 ring-[#0d3642]/40">
-              <Image
-                src="/images/about/business-people-meeting 1.png"
-                alt="Vignan Team"
-                fill
-                className="object-cover"
-              />
-            </div>
+        <div className="relative w-full md:w-1/2 flex justify-center md:justify-end group cursor-pointer">
+          <div className="relative w-full max-w-[600px] overflow-hidden shadow-2xl rounded-[2.5rem] opacity-50 transition-all duration-700 group-hover:opacity-100 group-hover:scale-[1.02]">
+            <Image
+              src="/images/about/business-people-meeting 1.png"
+              alt="Vignan Team"
+              width={800}
+              height={600}
+              className="w-full h-auto object-contain"
+            />
           </div>
         </div>
       </div>

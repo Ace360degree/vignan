@@ -2,84 +2,123 @@ export default function ContactForm() {
   return (
     <section
       id="contact-form"
-      className="relative w-full bg-[#021B3A] bg-gradient-to-b from-[#021B3A] to-[#032C52] py-20 px-6 md:px-12 lg:px-20 text-white overflow-hidden"
+      className="relative w-full bg-[#02101c] py-24 px-6 md:px-12 lg:px-20 text-white overflow-hidden font-outfit"
     >
-      <div className="max-w-3xl mx-auto text-center">
-        {/* Heading */}
-        <h2 className="text-3xl md:text-4xl font-semibold text-[#D7B264] mb-4">
-          Enquire Now:
-        </h2>
-        <p className="text-gray-300 mb-10 text-sm md:text-base">
-          Have a requirement? Share your details, and our team will get back to you promptly.
-        </p>
+      {/* Grid Pattern Background */}
+      <div className="absolute inset-0 pointer-events-none opacity-[0.05]"
+        style={{
+          backgroundImage: `
+            linear-gradient(to right, rgba(142, 211, 227, 0.2) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(142, 211, 227, 0.2) 1px, transparent 1px)
+          `,
+          backgroundSize: '60px 60px'
+        }}>
+      </div>
+
+      <div className="max-w-4xl mx-auto relative z-10">
+        <div className="text-center mb-16">
+          <p className="text-[#D4AF37] uppercase text-[10px] md:text-xs font-bold tracking-[0.3em] mb-4">
+            ENQUIRY
+          </p>
+          <h2 className="text-3xl md:text-5xl font-bold mb-6">
+            Enquire <span className="text-[#8ed3e3]">Now</span>
+          </h2>
+          <p className="text-gray-400 text-sm md:text-base max-w-2xl mx-auto font-medium leading-relaxed">
+            Have a requirement? Share your details, and our team will get back to you promptly.
+          </p>
+        </div>
 
         {/* === Form === */}
-        <form className="space-y-6">
-          {/* First & Last Name */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <input
-              type="text"
-              placeholder="First Name"
-              className="w-full p-3 rounded-md bg-white text-black placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#D7B264]"
-            />
-            <input
-              type="text"
-              placeholder="Last Name"
-              className="w-full p-3 rounded-md bg-white text-black placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#D7B264]"
-            />
-          </div>
+        <div className="bg-[#0a1a2a]/40 backdrop-blur-md border border-[#1e293b] rounded-[2.5rem] p-8 md:p-12 shadow-[0_0_50px_rgba(0,180,255,0.03)]">
+          <form className="space-y-8">
+            {/* First & Last Name */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="space-y-2">
+                <label className="text-xs font-bold tracking-widest text-gray-500 uppercase ml-1">First Name</label>
+                <input
+                  type="text"
+                  placeholder="Enter your first name"
+                  className="w-full p-4 rounded-2xl bg-[#02101c]/60 border border-[#1e293b] text-white placeholder-gray-600 focus:outline-none focus:border-[#8ed3e3]/50 focus:ring-1 focus:ring-[#8ed3e3]/20 transition-all"
+                />
+              </div>
+              <div className="space-y-2">
+                <label className="text-xs font-bold tracking-widest text-gray-500 uppercase ml-1">Last Name</label>
+                <input
+                  type="text"
+                  placeholder="Enter your last name"
+                  className="w-full p-4 rounded-2xl bg-[#02101c]/60 border border-[#1e293b] text-white placeholder-gray-600 focus:outline-none focus:border-[#8ed3e3]/50 focus:ring-1 focus:ring-[#8ed3e3]/20 transition-all"
+                />
+              </div>
+            </div>
 
-          {/* Phone & Email */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <input
-              type="text"
-              placeholder="Phone"
-              className="w-full p-3 rounded-md bg-white text-black placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#D7B264]"
-            />
-            <input
-              type="email"
-              placeholder="Email"
-              className="w-full p-3 rounded-md bg-white text-black placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#D7B264]"
-            />
-          </div>
+            {/* Phone & Email */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="space-y-2">
+                <label className="text-xs font-bold tracking-widest text-gray-500 uppercase ml-1">Phone Number</label>
+                <input
+                  type="text"
+                  placeholder="e.g. +91 9876543210"
+                  className="w-full p-4 rounded-2xl bg-[#02101c]/60 border border-[#1e293b] text-white placeholder-gray-600 focus:outline-none focus:border-[#8ed3e3]/50 focus:ring-1 focus:ring-[#8ed3e3]/20 transition-all"
+                />
+              </div>
+              <div className="space-y-2">
+                <label className="text-xs font-bold tracking-widest text-gray-500 uppercase ml-1">Email Address</label>
+                <input
+                  type="email"
+                  placeholder="e.g. name@company.com"
+                  className="w-full p-4 rounded-2xl bg-[#02101c]/60 border border-[#1e293b] text-white placeholder-gray-600 focus:outline-none focus:border-[#8ed3e3]/50 focus:ring-1 focus:ring-[#8ed3e3]/20 transition-all"
+                />
+              </div>
+            </div>
 
-          {/* Company Name */}
-          <input
-            type="text"
-            placeholder="Company Name"
-            className="w-full p-3 rounded-md bg-white text-black placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#D7B264]"
-          />
+            {/* Company Name */}
+            <div className="space-y-2">
+              <label className="text-xs font-bold tracking-widest text-gray-500 uppercase ml-1">Company Name</label>
+              <input
+                type="text"
+                placeholder="Where do you work?"
+                className="w-full p-4 rounded-2xl bg-[#02101c]/60 border border-[#1e293b] text-white placeholder-gray-600 focus:outline-none focus:border-[#8ed3e3]/50 focus:ring-1 focus:ring-[#8ed3e3]/20 transition-all"
+              />
+            </div>
 
-          {/* Message */}
-          <textarea
-            rows="4"
-            placeholder="Message"
-            className="w-full p-3 rounded-md bg-white text-black placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#D7B264]"
-          ></textarea>
+            {/* Message */}
+            <div className="space-y-2">
+              <label className="text-xs font-bold tracking-widest text-gray-500 uppercase ml-1">Your Message</label>
+              <textarea
+                rows="5"
+                placeholder="How can we help you?"
+                className="w-full p-4 rounded-2xl bg-[#02101c]/60 border border-[#1e293b] text-white placeholder-gray-600 focus:outline-none focus:border-[#8ed3e3]/50 focus:ring-1 focus:ring-[#8ed3e3]/20 transition-all resize-none"
+              ></textarea>
+            </div>
 
-          {/* Checkbox */}
-          <div className="flex items-center justify-start gap-3 text-sm text-gray-400">
-            <input
-              type="checkbox"
-              id="privacy"
-              className="accent-[#D7B264] w-4 h-4"
-            />
-            <label htmlFor="privacy">
-              I have read and I agree to the terms of the{" "}
-              <a href="#" className="text-[#D7B264] underline hover:text-yellow-400">
-                Privacy Policy
-              </a>
-            </label>
-          </div>
+            {/* Checkbox */}
+            <div className="flex items-center justify-start gap-4 text-sm text-gray-400 p-2">
+              <div className="relative flex items-center">
+                <input
+                  type="checkbox"
+                  id="privacy"
+                  className="w-5 h-5 rounded border-[#1e293b] bg-[#02101c] text-[#8ed3e3] focus:ring-[#8ed3e3]/20 focus:ring-offset-0 transition-all cursor-pointer"
+                />
+              </div>
+              <label htmlFor="privacy" className="cursor-pointer selecting-none">
+                I have read and I agree to the terms of the{" "}
+                <a href="#" className="text-[#8ed3e3] underline hover:text-white transition-colors">
+                  Privacy Policy
+                </a>
+              </label>
+            </div>
 
-          {/* Submit Button */}
-          <button
-            type="submit"
-            className="theme-btn tracking-widest"
-          >
-            GET IN TOUCH!
-          </button>
-        </form>
+            {/* Submit Button */}
+            <div className="pt-4">
+              <button
+                type="submit"
+                className="theme-btn w-full md:w-auto px-12 py-4 tracking-[0.2em] text-xs font-bold uppercase transition-all"
+              >
+                GET IN TOUCH!
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
     </section>
   );

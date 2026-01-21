@@ -22,8 +22,8 @@ const CommonHero = ({
                     alt="Hero Background"
                     className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-r from-[#0a1a2a] via-[#0a1a2a]/80 to-transparent" />
-                <div className="absolute inset-0 bg-[#02101c]/40" />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#0a1a2a] via-[#0a1a2a]/60 to-transparent" />
+                <div className="absolute inset-0 bg-[#02101c]/10" />
             </div>
 
             <div className="relative z-20 max-w-7xl mx-auto px-6 md:px-12 w-full pt-12">
