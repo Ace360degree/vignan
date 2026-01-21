@@ -5,7 +5,7 @@ import BlogTopicRequest from "@/app/components/BlogTopicRequest";
 import RelatedBlogs from "@/app/components/RelatedBlogs";
 
 export default async function BlogInnerPage({ params }) {
-    const { slug } = params;
+    const { slug } = await params;
     let blog = null;
 
     try {

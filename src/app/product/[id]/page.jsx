@@ -11,7 +11,8 @@ import VideoShowcase from "@/app/components/VideoShowcase";
 import ProductAssistanceForm from "@/app/components/ProductAssistanceForm";
 
 export default async function ProductPage({ params }) {
-    const product = await fetchProduct(params.id);
+    const { id } = await params;
+    const product = await fetchProduct(id);
 
     return (
         <main className="text-white bg-[#0a0a0a]">
