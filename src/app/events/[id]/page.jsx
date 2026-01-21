@@ -5,6 +5,7 @@ import { useParams, useRouter } from 'next/navigation';
 import { FaCalendar, FaLocationDot, FaChevronLeft, FaShareNodes } from 'react-icons/fa6';
 import Link from 'next/link';
 import ProductAssistanceForm from '@/app/components/ProductAssistanceForm';
+import { fetchEvent } from '@/lib/api';
 
 const EventInnerPage = () => {
     const { id } = useParams();
@@ -13,10 +14,9 @@ const EventInnerPage = () => {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        const fetchEvent = async () => {
+        const loadEvent = async () => {
             try {
-                const response = await fetch(`http://localhost:8000/api/events/${id}`);
-                const data = await response.json();
+                const data = await fetchEvent(id);
                 setEvent(data);
             } catch (error) {
                 console.error("Error fetching event details:", error);
@@ -25,7 +25,7 @@ const EventInnerPage = () => {
             }
         };
 
-        if (id) fetchEvent();
+        if (id) loadEvent();
     }, [id]);
 
     if (loading) {

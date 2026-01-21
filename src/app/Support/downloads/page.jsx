@@ -1,12 +1,12 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import axios from "axios";
 import { FaArrowLeft, FaSearch } from "react-icons/fa";
 import Link from "next/link";
 import DownloadAccordian from "@/app/components/DownloadAccordian";
 import DownloadItem from "@/app/components/DownloadItem";
 import DownloadFormModal from "@/app/components/DownloadFormModal";
+import { fetchDownloads } from "@/lib/api";
 
 const DownloadCenterPage = () => {
     const [downloadGroups, setDownloadGroups] = useState({});
@@ -16,13 +16,13 @@ const DownloadCenterPage = () => {
     const [selectedDownload, setSelectedDownload] = useState(null);
 
     useEffect(() => {
-        fetchDownloads();
+        fetchDownloadsData();
     }, []);
 
-    const fetchDownloads = async () => {
+    const fetchDownloadsData = async () => {
         try {
-            const response = await axios.get("http://localhost:8000/api/downloads");
-            setDownloadGroups(response.data);
+            const data = await fetchDownloads();
+            setDownloadGroups(data);
             setLoading(false);
         } catch (error) {
             console.error("Error fetching downloads:", error);

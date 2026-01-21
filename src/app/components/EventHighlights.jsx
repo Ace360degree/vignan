@@ -3,16 +3,16 @@
 import React, { useEffect, useState } from 'react';
 import { FaCalendar, FaLocationDot } from 'react-icons/fa6';
 import Link from 'next/link';
+import { fetchEvents } from '@/lib/api';
 
 const EventHighlights = () => {
     const [events, setEvents] = useState([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        const fetchEvents = async () => {
+        const loadEvents = async () => {
             try {
-                const response = await fetch('http://localhost:8000/api/events');
-                const data = await response.json();
+                const data = await fetchEvents();
                 setEvents(data);
             } catch (error) {
                 console.error("Error fetching events:", error);
@@ -21,7 +21,7 @@ const EventHighlights = () => {
             }
         };
 
-        fetchEvents();
+        loadEvents();
     }, []);
 
     if (loading) {

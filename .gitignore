@@ -19,7 +19,7 @@
 
 # production
 /build
-
+/vignan-backend
 # misc
 .DS_Store
 *.pem

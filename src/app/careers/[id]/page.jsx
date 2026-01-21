@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { FaMapMarkerAlt, FaClock, FaBriefcase, FaGraduationCap, FaChevronLeft } from "react-icons/fa";
 import Link from "next/link";
+import { fetchCareer } from "@/lib/api";
 
 const CareerDetailsPage = () => {
     const { id } = useParams();
@@ -12,10 +13,9 @@ const CareerDetailsPage = () => {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        const fetchJob = async () => {
+        const loadJob = async () => {
             try {
-                const response = await fetch(`http://localhost:8000/api/careers/${id}`);
-                const data = await response.json();
+                const data = await fetchCareer(id);
                 setJob(data);
             } catch (error) {
                 console.error("Error fetching job details:", error);
@@ -24,7 +24,7 @@ const CareerDetailsPage = () => {
             }
         };
 
-        if (id) fetchJob();
+        if (id) loadJob();
     }, [id]);
 
     if (loading) {

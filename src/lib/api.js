@@ -105,3 +105,69 @@ export async function fetchBlog(slug) {
         return null;
     }
 }
+
+/* ===============================
+   Video Tutorials
+================================ */
+export async function fetchVideoTutorials() {
+    const res = await fetch(`${API_BASE}/video-tutorials`, {
+        cache: "no-store",
+    });
+
+    if (!res.ok) throw new Error("Failed to fetch video tutorials");
+    return res.json();
+}
+
+/* ===============================
+   Downloads
+================================ */
+export async function fetchDownloads() {
+    const res = await fetch(`${API_BASE}/downloads`, {
+        cache: "no-store",
+    });
+
+    if (!res.ok) throw new Error("Failed to fetch downloads");
+    return res.json();
+}
+
+/* ===============================
+   Events
+================================ */
+export async function fetchEvents() {
+    const res = await fetch(`${API_BASE}/events`, {
+        cache: "no-store",
+    });
+
+    if (!res.ok) throw new Error("Failed to fetch events");
+    return res.json();
+}
+
+export async function fetchEvent(id) {
+    const res = await fetch(`${API_BASE}/events/${id}`, {
+        cache: "no-store",
+    });
+
+    if (!res.ok) throw new Error("Failed to fetch event");
+    return res.json();
+}
+
+/* ===============================
+   Careers
+================================ */
+export async function fetchCareers() {
+    const res = await fetch(`${API_BASE}/careers`, {
+        cache: "no-store",
+    });
+
+    if (!res.ok) throw new Error("Failed to fetch careers");
+    return res.json();
+}
+
+export async function fetchCareer(id) {
+    const res = await fetch(`${API_BASE}/careers/${id}`, {
+        cache: "no-store",
+    });
+
+    if (!res.ok) throw new Error("Failed to fetch career");
+    return res.json();
+}

@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { FaPlay, FaArrowRight, FaSearch } from 'react-icons/fa';
 import Link from 'next/link';
 import Image from 'next/image';
+import { fetchVideoTutorials } from '@/lib/api';
 
 const SupportVideoGrid = () => {
     const [videos, setVideos] = useState([]);
@@ -14,8 +15,7 @@ const SupportVideoGrid = () => {
     const filters = ['All', 'Setup', 'Installation', 'Maintenance', 'Troubleshooting', 'Hardware', 'Configuration'];
 
     useEffect(() => {
-        fetch('http://localhost:8000/api/video-tutorials')
-            .then(res => res.json())
+        fetchVideoTutorials()
             .then(data => {
                 // Take only up to 9 videos as requested
                 setVideos(data.slice(0, 9));

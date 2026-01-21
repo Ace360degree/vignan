@@ -2,16 +2,16 @@
 
 import React, { useEffect, useState } from 'react';
 import { FaCalendar, FaLocationDot } from 'react-icons/fa6';
+import { fetchEvents } from '@/lib/api';
 
 const UpcomingExhibitions = () => {
     const [upcomingEvents, setUpcomingEvents] = useState([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        const fetchEvents = async () => {
+        const loadEvents = async () => {
             try {
-                const response = await fetch('http://localhost:8000/api/events');
-                const data = await response.json();
+                const data = await fetchEvents();
                 // Filter for upcoming events
                 setUpcomingEvents(data.filter(e => e.category === 'upcoming'));
             } catch (error) {
@@ -21,7 +21,7 @@ const UpcomingExhibitions = () => {
             }
         };
 
-        fetchEvents();
+        loadEvents();
     }, []);
 
     if (loading || upcomingEvents.length === 0) return null;

@@ -5,6 +5,7 @@ import CommonHero from '../../components/CommonHero';
 import { FaPlay, FaSearch, FaArrowRight, FaHeadset, FaArrowLeft } from 'react-icons/fa';
 import Link from 'next/link';
 import Image from 'next/image';
+import { fetchVideoTutorials } from '@/lib/api';
 
 const VideoTutorialsPage = () => {
     const [videos, setVideos] = useState([]);
@@ -16,8 +17,7 @@ const VideoTutorialsPage = () => {
     const filters = ['All', 'Setup', 'Installation', 'Maintenance', 'Troubleshooting', 'Hardware', 'Configuration'];
 
     useEffect(() => {
-        fetch('http://localhost:8000/api/video-tutorials')
-            .then(res => res.json())
+        fetchVideoTutorials()
             .then(data => {
                 setVideos(data);
                 setLoading(false);

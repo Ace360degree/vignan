@@ -3,16 +3,16 @@
 import { FaMapMarkerAlt, FaClock } from "react-icons/fa";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { fetchCareers } from "@/lib/api";
 
 const CareersOpenPositions = () => {
     const [jobs, setJobs] = useState([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        const fetchJobs = async () => {
+        const loadJobs = async () => {
             try {
-                const response = await fetch("http://localhost:8000/api/careers");
-                const data = await response.json();
+                const data = await fetchCareers();
                 setJobs(data);
             } catch (error) {
                 console.error("Error fetching jobs:", error);
@@ -20,7 +20,7 @@ const CareersOpenPositions = () => {
                 setLoading(false);
             }
         };
-        fetchJobs();
+        loadJobs();
     }, []);
 
     if (loading) {
