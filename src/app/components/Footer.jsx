@@ -32,7 +32,7 @@ export default function Footer() {
           {/* Background Image */}
           <div className="absolute inset-0">
             <Image
-              src="/background.png"
+              src="/Background.png"
               alt="Team working background"
               fill
               priority

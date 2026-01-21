@@ -18,7 +18,7 @@ const DownloadsSection = ({ product }) => {
                     <div className="absolute inset-0 bg-blue-500/20 blur-[80px] rounded-full group-hover:bg-blue-500/30 transition-all duration-700" />
                     <div className="relative rounded-3xl overflow-hidden border border-white/10 bg-white/5 backdrop-blur-sm p-4">
                         <img
-                            src={product.image}
+                            src={product.download_image || product.image}
                             alt={product.name}
                             className="w-full h-auto object-contain drop-shadow-2xl transition-transform duration-700 group-hover:scale-105"
                         />

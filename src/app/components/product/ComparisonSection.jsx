@@ -12,19 +12,21 @@ const ComparisonSection = ({ product }) => {
     useEffect(() => {
         const loadRelated = async () => {
             try {
-                // Fetch products in the same category (category slug needed)
-                // Since product object might not have category slug directly but we know the current category
-                // is 'injection-molding' based on context, or we can use a generic fetch if slug is available.
-                // For now, using the slug mapping if available or hardcoded for the demo.
-                const categorySlug = product.category_slug || 'injection-molding';
-                const products = await fetchProductsByCategory(categorySlug);
+                const categorySlug = product.category?.slug || 'injection-moulding-solutions';
+                const data = await fetchProductsByCategory(categorySlug);
 
-                // Filter out current product and pick up to 3 others, total 4 columns max
-                const filtered = products.filter(p => p.id !== product.id).slice(0, 3);
-                setRelatedProducts([product, ...filtered]);
+                if (data) {
+                    // Filter products that have comparison specs
+                    const comparisonProducts = data.filter(p =>
+                        p.specs && p.specs.some(s => ['Screen Size', 'Suitable For', 'I/O Capacity', 'Wi-Fi'].includes(s.label))
+                    );
+
+                    // Ensure current product is first, then add others
+                    const others = comparisonProducts.filter(p => p.id !== product.id);
+                    setRelatedProducts([product, ...others].slice(0, 4));
+                }
             } catch (error) {
                 console.error("Failed to fetch related products for comparison", error);
-                // Fallback to just the current product if fetch fails
                 setRelatedProducts([product]);
             } finally {
                 setLoading(false);
@@ -34,105 +36,100 @@ const ComparisonSection = ({ product }) => {
         loadRelated();
     }, [product]);
 
-    if (loading) return null;
+    const getVal = (p, label) => {
+        const spec = p.specs?.find(s => s.label === label);
+        if (!spec) return "-";
+
+        if (label === 'Wi-Fi') {
+            return spec.value === "1" || spec.value === "true";
+        }
+        return spec.value;
+    };
 
     const features = [
-        { name: "Screen Size", key: "Screen Size", type: "spec" },
-        { name: "Suitable For", key: "Best For", type: "spec" },
-        { name: "I/O Capacity", key: "I/O Capacity", type: "spec" },
-        { name: "Wi-Fi", key: "Wi-Fi", type: "feature-check" },
+        { label: "Screen Size" },
+        { label: "Suitable For" },
+        { label: "I/O Capacity" },
+        { label: "Wi-Fi" },
     ];
 
-    const getVal = (p, feature) => {
-        if (feature.type === "spec") {
-            return p.specs?.find(s => s.label === feature.key)?.value || "N/A";
-        }
-        if (feature.type === "feature-check") {
-            return p.features?.some(f => f.feature.toLowerCase().includes(feature.key.toLowerCase()));
-        }
-        return "N/A";
-    };
+    if (loading) return null;
 
     return (
         <section className="bg-[#02101c] text-white py-24 px-6 md:px-12 relative overflow-hidden">
-            <div className="relative max-w-7xl mx-auto z-10 text-center">
-
+            <div className="relative max-w-7xl mx-auto z-10">
                 {/* Header */}
-                <div className="mb-16">
-                    <p className="text-[#F7C948] uppercase text-[10px] font-bold tracking-[0.4em] mb-3">
-                        PRODUCT COMPARISON
+                <div className="text-center mb-16">
+                    <p className="text-[#F7C948] uppercase text-xs tracking-widest font-semibold mb-4">
+                        Product Comparison
                     </p>
-                    <h2 className="text-4xl md:text-5xl font-bold mb-4 font-outfit">
-                        A Quick <span className="text-cyan-400">Comparison</span>
+
+                    <h2 className="text-3xl md:text-5xl font-bold mb-4">
+                        A Quick <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7cc6ff] to-[#93d4e3]">Comparison</span>
                     </h2>
-                    <p className="text-gray-400 max-w-2xl mx-auto">
+
+                    <p className="text-gray-300 max-w-2xl mx-auto">
                         Compare {product.name} with similar models to find the right controller for your needs.
                     </p>
                 </div>
 
                 {/* Comparison Grid */}
-                <div className="overflow-x-auto pb-8">
-                    <div className="min-w-[800px] grid grid-cols-5 gap-4">
+                <div className="flex flex-col md:flex-row gap-4 items-stretch justify-center">
 
-                        {/* Lead Column (Features List) */}
-                        <div className="space-y-4">
-                            <div className="h-20 flex items-center px-4 rounded-xl border border-white/5 bg-[#0f2a42]/40">
-                                <span className="text-lg font-bold text-gray-300">Feature</span>
-                            </div>
-                            {features.map((f, i) => (
-                                <div key={i} className="h-16 flex items-center px-4 rounded-xl border border-white/5 bg-[#0f2a42]/20">
-                                    <span className="text-sm font-medium text-gray-400">{f.name}</span>
-                                </div>
-                            ))}
+                    {/* Feature Labels Pillar */}
+                    <div className="hidden md:flex flex-col gap-3 w-48 pt-[18px]">
+                        <div className="h-16 flex items-center px-6 rounded-xl bg-[#0f2a42]/20 border border-white/5">
+                            <span className="font-bold text-lg text-gray-400">Feature</span>
                         </div>
-
-                        {/* Product Columns */}
-                        {relatedProducts.map((p, idx) => (
-                            <div key={p.id} className={`space-y-4 relative ${p.id === product.id ? 'z-20' : ''}`}>
-                                {/* Highlight for Current Product */}
-                                {p.id === product.id && (
-                                    <>
-                                        <div className="absolute -inset-2 rounded-[2rem] border-2 border-cyan-500/30 bg-cyan-500/5 pointer-events-none" />
-                                        <div className="absolute -top-10 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-cyan-500/20 border border-cyan-500/40 text-[10px] font-bold tracking-widest text-cyan-300">
-                                            CURRENT
-                                        </div>
-                                    </>
-                                )}
-
-                                {/* Model Name Card */}
-                                <Link href={`/product/${p.id}`}>
-                                    <div className={`h-20 flex items-center justify-center rounded-xl border transition-all duration-300 ${p.id === product.id
-                                            ? 'border-cyan-500/50 bg-[#0f2a42] text-cyan-300 shadow-[0_0_30px_rgba(34,211,238,0.15)]'
-                                            : 'border-white/5 bg-[#0f2a42]/60 hover:border-white/20'
-                                        }`}>
-                                        <span className="text-lg font-bold">{p.name}</span>
-                                    </div>
-                                </Link>
-
-                                {/* Values Cards */}
-                                {features.map((f, i) => {
-                                    const value = getVal(p, f);
-                                    return (
-                                        <div key={i} className={`h-16 flex items-center justify-center rounded-xl border ${p.id === product.id
-                                                ? 'border-cyan-500/20 bg-[#02101c]/60'
-                                                : 'border-white/5 bg-[#0f2a42]/30'
-                                            }`}>
-                                            {typeof value === "boolean" ? (
-                                                value ? (
-                                                    <FaCheck className="text-cyan-400 text-lg drop-shadow-[0_0_8px_rgba(34,211,238,0.5)]" />
-                                                ) : (
-                                                    <FaTimes className="text-gray-600 text-lg" />
-                                                )
-                                            ) : (
-                                                <span className={`text-sm font-medium ${p.id === product.id ? 'text-white' : 'text-gray-400'}`}>
-                                                    {value}
-                                                </span>
-                                            )}
-                                        </div>
-                                    );
-                                })}
+                        {features.map((feature, idx) => (
+                            <div key={idx} className="h-16 flex items-center px-6 rounded-xl bg-[#0f2a42]/20 border border-white/5">
+                                <span className="text-white/60 font-medium">{feature.label}</span>
                             </div>
                         ))}
+                    </div>
+
+                    {/* Product Columns */}
+                    <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        {relatedProducts.map((p, pIdx) => {
+                            const isCurrent = p.id === product.id;
+                            return (
+                                <div key={p.id} className="relative group">
+                                    {isCurrent && (
+                                        <div className="absolute -top-10 left-1/2 -translate-x-1/2 px-4 py-1.5 bg-cyan-500/20 border border-cyan-500/30 rounded-lg backdrop-blur-md">
+                                            <span className="text-cyan-400 text-xs font-bold tracking-widest uppercase">Current</span>
+                                        </div>
+                                    )}
+
+                                    <div className={`flex flex-col h-full gap-3 p-[2px] rounded-2xl bg-gradient-to-b ${isCurrent ? 'from-cyan-500/40 to-transparent' : 'from-white/5 to-transparent'}`}>
+                                        <div className={`flex flex-col h-full gap-3 p-4 rounded-[14px] bg-[#031525] backdrop-blur-xl ${isCurrent ? 'ring-1 ring-cyan-500/20 shadow-[0_0_40px_rgba(6,182,212,0.1)]' : ''}`}>
+
+                                            {/* Model Name Card */}
+                                            <div className="h-16 flex items-center justify-center rounded-xl bg-[#0f2a42]/60 border border-white/5 shadow-inner">
+                                                <span className={`text-xl font-bold ${isCurrent ? 'text-cyan-400' : 'text-white'}`}>{p.name}</span>
+                                            </div>
+
+                                            {/* Feature Values */}
+                                            {features.map((feature, fIdx) => {
+                                                const val = getVal(p, feature.label);
+                                                return (
+                                                    <div key={fIdx} className="h-16 flex items-center justify-center rounded-xl bg-[#0f2a42]/30 border border-white/5">
+                                                        {typeof val === "boolean" ? (
+                                                            val ? (
+                                                                <FaCheck className="text-cyan-400 text-xl drop-shadow-[0_0_8px_rgba(34,211,238,0.5)]" />
+                                                            ) : (
+                                                                <FaTimes className="text-white/10 text-xl" />
+                                                            )
+                                                        ) : (
+                                                            <span className="text-xs font-medium text-white/80 text-center px-2">{val}</span>
+                                                        )}
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+                                </div>
+                            );
+                        })}
                     </div>
                 </div>
             </div>

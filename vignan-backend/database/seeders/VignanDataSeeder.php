@@ -16,133 +16,202 @@ class VignanDataSeeder extends Seeder
      */
     public function run(): void
     {
-        // Truncate tables to reset IDs
-        Schema::disableForeignKeyConstraints();
-        Product::truncate();
-        Category::truncate();
-        DB::table('product_specs')->truncate();
-        DB::table('product_features')->truncate();
-        DB::table('product_key_features')->truncate();
-        DB::table('product_components')->truncate();
-        DB::table('product_use_cases')->truncate();
-        DB::table('product_downloads')->truncate();
-        Schema::enableForeignKeyConstraints();
+        // 1. Get or Create Category
+        $category = Category::firstOrCreate(
+            ['slug' => Str::slug('Injection Moulding Solutions')],
+            [
+                'name' => 'Injection Moulding Solutions',
+                'description' => 'Advanced automation and control systems for injection moulding machines.',
+                'status' => 'active',
+            ]
+        );
 
-        // 1. Create Category
-        $category = Category::create([
-            'name' => 'Injection Moulding Solutions',
-            'slug' => Str::slug('Injection Moulding Solutions'),
-            'description' => 'Advanced automation and control systems for injection moulding machines.',
-            'status' => 'active',
-        ]);
+        $productsData = [
+            [
+                'name' => 'SG101',
+                'model' => 'SG101 Series',
+                'subtitle' => '10.1" HMI | New Generation Controller',
+                'list_badge' => 'POPULAR',
+                'tagline' => 'Advanced HMI Controller for Injection Molding Machines',
+                'badge' => 'INJECTION MOLDING CONTROLLERS',
+                'short_description' => 'A next-generation 10.1" HMI controller engineered for high-speed injection molding applications.',
+                'hero_description' => "A next-generation 10.1\" HMI controller engineered for high-speed injection molding applications.\n\nSG101 delivers enhanced UI clarity, intelligent automation, and real-time performance analytics — built for accuracy, reliability, and Industry 4.0 requirements.",
+                'image' => '/images/injection-molding/hmi-controller.png',
+                'features' => [
+                    'Real-time monitoring',
+                    'Wi-Fi enabled',
+                    'High clarity 1024×600 display',
+                ],
+                'specs' => [
+                    ['label' => 'Screen Size', 'value' => '10.1"'],
+                    ['label' => 'Suitable For', 'value' => 'All IM'],
+                    ['label' => 'I/O Capacity', 'value' => 'Up to 64'],
+                    ['label' => 'Wi-Fi', 'value' => '1'], // Boolean represented as string for uniform handling
+                ]
+            ],
+            [
+                'name' => 'SG121',
+                'model' => 'SG121',
+                'subtitle' => '12" HMI | Premium Controller',
+                'list_badge' => 'PREMIUM',
+                'tagline' => 'Premium HMI Controller',
+                'image' => '/images/injection-molding/hmi-controller.png',
+                'features' => [
+                    'Extended I/O support',
+                    'Advanced diagnostics',
+                    'Multi-protocol connectivity',
+                ],
+                'specs' => [
+                    ['label' => 'Screen Size', 'value' => '12"'],
+                    ['label' => 'Suitable For', 'value' => 'All IM'],
+                    ['label' => 'I/O Capacity', 'value' => 'High'],
+                    ['label' => 'Wi-Fi', 'value' => '1'],
+                ]
+            ],
+            [
+                'name' => 'SUPER',
+                'model' => 'SUPER',
+                'subtitle' => '7" HMI | Toggle Machine Specialist',
+                'image' => '/images/injection-molding/hmi-controller.png',
+                'features' => [
+                    'Compact design',
+                    'Toggle machine optimized',
+                    'Cost-effective solution',
+                ],
+                'specs' => [
+                    ['label' => 'Screen Size', 'value' => '7"'],
+                    ['label' => 'Suitable For', 'value' => 'Toggle IM'],
+                    ['label' => 'I/O Capacity', 'value' => 'Medium'],
+                    ['label' => 'Wi-Fi', 'value' => '0'],
+                ]
+            ],
+            [
+                'name' => 'FLEXEM',
+                'model' => 'FLEXEM',
+                'subtitle' => '10.1" HMI | Versatile Controller',
+                'list_badge' => 'VERSATILE',
+                'image' => '/images/injection-molding/hmi-controller.png',
+                'features' => [
+                    'Blow & IM compatible',
+                    'Flexible configuration',
+                    'Modern interface',
+                ],
+                'specs' => [
+                    ['label' => 'Screen Size', 'value' => '10.1"'],
+                    ['label' => 'Suitable For', 'value' => 'Blow/IM'],
+                    ['label' => 'I/O Capacity', 'value' => 'Medium'],
+                    ['label' => 'Wi-Fi', 'value' => '1'],
+                ]
+            ],
+            [
+                'name' => 'SV84',
+                'model' => 'SV84',
+                'subtitle' => '7" HMI | Compact Controller',
+                'image' => '/images/injection-molding/hmi-controller.png',
+                'features' => [
+                    'Space-saving design',
+                    'Essential features',
+                    'Easy integration',
+                ]
+            ],
+            [
+                'name' => 'SS57',
+                'model' => 'SS57',
+                'subtitle' => '5.7" HMI | Entry-Level Controller',
+                'image' => '/images/injection-molding/hmi-controller.png',
+                'features' => [
+                    'Budget-friendly',
+                    'Core functionality',
+                    'Simple operation',
+                ]
+            ],
+            [
+                'name' => 'SSB / I/O Systems',
+                'model' => 'SSB',
+                'subtitle' => '4 Line Display',
+                'image' => '/images/injection-molding/hmi-controller.png',
+                'features' => [
+                    'Scalable I/O options',
+                    'PLC integration',
+                    'Industrial grade',
+                ]
+            ],
+            [
+                'name' => 'AMPLIFIER CARD',
+                'model' => 'AMPLIFIER CARD',
+                'subtitle' => 'Accessory Module',
+                'image' => '/images/injection-molding/hmi-controller.png',
+                'features' => [
+                    'Signal amplification',
+                    'System expansion',
+                    'OEM compatible',
+                ]
+            ],
+            [
+                'name' => '40 I/O Board System',
+                'model' => '40 I/O Board',
+                'subtitle' => '16-Bit Microchip® DSP Processor',
+                'image' => '/images/injection-molding/hmi-controller.png',
+                'features' => [
+                    'Onsite programmable',
+                    'Advanced Adaptive PID control',
+                    '4 Nos. digitally user calibrated',
+                ]
+            ],
+            [
+                'name' => '32 I/O Board System',
+                'model' => '32 I/O Board',
+                'subtitle' => '16-Bit Microchip® DSP Processor',
+                'image' => '/images/injection-molding/hmi-controller.png',
+                'features' => [
+                    'Onsite programmable',
+                    'Advanced Adaptive PID control',
+                    '4 Nos. digitally user calibrated',
+                ]
+            ],
+            [
+                'name' => '64 I/O Board System',
+                'model' => '64 I/O Board',
+                'subtitle' => '32-Bit ARM-Cortex M4 Embedded Processor',
+                'image' => '/images/injection-molding/hmi-controller.png',
+                'features' => [
+                    'Field-programmable',
+                    '8 Nos. digitally user calibrated',
+                    'Single board form with LED indication',
+                ]
+            ],
+        ];
 
-        // 2. Create Product SG101
-        $product = Product::create([
-            'category_id' => $category->id,
-            'name' => 'SG101',
-            'model' => 'SG101 Series',
-            'tagline' => 'Advanced HMI Controller for Injection Molding Machines',
-            'badge' => 'INJECTION MOLDING CONTROLLERS',
-            'short_description' => 'A next-generation 10.1" HMI controller engineered for high-speed injection molding applications.',
-            'hero_description' => "A next-generation 10.1\" HMI controller engineered for high-speed injection molding applications.\n\nSG101 delivers enhanced UI clarity, intelligent automation, and real-time performance analytics — built for accuracy, reliability, and Industry 4.0 requirements.",
-            'image' => '/assets/img/SG101.png',
-            'status' => 'active',
-        ]);
+        foreach ($productsData as $pData) {
+            $features = $pData['features'] ?? [];
+            $specs = $pData['specs'] ?? [];
+            unset($pData['features'], $pData['specs']);
 
-        // 3. Add Specs (Technical Specifications)
-        $product->specs()->createMany([
-            ['label' => 'Screen Size', 'value' => '10.1"'],
-            ['label' => 'Resolution', 'value' => '1024×600'],
-            ['label' => 'CPU', 'value' => '32-BIT ARM CORTEX M3'],
-            ['label' => 'LCD Backlight', 'value' => 'LED-TYPE DIGITALLY CONTROLLED'],
-            ['label' => 'Number of Keys', 'value' => '55 KEYS WITH LED INDICATORS'],
-            ['label' => 'Machine Scan Time', 'value' => '1 MSEC'],
-            ['label' => 'MCM Scan Time', 'value' => '1 MSEC'],
-            ['label' => 'Communication Ports', 'value' => 'USBX1, ETHERNET OR RS232'],
-            ['label' => 'I/O Board Interface', 'value' => 'UTP CAT6 CABLE WITH REMOTE INTERFACE UP TO 5M'],
-            ['label' => 'Data Retention', 'value' => '20GB OPTIONAL MODULE'],
-            ['label' => 'Construction', 'value' => 'ABS BLEND RUGGED BODY WITH SHOCK-ABSORBING LINING'],
-            ['label' => 'I/O Capacity', 'value' => '32, 48 or 64 outputs'],
-            ['label' => 'Best For', 'value' => 'All Injection Moulding Machines'],
-        ]);
+            $pData['category_id'] = $category->id;
+            $pData['status'] = 'active';
 
-        // 8. Add Downloads
-        $product->downloads()->createMany([
-            ['title' => 'Product Brochure', 'file_path' => '/assets/docs/SG101_Brochure.pdf'],
-            ['title' => 'Detailed Technical Specifications', 'file_path' => '/assets/docs/SG101_Specs.pdf'],
-            ['title' => 'Wiring Diagram', 'file_path' => '/assets/docs/SG101_Wiring.pdf'],
-            ['title' => 'Communication Interface Guide', 'file_path' => '/assets/docs/SG101_Interface.pdf'],
-            ['title' => 'Installation & Mounting Manual', 'file_path' => '/assets/docs/SG101_Manual.pdf'],
-        ]);
+            $product = Product::updateOrCreate(
+                ['name' => $pData['name']],
+                $pData
+            );
 
-        // 4. Add Features
-        $product->features()->createMany([
-            ['feature' => 'High precision control algorithm'],
-            ['feature' => 'User-friendly interface with touch support'],
-            ['feature' => 'Real-time monitoring and data logging'],
-            ['feature' => 'Support for multi-stage injection'],
-        ]);
+            // Sync Features
+            if (!empty($features)) {
+                $product->features()->delete();
+                foreach ($features as $feature) {
+                    $product->features()->create(['feature' => $feature]);
+                }
+            }
 
-        // 5. Add Key Features
-        $product->keyFeatures()->createMany([
-            [
-                'title' => 'Rich Graphical HMI',
-                'description' => '10.1" high-resolution (1024×600, 16.7M colors) display ensures clarity and enhanced UI experience.',
-                'icon' => 'pi pi-desktop',
-            ],
-            [
-                'title' => 'WiFi / IoT Enabled',
-                'description' => 'Remote monitoring, daily report management, and in-depth SPC analytics over Wi-Fi connectivity.',
-                'icon' => 'pi pi-wifi',
-            ],
-            [
-                'title' => 'Real-Time Monitoring',
-                'description' => 'Live visualization of machine parameters: cycle time, pressure, temperature, status, alarms & energy consumption.',
-                'icon' => 'pi pi-chart-line',
-            ],
-            [
-                'title' => 'Multi-Stage Execution Control',
-                'description' => 'Digital & proportional outputs programmable for each execution stage.',
-                'icon' => 'pi pi-cog',
-            ],
-            [
-                'title' => 'Rugged Industrial Build',
-                'description' => 'ABS shock-absorbing enclosure designed for long-term industrial use.',
-                'icon' => 'pi pi-shield',
-            ],
-            [
-                'title' => 'USB & SD Storage Support',
-                'description' => 'On-field data transfer & calibration; optional 20GB long-term data retention module.',
-                'icon' => 'pi pi-database',
-            ],
-        ]);
-
-        // 6. Add Components
-        $product->components()->createMany([
-            [
-                'title' => 'Main Control Module',
-                'description' => 'The heart of the SG101, managing all logic and I/O.',
-                'image' => '/assets/img/components/main_module.png',
-            ],
-            [
-                'title' => 'HMI Panel',
-                'description' => 'Robust industrial-grade display unit.',
-                'image' => '/assets/img/components/hmi_panel.png',
-            ],
-        ]);
-
-        // 7. Add Use Cases
-        $product->useCases()->createMany([
-            [
-                'title' => 'Automotive Parts',
-                'description' => 'Used in manufacturing high-tolerance automotive plastic components.',
-                'image' => '/assets/img/use-cases/automotive.png',
-            ],
-            [
-                'title' => 'Medical Grade Plastics',
-                'description' => 'Ideal for clean-room environments and precise medical device production.',
-                'image' => '/assets/img/use-cases/medical.png',
-            ],
-        ]);
+            // Sync Comparison Specs
+            if (!empty($specs)) {
+                foreach ($specs as $spec) {
+                    $product->specs()->updateOrCreate(
+                        ['label' => $spec['label']],
+                        ['value' => $spec['value']]
+                    );
+                }
+            }
+        }
     }
 }

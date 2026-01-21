@@ -8,28 +8,36 @@ import {
     FaCogs,
     FaShieldAlt,
     FaUsb,
+    FaDatabase,
 } from "react-icons/fa";
 
 const KeyFeaturesSection = ({ product }) => {
-    // Mapping of icons to features
-    const iconMap = {
-        "hmi": <FaDesktop size={36} />,
-        "wifi": <FaWifi size={36} />,
-        "monitoring": <FaChartLine size={36} />,
-        "control": <FaCogs size={36} />,
-        "rugged": <FaShieldAlt size={36} />,
-        "storage": <FaUsb size={36} />,
+    // Mapping of PrimeIcons to React Icons
+    const renderIcon = (iconStr) => {
+        const size = 32;
+        if (!iconStr || typeof iconStr !== 'string') return <FaCogs size={size} />;
+
+        if (iconStr.includes('pi-desktop')) return <FaDesktop size={size} />;
+        if (iconStr.includes('pi-wifi')) return <FaWifi size={size} />;
+        if (iconStr.includes('pi-chart-line')) return <FaChartLine size={size} />;
+        if (iconStr.includes('pi-cog')) return <FaCogs size={size} />;
+        if (iconStr.includes('pi-shield')) return <FaShieldAlt size={size} />;
+        if (iconStr.includes('pi-database')) return <FaDatabase size={size} />;
+        if (iconStr.includes('pi-usb')) return <FaUsb size={size} />;
+
+        return <FaCogs size={size} />;
     };
 
-    // Logic to get 6 features with icons
-    const features = product.key_features || product.features?.slice(0, 6).map((f, index) => {
-        const icons = ["hmi", "wifi", "monitoring", "control", "rugged", "storage"];
-        return {
-            title: f.title || f.feature?.split(':')[0] || "Key Feature",
-            description: f.description || f.feature?.split(':')[1] || f.feature,
-            icon: iconMap[icons[index]] || <FaCogs size={36} />,
-        };
-    }) || [];
+    // Logic to get features with icons
+    const features = product.key_features?.map((f) => ({
+        title: f.title,
+        description: f.description,
+        icon: renderIcon(f.icon),
+    })) || product.features?.slice(0, 6).map((f) => ({
+        title: f.feature?.split(':')[0] || "Key Feature",
+        description: f.feature?.split(':')[1] || f.feature,
+        icon: <FaCogs size={32} />,
+    })) || [];
 
     return (
         <section className="bg-[#02101c] text-white py-24 px-6 md:px-12 relative overflow-hidden">

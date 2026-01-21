@@ -14,16 +14,19 @@ class ProductController extends Controller
     {
         return response()->json(
             Product::whereHas('category', function ($q) use ($slug) {
-                    $q->where('slug', $slug);
-                })
+                $q->where('slug', $slug);
+            })
                 ->where('status', 'active')
+                ->with(['features', 'downloads', 'specs'])
                 ->select([
                     'id',
                     'category_id',
                     'name',
                     'model',
+                    'subtitle',
                     'tagline',
                     'badge',
+                    'list_badge',
                     'short_description',
                     'hero_description',
                     'image'
@@ -40,6 +43,7 @@ class ProductController extends Controller
     {
         return response()->json(
             Product::with([
+                'category',
                 'features',
                 'keyFeatures',
                 'specs',
