@@ -1,39 +1,41 @@
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL;
 
+// Helper to handle fetch errors
+async function safeFetch(url, options = {}) {
+    try {
+        const res = await fetch(url, options);
+        if (!res.ok) {
+            console.error(`API Error: ${res.status} ${res.statusText} at ${url}`);
+            return null;
+        }
+        return await res.json();
+    } catch (error) {
+        console.error(`Fetch Failure: ${error.message} at ${url}`);
+        return null;
+    }
+}
+
 /* ===============================
    Categories
 ================================ */
 export async function fetchCategories() {
-    const res = await fetch(`${API_BASE}/categories`, {
-        cache: "no-store",
-    });
-
-    if (!res.ok) throw new Error("Failed to fetch categories");
-    return res.json();
+    return safeFetch(`${API_BASE}/categories`, { cache: "no-store" });
 }
 
 /* ===============================
    Products by category
 ================================ */
 export async function fetchProductsByCategory(slug) {
-    const res = await fetch(`${API_BASE}/products/${slug}`, {
-        cache: "no-store",
-    });
-
-    if (!res.ok) throw new Error("Failed to fetch products");
-    return res.json();
+    return safeFetch(`${API_BASE}/products/${slug}`, { cache: "no-store" });
 }
 
 /* ===============================
    Single product (FULL DATA)
 ================================ */
 export async function fetchProduct(id) {
-    const res = await fetch(`${API_BASE}/product/${id}`, {
-        cache: "no-store",
-    });
-
-    if (!res.ok) throw new Error("Failed to fetch product");
-    return res.json();
+    const data = await safeFetch(`${API_BASE}/product/${id}`, { cache: "no-store" });
+    if (!data) throw new Error(`Failed to fetch product ${id}`); // Keep throw for critical page data
+    return data;
 }
 
 /* ===============================
@@ -56,118 +58,64 @@ export async function sendEnquiry(data) {
    Blogs
 ================================ */
 export async function fetchBlogs(params = {}) {
-    try {
-        const urlArgs = new URLSearchParams({
-            rest_route: '/wp/v2/posts',
-            _embed: 'true',
-            ...params
-        }).toString();
+    const urlArgs = new URLSearchParams({
+        rest_route: '/wp/v2/posts',
+        _embed: 'true',
+        ...params
+    }).toString();
 
-        const res = await fetch(`https://blogs.vignanelectronics.com/wp/?${urlArgs}`, {
-            method: 'GET',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            next: { revalidate: 60 }, // ISR: Revalidate every 60 seconds
-        });
-
-        if (!res.ok) {
-            throw new Error('Failed to fetch blogs');
-        }
-
-        const data = await res.json();
-        return data;
-    } catch (error) {
-        console.error('Error fetching blogs:', error);
-        return [];
-    }
+    return safeFetch(`https://blogs.vignanelectronics.com/wp/?${urlArgs}`, {
+        method: 'GET',
+        headers: { 'Content-Type': 'application/json' },
+        next: { revalidate: 60 },
+    });
 }
 
 export async function fetchBlog(slug) {
-    try {
-        const res = await fetch(`https://blogs.vignanelectronics.com/wp/?rest_route=/wp/v2/posts&slug=${slug}&_embed`, {
-            method: 'GET',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            next: { revalidate: 60 },
-        });
-
-        if (!res.ok) {
-            throw new Error('Failed to fetch blog');
-        }
-
-        const data = await res.json();
-        // WordPress returns an array when searching by slug
-        return data.length > 0 ? data[0] : null;
-    } catch (error) {
-        console.error('Error fetching blog:', error);
-        return null;
-    }
+    const data = await safeFetch(`https://blogs.vignanelectronics.com/wp/?rest_route=/wp/v2/posts&slug=${slug}&_embed`, {
+        method: 'GET',
+        headers: { 'Content-Type': 'application/json' },
+        next: { revalidate: 60 },
+    });
+    return data && data.length > 0 ? data[0] : null;
 }
 
 /* ===============================
    Video Tutorials
 ================================ */
 export async function fetchVideoTutorials() {
-    const res = await fetch(`${API_BASE}/video-tutorials`, {
-        cache: "no-store",
-    });
-
-    if (!res.ok) throw new Error("Failed to fetch video tutorials");
-    return res.json();
+    return safeFetch(`${API_BASE}/video-tutorials`, { cache: "no-store" });
 }
 
 /* ===============================
    Downloads
 ================================ */
 export async function fetchDownloads() {
-    const res = await fetch(`${API_BASE}/downloads`, {
-        cache: "no-store",
-    });
-
-    if (!res.ok) throw new Error("Failed to fetch downloads");
-    return res.json();
+    return safeFetch(`${API_BASE}/downloads`, { cache: "no-store" });
 }
 
 /* ===============================
    Events
 ================================ */
 export async function fetchEvents() {
-    const res = await fetch(`${API_BASE}/events`, {
-        cache: "no-store",
-    });
-
-    if (!res.ok) throw new Error("Failed to fetch events");
-    return res.json();
+    return safeFetch(`${API_BASE}/events`, { cache: "no-store" });
 }
 
 export async function fetchEvent(id) {
-    const res = await fetch(`${API_BASE}/events/${id}`, {
-        cache: "no-store",
-    });
-
-    if (!res.ok) throw new Error("Failed to fetch event");
-    return res.json();
+    const data = await safeFetch(`${API_BASE}/events/${id}`, { cache: "no-store" });
+    if (!data) throw new Error(`Failed to fetch event ${id}`);
+    return data;
 }
 
 /* ===============================
    Careers
 ================================ */
 export async function fetchCareers() {
-    const res = await fetch(`${API_BASE}/careers`, {
-        cache: "no-store",
-    });
-
-    if (!res.ok) throw new Error("Failed to fetch careers");
-    return res.json();
+    return safeFetch(`${API_BASE}/careers`, { cache: "no-store" });
 }
 
 export async function fetchCareer(id) {
-    const res = await fetch(`${API_BASE}/careers/${id}`, {
-        cache: "no-store",
-    });
-
-    if (!res.ok) throw new Error("Failed to fetch career");
-    return res.json();
+    const data = await safeFetch(`${API_BASE}/careers/${id}`, { cache: "no-store" });
+    if (!data) throw new Error(`Failed to fetch career ${id}`);
+    return data;
 }
