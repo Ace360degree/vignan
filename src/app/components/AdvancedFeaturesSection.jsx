@@ -31,13 +31,13 @@ const AdvancedFeaturesSection = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
 
                     {/* ================= CARD 1 ================= */}
-                    <div className="group relative rounded-2xl overflow-hidden">
+                    <div className="group relative border-3 border-[#668f99] rounded-2xl overflow-hidden min-h-[420px]">
 
                         {/* Solid Blue Border */}
                         <div className="absolute inset-0 rounded-2xl p-[2px] bg-[#7cc6ff]/70 group-hover:bg-[#93d4e3] transition-all duration-300 shadow-[0_0_30px_rgba(124,198,255,0.15)]" />
 
                         {/* Card Body */}
-                        <div className="relative rounded-[14px] h-full p-8 bg-gradient-to-b from-[#0f3554] to-[#020f1d] overflow-hidden">
+                        <div className="relative rounded-[14px] h-full p-8 bg-gradient-to-b from-[#0f3554] to-[#020f1d] overflow-hidden flex flex-col justify-end">
 
                             {/* Background Image */}
                             <div className="absolute inset-0 opacity-30">
@@ -50,7 +50,7 @@ const AdvancedFeaturesSection = () => {
                             </div>
 
                             {/* Content */}
-                            <div className="relative z-10 max-w-md">
+                            <div className="relative z-10 max-w-md pb-4">
                                 <div className="w-14 h-14 mb-6 rounded-xl bg-[#0c2e4e]/50 flex items-center justify-center text-[#7cc6ff]">
                                     <FaBrain size={26} />
                                 </div>
@@ -72,13 +72,13 @@ const AdvancedFeaturesSection = () => {
                     </div>
 
                     {/* ================= CARD 2 ================= */}
-                    <div className="group relative rounded-2xl overflow-hidden">
+                    <div className="group relative border-3 border-[#668f99] rounded-2xl overflow-hidden min-h-[420px]">
 
                         {/* Solid Blue Border */}
                         <div className="absolute inset-0 rounded-2xl p-[2px] bg-[#7cc6ff]/70 group-hover:bg-[#93d4e3] transition-all duration-300 shadow-[0_0_30px_rgba(124,198,255,0.15)]" />
 
                         {/* Card Body */}
-                        <div className="relative rounded-[14px] h-full p-8 bg-gradient-to-b from-[#0f3554] to-[#020f1d] overflow-hidden">
+                        <div className="relative rounded-[14px] h-full p-8 bg-gradient-to-b from-[#0f3554] to-[#020f1d] overflow-hidden flex flex-col justify-end">
 
                             {/* Background Image */}
                             <div className="absolute inset-0 opacity-30">
@@ -91,7 +91,7 @@ const AdvancedFeaturesSection = () => {
                             </div>
 
                             {/* Content */}
-                            <div className="relative z-10 max-w-md">
+                            <div className="relative z-10 max-w-md pb-4">
                                 <div className="w-14 h-14 mb-6 rounded-xl bg-[#0c2e4e]/50 flex items-center justify-center text-[#7cc6ff]">
                                     <FaCogs size={26} />
                                 </div>

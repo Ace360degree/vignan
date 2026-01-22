@@ -21,15 +21,15 @@ export default function InjectionMoldingHero() {
                 <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
                     {/* Left content */}
                     <div className="w-full lg:w-1/2 text-white">
-                        <div className="inline-flex items-center px-4 py-2 rounded-full border border-yellow-400/30 bg-yellow-400/10 text-xs mb-6">
-                            <span className="w-2 h-2 bg-yellow-400 rounded-full mr-2"></span>
-                            <span className="text-yellow-400 font-medium tracking-wide">INJECTION MOLDING SOLUTIONS</span>
+                        <div className="inline-flex items-center px-4 py-2 rounded-full border border-[#d7b264]  text-xs mb-6">
+                            <span className="w-2 h-2 bg-[#d7b264] rounded-full mr-2"></span>
+                            <span className=" font-medium tracking-wide">INJECTION MOLDING SOLUTIONS</span>
                         </div>
 
                         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
                             Injection
                             <br />
-                            <span className="text-sky-300">Moulding</span> Solutions
+                            <span className="text-[#8ed3e3]">Moulding</span> Solutions
                         </h1>
 
                         <p className="text-base md:text-lg text-white/90 max-w-xl mb-4 leading-relaxed">

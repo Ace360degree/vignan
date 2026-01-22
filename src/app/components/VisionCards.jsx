@@ -2,44 +2,44 @@
 
 import React from "react";
 import {
-    FaUsers,
+    FaBullseye,
+    FaAward,
+    FaWifi,
     FaCogs,
-    FaCubes,
-    FaLeaf,
-    FaSlidersH,
-    FaShieldAlt,
+    FaDesktop,
+    FaClock,
 } from "react-icons/fa";
 
 const cards = [
     {
-        icon: <FaUsers size={36} />,
-        title: "User-centric Interfaces",
-        description: "Designed for ease of operation with intuitive control layouts.",
+        icon: <FaBullseye size={36} />,
+        title: "Precision Control",
+        description: "Advanced algorithms ensure high repeatability and stable injection cycles.",
+    },
+    {
+        icon: <FaAward size={36} />,
+        title: "Market Proven",
+        description: "Trusted by 50+ OEMs and thousands of installations worldwide.",
+    },
+    {
+        icon: <FaWifi size={36} />,
+        title: "IoT Enabled",
+        description: "Wi-Fi and Ethernet connectivity for remote monitoring and diagnostics.",
     },
     {
         icon: <FaCogs size={36} />,
-        title: "Robust Hardware",
-        description: "Industry-tested components built to perform in demanding conditions.",
+        title: "All Machine Adaptable",
+        description: "Toggle, direct-locking, vertical injection, and customized machines.",
     },
     {
-        icon: <FaCubes size={36} />,
-        title: "Modular System",
-        description: "Scalable control systems adaptable to multiple machine types.",
+        icon: <FaDesktop size={36} />,
+        title: "User-Friendly Interface",
+        description: "Graphical HMIs designed for operators and technicians.",
     },
     {
-        icon: <FaLeaf size={36} />,
-        title: "Sustainable Engineering",
-        description: "Solutions that reduce waste and optimize energy consumption.",
-    },
-    {
-        icon: <FaSlidersH size={36} />,
-        title: "Flexible Configuration",
-        description: "Easily configurable systems tailored to diverse applications.",
-    },
-    {
-        icon: <FaShieldAlt size={36} />,
+        icon: <FaClock size={36} />,
         title: "Long-term Reliability",
-        description: "Built for continuous operation in industrial environments.",
+        description: "Rugged hardware built for continuous industrial operations.",
     },
 ];
 
@@ -51,16 +51,15 @@ const VisionCards = () => {
             <div className="relative max-w-7xl mx-auto text-center z-10">
                 {/* Heading */}
                 <p className="text-[#F7C948] uppercase text-xs font-semibold tracking-widest mb-4">
-                    Philosophy We Believe
+                    Why Choose Us
                 </p>
 
                 <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                    Many Solutions, <span className="text-[#7cc6ff]">One Vision</span>: Reliable Automation for All
+                    Why <span className="text-[#8ed3e3]">Vignan</span> Controllers
                 </h2>
 
                 <p className="text-gray-300 max-w-3xl mx-auto mb-16 leading-relaxed">
-                    At Vignan, we believe innovation should be practical, accessible, and engineered
-                    for long-term success. This philosophy drives every solution we design.
+                    Industry-leading solutions designed for performance, reliability, and ease of use.
                 </p>
 
                 {/* Cards Grid — 6 cards */}

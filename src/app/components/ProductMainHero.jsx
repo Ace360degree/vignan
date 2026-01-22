@@ -55,9 +55,9 @@ export default function ProductMainHero() {
             <h1 className="text-4xl md:text-5xl font-bold leading-tight mb-4">
               Products Built for
               <br />
-              <span className="text-yellow-400">Industrial Performance</span>
+              <span className="text-[#d7b264]">Industrial Performance</span>
               <span className="inline-block ml-2 mr-2">&</span>
-              <span className="text-sky-300">Precision Automation</span>
+              <span className="text-[#8ed3e3]">Precision Automation</span>
             </h1>
 
             <p className="text-sm text-white/80 max-w-xl mb-6">
@@ -77,19 +77,19 @@ export default function ProductMainHero() {
 
             <div className="flex gap-8 items-end text-white">
               <div>
-                <div className="text-3xl font-bold text-yellow-400">
+                <div className="text-3xl font-bold text-[#D7B264]">
                   <CountUp to={35} suffix=" +" run={inView} />
                 </div>
                 <div className="text-xs text-white/70">years of experience</div>
               </div>
               <div>
-                <div className="text-3xl font-bold text-yellow-400">
+                <div className="text-3xl font-bold text-[#D7B264]">
                   <CountUp to={500} suffix=" +" run={inView} />
                 </div>
                 <div className="text-xs text-white/70">Global Deployments</div>
               </div>
               <div>
-                <div className="text-3xl font-bold text-yellow-400">
+                <div className="text-3xl font-bold text-[#D7B264]">
                   <CountUp to={50} suffix=" +" run={inView} />
                 </div>
                 <div className="text-xs text-white/70">OEM Partners</div>

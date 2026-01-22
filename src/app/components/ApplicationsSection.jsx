@@ -48,7 +48,7 @@ export default function ApplicationsSection() {
       {/* Background Grid Pattern */}
       <div className="absolute inset-0 z-0 opacity-20"
         style={{
-          backgroundImage: `linear-gradient(#2974B3 1px, transparent 1px), linear-gradient(90deg, #2974B3 1px, transparent 1px)`,
+          backgroundImage: `linear-gradient(#2974B3 2px, transparent 2px), linear-gradient(90deg, #2974B3 1px, transparent 1px)`,
           backgroundSize: '60px 60px'
         }}>
       </div>

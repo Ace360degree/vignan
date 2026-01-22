@@ -16,6 +16,8 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --primary-blue: #2974B3;
+  --primary-yellow: #D7B264;
 }
 
 @theme inline {
