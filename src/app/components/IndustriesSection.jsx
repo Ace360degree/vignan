@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay } from "swiper/modules";
 import "swiper/css";
@@ -154,9 +155,9 @@ export default function IndustriesSection() {
           </button>
         </div>
 
-        <button className="theme-btn tracking-widest">
+        <Link href="/industries" className="theme-btn tracking-widest">
           Explore Industries
-        </button>
+        </Link>
       </div>
     </section>
   );

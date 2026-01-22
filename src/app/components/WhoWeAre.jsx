@@ -2,7 +2,7 @@ import React from "react";
 
 const WhoWeAre = () => {
   return (
-    <section className="relative bg-[#02101c] pb-20 z-20 -mt-34 flex justify-center px-6">
+    <section className="relative bg-[#02101c] pb-20 pt-20 z-20 -mt-34 flex justify-center px-6">
       <div className="w-full fade-in-up max-w-7xl font-outfit grid gap-6 md:grid-cols-2">
         {/* WHO WE ARE */}
         <div className="bg-gradient-to-b from-[#8ED3E3] to-[#09243D] rounded-2xl shadow-lg text-white p-8 md:p-10 flex flex-col justify-between">

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination } from "swiper/modules";
@@ -18,24 +19,24 @@ const Hero = () => {
       <MobileSlider />
 
       <div className="background w-screen overflow-hidden box-border bg-gradient-to-b from-[#07172c] to-[#09253d]">
-        <div className="relative fade-in-up w-full h-auto md:min-h-[calc(100vh-15vh)] pb-80 md:pb-32 overflow-hidden">
+        <div className="relative fade-in-up w-full min-h-[500px] md:min-h-0 xl:min-h-[calc(100vh-12vh)] pt-10 pb-20 md:pt-0 md:pb-32 xl:pb-32 overflow-hidden flex flex-col justify-center">
 
-          {/* ✅ Static Background Layer (Machine & Arrow) - Increased size and adjusted position */}
-          <div className="absolute top-1/2 right-10 -translate-y-1/2 w-[65%] h-full z-0 pointer-events-none opacity-50 md:opacity-100">
+          {/* ✅ Static Background Layer (Machine & Arrow) - Hidden on Tablet (incl. iPad Pro), Visible on Desktop (xl+) */}
+          <div className="absolute hidden xl:block top-1/2 right-0 -translate-y-1/2 w-[60%] h-full z-0 pointer-events-none opacity-100">
             <Image
               src="/images/homepage/bg-right.png"
               alt="Machine Diagram"
               fill
-              className="object-contain object-center scale-90 md:scale-95"
+              className="object-contain object-right scale-95"
               priority
             />
           </div>
 
           {/* ✅ Hero Container: Product | Text | Space */}
-          <div className="relative z-10 w-full h-full max-w-[1600px] mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center justify-center md:justify-between gap-10">
+          <div className="relative z-10 w-full md:h-full max-w-[1600px] mx-auto px-6 md:px-20 flex flex-col md:flex-row-reverse xl:flex-row items-center justify-center md:justify-between gap-6 xl:gap-10">
 
-            {/* ⬅️ Left Section: Product Carousel */}
-            <div className="w-full ml-10 mb-20 md:w-[35%] lg:w-[30%] h-[350px] md:h-[600px] relative mt-16 md:mt-0 flex items-center justify-center">
+            {/* ⬅️ Product Carousel - (Right on Tablet, Left on Desktop) */}
+            <div className="w-full hidden md:block md:w-[40%] xl:w-[32%] h-[400px] md:h-[550px] xl:h-[600px] relative mt-16 md:mt-0 flex items-center justify-center">
               <Swiper
                 modules={[Autoplay, Pagination]}
                 slidesPerView={1}
@@ -47,7 +48,7 @@ const Hero = () => {
                 {products.map((img, i) => (
                   <SwiperSlide key={i}>
                     <div className="relative w-full h-full flex items-center justify-center">
-                      <div className="relative w-[85%] h-[85%]">
+                      <div className="relative w-[90%] h-[90%]">
                         <Image
                           src={img}
                           alt={`Product ${i + 1}`}
@@ -62,32 +63,32 @@ const Hero = () => {
               </Swiper>
             </div>
 
-            {/* 🚀 Center Section: Restored Info Part (The "Between" area) */}
-            <div className="relative md:absolute -ml-10 mt-10 md:-mt-70 inset-0 flex flex-col items-center md:items-start lg:items-center justify-center z-10 text-center md:text-left lg:text-center text-white px-6 md:pl-12 lg:px-6 pointer-events-none">
-              <div className="pointer-events-auto flex flex-col items-center md:items-start lg:items-center">
-                <p className="text-xs md:text-sm mb-6 tracking-wider border border-yellow-400 p-3 md:p-4 rounded-full uppercase mb-3 text-white">
+            {/* 🚀 Info Part - (Left on Tablet, Center/Right on Desktop) */}
+            <div className="w-full md:w-[60%] xl:w-[38%] mb-30 md:mb-0  z-10 text-center md:text-left xl:text-center text-white">
+              <div className="pointer-events-auto flex flex-col items-center md:items-start xl:items-center">
+                <p className="text-[10px] md:text-sm mb-6 tracking-widest border border-yellow-400 p-3 md:p-3.5 rounded-full uppercase text-white whitespace-nowrap">
                   Imagine. Inspire. Automate.
                 </p>
-                <h1 className="text-4xl font-outfit md:text-5xl lg:text-6xl font-bold mb-4">
+                <h1 className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-bold mb-4 font-outfit leading-tight xl:leading-none">
                   Precision in <br />
-                  <span className="inline-block bg-[#D7B264] px-2 leading-none">Motion</span> Control.
+                  <span className="inline-block bg-[#D7B264] px-2 leading-tight">Motion</span> Control.
                 </h1>
-                <p className="max-w-xl mb-7 mt-7 text-sm md:text-base text-gray-300">
+                <p className="max-w-xl mb-7 mt-4 text-xs md:text-base xl:text-lg text-gray-300 font-medium">
                   Servo & Hydraulic Automation for Machine Builders & OEMs.
                 </p>
-                <div className="flex gap-3 md:gap-4 flex-wrap justify-center md:justify-start lg:justify-center">
-                  <button className="theme-btn tracking-widest text-xs md:text-sm px-4 md:px-6">
+                <div className="flex gap-3 md:gap-4 flex-wrap justify-center md:justify-start xl:justify-center">
+                  <Link href="/product-main" className="theme-btn tracking-widest text-[10px] md:text-xs px-6 py-3 text-center inline-block">
                     Explore Products
-                  </button>
-                  <button className="px-4 md:px-6 py-2 md:py-3 text-xs md:text-sm tracking-widest uppercase border border-white rounded-full hover:bg-white hover:text-black transition">
+                  </Link>
+                  <Link href="/about" className="px-6 py-3 text-[10px] md:text-xs tracking-widest uppercase border border-white rounded-full hover:bg-white hover:text-black transition inline-block font-bold">
                     Learn More
-                  </button>
+                  </Link>
                 </div>
               </div>
             </div>
 
-            {/* ➡️ Right Section: Spacer to make room for Machine Diagram */}
-            <div className="hidden md:block md:w-[25%] lg:w-[30%] shrink-0"></div>
+            {/* ➡️ Right Section: Spacer for Desktop Machine Visibility */}
+            <div className="hidden xl:block xl:w-[30%] h-1 shrink-0"></div>
 
           </div>
 
@@ -100,6 +101,5 @@ const Hero = () => {
     </div>
   );
 };
-
 
 export default Hero;

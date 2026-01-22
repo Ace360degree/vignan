@@ -29,14 +29,14 @@ const ExploreProducts = () => {
               Discover our advanced range of HMIs, controllers, and customized<br />
               automation systems engineered for motion-intensive industries.
             </p>
-            <button className="theme-btn uppercase tracking-widest text-xs mt-6">
+            <Link href="/product-main" className="theme-btn uppercase tracking-widest text-xs mt-6 inline-block">
               See All Products
-            </button>
+            </Link>
           </div>
         </div>
 
         {/* RIGHT (cards grid) */}
-        <div className="min-w-0 h-full flex items-stretch">
+        <div className="min-w-0 mr-10 h-full flex items-stretch">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
             {/* Electronic Driver Cards & I/O Modules - Mobile: 1st, Desktop: 4th */}
             <Link

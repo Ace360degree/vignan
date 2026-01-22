@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 const Philosophy = () => {
   return (
@@ -40,9 +41,9 @@ const Philosophy = () => {
             Each solution we create is designed to reduce downtime, deliver long-term consistency, and support<br /> sustainable manufacturing.
           </p>
 
-          <button className="theme-btn uppercase tracking-wider text-xs">
+          <Link href="/about" className="theme-btn uppercase tracking-wider text-xs inline-block">
             See Our Approach
-          </button>
+          </Link>
         </div>
       </div>
     </section>
