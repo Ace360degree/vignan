@@ -14,7 +14,7 @@ const SupportPage = () => {
                 description="All The Technical Guidance You Need To Install, Operate, Update, And Troubleshoot Your Vignan Controllers — In A Single, Integrated Support Hub."
                 primaryBtn={{
                     text: "OPEN DOWNLOAD CENTER",
-                    link: "/download-center"
+                    link: "/Support/downloads"
                 }}
                 secondaryBtn={{
                     text: "REQUEST SUPPORT",

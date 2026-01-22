@@ -7,14 +7,14 @@ const SupportQuickAccess = () => {
             title: "Documentation",
             description: "Manuals, wiring diagrams, CAD drawings, and technical references grouped by product model and system.",
             linkText: "View Documentation",
-            link: "/support/documentation",
+            link: "/Support/downloads",
             icon: <FaBook className="w-6 h-6" />
         },
         {
             title: "Download Center",
             description: "Central library of all downloadable resources — manuals, wiring diagrams, firmware updates, driver card documents.",
             linkText: "Open Download Center",
-            link: "/support/downloads",
+            link: "/Support/downloads",
             icon: <FaDownload className="w-6 h-6" />
         },
         {
@@ -28,14 +28,14 @@ const SupportQuickAccess = () => {
             title: "Troubleshooting Guides",
             description: "Find solutions to common issues, error codes, and wiring/parameter-related problems — quickly.",
             linkText: "Open Troubleshooting",
-            link: "/support/troubleshooting",
+            link: "/Support/downloads",
             icon: <FaExclamationTriangle className="w-6 h-6" />
         },
         {
             title: "Firmware Updates",
             description: "Access the latest firmware versions and update instructions for each controller model.",
             linkText: "View Firmware Files",
-            link: "/support/firmware",
+            link: "/Support/downloads",
             icon: <FaCloudDownloadAlt className="w-6 h-6" />
         },
         {

@@ -56,7 +56,7 @@ export default function ElectronicDriverCardsPage() {
         <main className="bg-[#02101c]">
             <CommonHero
                 backgroundImage="/images/edriver-cards/bg.png"
-                badge={<div className="flex items-center gap-2"><div className="w-2 h-2 rounded-full bg-yellow-400" />INDUSTRIAL-GRADE PRECISION</div>}
+                badge={<div className="flex items-center gap-2">INDUSTRIAL-GRADE PRECISION</div>}
                 title={<>Electronic <span className="text-cyan-300">Driver Cards</span></>}
                 description={[
                     "Industrial-grade electrohydraulic drivers engineered for precision, reliability, and seamless machine integration.",

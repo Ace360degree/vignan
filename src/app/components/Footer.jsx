@@ -155,17 +155,17 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="#" className="hover:text-yellow-400">
+                <Link href="/Support/downloads" className="hover:text-yellow-400">
                   Product Manuals
                 </Link>
               </li>
               <li>
-                <Link href="#" className="hover:text-yellow-400">
+                <Link href="/Support/downloads" className="hover:text-yellow-400">
                   Firmware Updates
                 </Link>
               </li>
               <li>
-                <Link href="#" className="hover:text-yellow-400">
+                <Link href="/Contact" className="hover:text-yellow-400">
                   Request Support
                 </Link>
               </li>
