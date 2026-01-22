@@ -43,7 +43,7 @@ const DriverCardsApplicationsTable = () => {
                         POPULAR APPLICATIONS
                     </p>
                     <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 font-outfit">
-                        Retrofit <span className="text-cyan-300">Applications</span>
+                        Retrofit <span className="text-[#8ed3e3]">Applications</span>
                     </h2>
                     <p className="text-gray-400 text-lg max-w-2xl mx-auto leading-relaxed">
                         Our retrofit solutions are commonly used across various industrial applications.
@@ -56,19 +56,19 @@ const DriverCardsApplicationsTable = () => {
                         <table className="w-full text-left border-collapse min-w-[800px]">
                             <thead>
                                 <tr className="border-b border-blue-900/50">
-                                    <th className="px-8 py-8 text-cyan-400 font-bold text-xs uppercase tracking-[0.2em]">
+                                    <th className="px-8 py-8 text-[#8ed3e3] font-bold text-xs uppercase tracking-[0.2em]">
                                         DRIVER TYPE
                                     </th>
-                                    <th className="px-8 py-8 text-cyan-400 font-bold text-xs uppercase tracking-[0.2em] text-center">
+                                    <th className="px-8 py-8 text-[#8ed3e3] font-bold text-xs uppercase tracking-[0.2em] text-center">
                                         CHANNELS
                                     </th>
-                                    <th className="px-8 py-8 text-cyan-400 font-bold text-xs uppercase tracking-[0.2em] text-center">
+                                    <th className="px-8 py-8 text-[#8ed3e3] font-bold text-xs uppercase tracking-[0.2em] text-center">
                                         INPUT SUPPLY
                                     </th>
-                                    <th className="px-8 py-8 text-cyan-400 font-bold text-xs uppercase tracking-[0.2em] text-center">
+                                    <th className="px-8 py-8 text-[#8ed3e3] font-bold text-xs uppercase tracking-[0.2em] text-center">
                                         OUTPUT RATING
                                     </th>
-                                    <th className="px-8 py-8 text-cyan-400 font-bold text-xs uppercase tracking-[0.2em] text-center">
+                                    <th className="px-8 py-8 text-[#8ed3e3] font-bold text-xs uppercase tracking-[0.2em] text-center">
                                         CONTROL TYPE
                                     </th>
                                 </tr>

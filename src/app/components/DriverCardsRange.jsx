@@ -8,7 +8,7 @@ const productRange = [
         id: "01",
         icon: <FaBolt />,
         title: "Proportional Amplifier Cards",
-        image: "/images/edriver-cards/bg.png", // Using bg as placeholder if specific card image not found
+        image: "/images/edriver-cards/cards/amplifiercard.png",
         headline: "For linear amplification and PWM control with or without feedback.",
         description: "Engineered for precision valve management, these cards deliver stable, low-noise amplification suitable for high-performance hydraulic controls.",
         capabilities: [
@@ -24,7 +24,7 @@ const productRange = [
         id: "02",
         icon: <FaPowerOff />,
         title: "Relay Driver Cards",
-        image: "/images/edriver-cards/bg.png",
+        image: "/images/edriver-cards/cards/relaydrivercard.png",
         headline: "Reliable ON/OFF switching for industrial machine operations.",
         description: "Designed for applications requiring durable relay control, these cards provide consistent output switching even under high-load cycles.",
         capabilities: [
@@ -39,7 +39,7 @@ const productRange = [
         id: "03",
         icon: <FaSignal />,
         title: "Transistor Driver Cards",
-        image: "/images/edriver-cards/bg.png",
+        image: "/images/edriver-cards/cards/transistordrivercard.png",
         headline: "Stable, high-response current-driven control.",
         description: "These cards offer smooth, consistent current output ideal for systems requiring load current driving and fast response characteristics.",
         capabilities: [
@@ -54,7 +54,7 @@ const productRange = [
         id: "04",
         icon: <FaWaveSquare />,
         title: "Triac Driver Cards",
-        image: "/images/edriver-cards/bg.png",
+        image: "/images/edriver-cards/cards/triacdrivercard.png",
         headline: "High-frequency ON/OFF switching for AC-powered systems.",
         description: "Built for rapidly switching AC loads, these cards maintain reliability and performance even under demanding operating conditions.",
         capabilities: [
@@ -69,7 +69,7 @@ const productRange = [
 
 const DriverCardsRange = () => {
     return (
-        <section className="bg-[#02101c] py-24 px-6 md:px-12">
+        <section className="py-24 px-6 md:px-12" style={{ background: "radial-gradient(circle, #060d21, #09253e)" }}>
             <div className="max-w-7xl mx-auto">
                 {/* Header */}
                 <div className="text-center mb-20">
@@ -77,7 +77,7 @@ const DriverCardsRange = () => {
                         PRODUCT RANGE
                     </p>
                     <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 font-outfit">
-                        Our <span className="text-cyan-300">Driver Cards</span>
+                        Our <span className="text-[#8ed3e3]">Driver Cards</span>
                     </h2>
                     <p className="text-gray-400 text-lg max-w-2xl mx-auto leading-relaxed">
                         Comprehensive electronic driver solutions for every industrial application.
@@ -93,7 +93,7 @@ const DriverCardsRange = () => {
                         >
                             {/* Top Row: Icon/Number and Title */}
                             <div className="flex items-start gap-5 mb-8">
-                                <div className="flex-shrink-0 w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-2xl group-hover:bg-cyan-500 group-hover:text-[#02101c] transition-all duration-500">
+                                <div className="flex-shrink-0 w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-[#8ed3e3] text-2xl group-hover:bg-[#8ed3e3] group-hover:text-[#02101c] transition-all duration-500">
                                     {product.icon}
                                 </div>
                                 <div>
@@ -116,7 +116,7 @@ const DriverCardsRange = () => {
 
                             {/* Content */}
                             <div className="flex-grow flex flex-col">
-                                <h4 className="text-cyan-400 font-bold text-lg mb-4 leading-snug">
+                                <h4 className="text-[#8ed3e3] font-bold text-lg mb-4 leading-snug">
                                     {product.headline}
                                 </h4>
                                 <p className="text-gray-400 text-sm md:text-base mb-8 leading-relaxed font-light">

@@ -68,7 +68,7 @@ const DriverCardsDownloads = () => {
                             RESOURCES
                         </p>
                         <h2 className="text-4xl md:text-5xl font-bold mb-6 font-outfit">
-                            Document <span className="text-cyan-400">Download</span>
+                            Document <span className="text-[#8ed3e3]">Download</span>
                         </h2>
                         <p className="text-gray-400 text-sm md:text-base max-w-xl leading-relaxed">
                             Access all technical documentation, guides, and specifications.
@@ -86,11 +86,11 @@ const DriverCardsDownloads = () => {
                                 className="flex items-center justify-between p-4 md:p-5 rounded-2xl border border-blue-500/20 bg-[#051625] hover:bg-blue-500/10 hover:border-cyan-500/40 transition-all duration-300 group"
                             >
                                 <div className="flex items-center gap-4">
-                                    <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-blue-900/40 text-cyan-400 border border-blue-500/20 group-hover:bg-cyan-500 group-hover:text-[#02101c] transition-all duration-500">
+                                    <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-blue-900/40 text-[#8ed3e3] border border-blue-500/20 group-hover:bg-cyan-500 group-hover:text-[#02101c] transition-all duration-500">
                                         <FaFileAlt size={20} />
                                     </div>
                                     <div className="flex flex-col">
-                                        <span className="text-white font-bold text-sm md:text-base group-hover:text-cyan-300 transition-colors font-outfit">
+                                        <span className="text-white font-bold text-sm md:text-base group-hover:text-[#8ed3e3] transition-colors font-outfit">
                                             {doc.title}
                                         </span>
                                         <span className="text-gray-500 text-[10px] md:text-xs">
@@ -98,7 +98,7 @@ const DriverCardsDownloads = () => {
                                         </span>
                                     </div>
                                 </div>
-                                <div className="flex items-center gap-2 text-cyan-400 group-hover:text-white transition-colors ml-4">
+                                <div className="flex items-center gap-2 text-[#8ed3e3] group-hover:text-white transition-colors ml-4">
                                     <span className="text-[10px] font-bold tracking-widest uppercase">PDF</span>
                                     <FaDownload size={14} />
                                 </div>

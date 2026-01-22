@@ -57,7 +57,7 @@ export default function ElectronicDriverCardsPage() {
             <CommonHero
                 backgroundImage="/images/edriver-cards/bg.png"
                 badge={<div className="flex items-center gap-2">INDUSTRIAL-GRADE PRECISION</div>}
-                title={<>Electronic <span className="text-cyan-300">Driver Cards</span></>}
+                title={<>Electronic <span className="text-[#8ed3e3]">Driver Cards</span></>}
                 description={[
                     "Industrial-grade electrohydraulic drivers engineered for precision, reliability, and seamless machine integration.",
                     "Vignan's range of analog and digital driver cards are built for demanding industrial environments, supporting proportional valves, relays, transistors, and triac-based control systems. Available in 3U and 4U modular formats, they provide stable signal processing for open-loop and closed-loop control applications."
@@ -88,7 +88,7 @@ export default function ElectronicDriverCardsPage() {
 
             <ProductAssistanceForm
                 badge="ENGINEER SUPPORT"
-                title={<>Need help selecting the right <span className="text-cyan-300">driver card?</span></>}
+                title={<>Need help selecting the right <span className="text-[#8ed3e3]">driver card?</span></>}
                 subtitle="Our technical engineers can guide you based on your valve type, control requirement, and panel configuration."
             />
         </main>
