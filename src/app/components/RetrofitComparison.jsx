@@ -29,7 +29,7 @@ const RetrofitComparison = () => {
                         COMPARISON
                     </p>
                     <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 font-outfit">
-                        The <span className="text-cyan-300">Transformation</span>
+                        The <span className="text-[#8ed3e3]">Transformation</span>
                     </h2>
                     <p className="text-gray-400 text-sm md:text-lg max-w-2xl mx-auto leading-relaxed">
                         See how Vignan Retrofit solutions transform your legacy machines into modern, high-performance assets.
@@ -77,7 +77,7 @@ const RetrofitComparison = () => {
                                     <FaCheck className="text-cyan-400 text-3xl" />
                                 </div>
                                 <h3 className="text-2xl md:text-3xl font-bold text-white font-outfit">
-                                    After <span className="text-cyan-300">Retrofit</span>
+                                    After <span className="text-[#8ed3e3]">Retrofit</span>
                                 </h3>
                             </div>
 

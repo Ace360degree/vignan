@@ -41,7 +41,7 @@ const RetrofitDownloads = () => {
                         RESOURCES
                     </p>
                     <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 font-outfit">
-                        Document <span className="text-cyan-300">Downloads</span>
+                        Document <span className="text-[#8ed3e3]">Downloads</span>
                     </h2>
                     <p className="text-gray-400 text-sm md:text-lg max-w-2xl mx-auto leading-relaxed">
                         Access detailed technical documentation and resources for your retrofit project.
@@ -58,12 +58,12 @@ const RetrofitDownloads = () => {
                             >
                                 <div>
                                     <div className="w-12 h-12 rounded-xl bg-blue-900/20 flex items-center justify-center mb-4 border border-blue-500/20 group-hover:bg-cyan-500/10 transition-colors">
-                                        <FaFilePdf className="text-cyan-400 text-xl" />
+                                        <FaFilePdf className="text-[#8ed3e3] text-xl" />
                                     </div>
                                     <p className="text-[#D8B265] text-[10px] font-bold uppercase tracking-wider mb-2">
                                         {item.label}
                                     </p>
-                                    <h3 className="text-white font-bold text-lg mb-2 font-outfit group-hover:text-cyan-300 transition-colors">
+                                    <h3 className="text-white font-bold text-lg mb-2 font-outfit group-hover:text-[#8ed3e3] transition-colors">
                                         {item.title}
                                     </h3>
                                     <p className="text-gray-500 text-xs mb-4">

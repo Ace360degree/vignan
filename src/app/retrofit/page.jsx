@@ -108,7 +108,7 @@ export default function RetrofitPage() {
             <CommonHero
                 backgroundImage="/images/retrofit/bg.png"
                 badge="RETROFIT SOLUTIONS"
-                title={<>Upgrade Legacy Machines with <span className="text-cyan-300">Automation Machines</span></>}
+                title={<>Upgrade Legacy Machines with <span className="text-[#8ed3e3]">Automation Machines</span></>}
                 description={[
                     "Vignan's retrofit solutions extend the life and capabilities of pre-running machines by integrating advanced PLCs, HMIs, sensor interfaces, and digital automation modules.",
                     "Achieve greater precision, improved safety, and higher productivity — without replacing your entire machine."
@@ -141,7 +141,7 @@ export default function RetrofitPage() {
             <RetrofitDownloads />
             <ProductAssistanceForm
                 badge="GET STARTED TODAY"
-                title={<>Upgrade Your Machine with Modern Automation <span className="text-cyan-300">— Without Replacing It</span></>}
+                title={<>Upgrade Your Machine with Modern Automation <span className="text-[#8ed3e3]">— Without Replacing It</span></>}
                 subtitle="Our engineering team will evaluate your machine and recommend an ideal retrofit package tailored to your production needs."
                 showControllerSelect={true}
             />

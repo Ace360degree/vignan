@@ -8,25 +8,25 @@ const benefits = [
         badge: "Save up to 70%",
         title: "Cost Advantage",
         description: "Retrofit solutions cost a fraction of a new machine purchase, maximizing your ROI.",
-        icon: <FaDollarSign className="text-cyan-400 text-2xl" />,
+        icon: <FaDollarSign className="text-[#8ed3e3] text-2xl" />,
     },
     {
         badge: "Tailored solutions",
         title: "High Customization",
         description: "Every retrofit is tailored based on machine tonnage, type, and customer production requirements.",
-        icon: <FaCogs className="text-cyan-400 text-2xl" />,
+        icon: <FaCogs className="text-[#8ed3e3] text-2xl" />,
     },
     {
         badge: "Premium quality",
         title: "OEM-Level Performance",
         description: "Legacy machines perform at par with modern control systems, matching new machine capabilities.",
-        icon: <FaAward className="text-cyan-400 text-2xl" />,
+        icon: <FaAward className="text-[#8ed3e3] text-2xl" />,
     },
     {
         badge: "35+ years expertise",
         title: "Reliable Support",
         description: "Our service team and support network ensure long-term assistance and parts availability.",
-        icon: <FaHeadset className="text-cyan-400 text-2xl" />,
+        icon: <FaHeadset className="text-[#8ed3e3] text-2xl" />,
     },
 ];
 
@@ -41,7 +41,7 @@ const RetrofitBenefits = () => {
                     </p>
                     <h2 className="text-3xl md:text-5xl font-bold text-white font-outfit">
                         Benefits of Choosing{" "}
-                        <span className="text-cyan-300">Vignan Retrofit</span>
+                        <span className="text-[#8ed3e3]">Vignan Retrofit</span>
                     </h2>
                 </div>
 
@@ -54,7 +54,7 @@ const RetrofitBenefits = () => {
                         >
                             {/* Floating Badge */}
                             <div className="absolute -top-3 left-6">
-                                <span className="bg-cyan-500/20 text-cyan-300 text-[10px] font-bold uppercase tracking-wider px-4 py-1.5 rounded-full border border-cyan-500/30 backdrop-blur-sm">
+                                <span className="bg-[#8ed3e3]/20 text-[#8ed3e3] text-[10px] font-bold uppercase tracking-wider px-4 py-1.5 rounded-full border border-cyan-500/30 backdrop-blur-sm">
                                     {benefit.badge}
                                 </span>
                             </div>

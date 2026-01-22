@@ -47,7 +47,7 @@ const RetrofitPackageSection = () => {
                         COMPLETE SOLUTIONS
                     </p>
                     <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 font-outfit">
-                        What's Included in a <span className="text-cyan-300">Retrofit Package?</span>
+                        What's Included in a <span className="text-[#8ed3e3]">Retrofit Package?</span>
                     </h2>
                     <p className="text-gray-400 text-sm md:text-base max-w-3xl mx-auto leading-relaxed">
                         Our comprehensive retrofit packages include everything you need for a complete machine transformation.
@@ -59,7 +59,7 @@ const RetrofitPackageSection = () => {
                     {retrofitPackages.map((pkg) => (
                         <div
                             key={pkg.id}
-                            className="group relative h-[400px] rounded-[1.5rem] overflow-hidden border border-white/10 hover:border-cyan-300/50 transition-all duration-500 shadow-2xl"
+                            className="group relative h-[400px] rounded-[1.5rem] overflow-hidden border-[3px] border-[#8ed3e3] transition-all duration-500 shadow-2xl"
                         >
                             {/* Background Image */}
                             <div className="absolute inset-0 z-0">
@@ -76,7 +76,7 @@ const RetrofitPackageSection = () => {
                             <div className="relative z-10 h-full p-8 flex flex-col justify-between">
                                 {/* ID Badge */}
                                 <div>
-                                    <div className="w-12 h-12 rounded-xl bg-cyan-300/20 backdrop-blur-md border border-cyan-300/30 flex items-center justify-center text-cyan-300 text-2xl font-bold font-outfit">
+                                    <div className="w-12 h-12 rounded-xl bg-[#8ed3e3]/20 backdrop-blur-md border border-[#8ed3e3]/30 flex items-center justify-center text-[#8ed3e3] text-2xl font-bold font-outfit">
                                         {pkg.id}
                                     </div>
                                 </div>

@@ -37,7 +37,7 @@ const RetrofitCaseHighlights = () => {
                         SUCCESS STORIES
                     </p>
                     <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 font-outfit">
-                        Retrofit Case <span className="text-cyan-300">Highlights</span>
+                        Retrofit Case <span className="text-[#8ed3e3]">Highlights</span>
                     </h2>
                     <p className="text-gray-400 text-sm md:text-lg max-w-2xl mx-auto leading-relaxed">
                         Real examples of machines transformed by Vignan retrofit solutions.
@@ -52,7 +52,7 @@ const RetrofitCaseHighlights = () => {
                             className="relative bg-[#051625] border border-blue-900/30 rounded-[2rem] p-8 md:p-10 pt-12 transition-all duration-300 hover:border-cyan-500/50 hover:bg-[#071d2e] shadow-2xl group"
                         >
                             {/* Number Bubble */}
-                            <div className="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-blue-900/80 border border-blue-500/30 flex items-center justify-center text-cyan-400 font-bold text-lg backdrop-blur-md group-hover:bg-cyan-500 group-hover:text-[#02101c] transition-all duration-500">
+                            <div className="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-blue-900/80 border border-blue-500/30 flex items-center justify-center text-[#8ed3e3] font-bold text-lg backdrop-blur-md group-hover:bg-cyan-500 group-hover:text-[#02101c] transition-all duration-500">
                                 {item.number}
                             </div>
 
@@ -66,7 +66,7 @@ const RetrofitCaseHighlights = () => {
                                 {item.details}
                             </p>
 
-                            <div className="flex items-center gap-3 text-cyan-400 font-medium">
+                            <div className="flex items-center gap-3 text-[#8ed3e3] font-medium">
                                 <FaArrowRight className="text-xs" />
                                 <span className="text-sm md:text-base tracking-wide">
                                     {item.highlight}

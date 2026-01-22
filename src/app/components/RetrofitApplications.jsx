@@ -9,25 +9,25 @@ const applications = [
         title: "Injection Moulding Machines",
         description: "Complete retrofit for all tonnages",
         image: "/images/retrofit/injection-moulding-machines.png",
-        icon: <FaIndustry className="text-cyan-400 text-2xl" />,
+        icon: <FaIndustry className="text-[#8ed3e3] text-2xl" />,
     },
     {
         title: "Hydraulic Presses",
         description: "Precision control upgrades",
         image: "/images/retrofit/hydraulic-presses.png",
-        icon: <FaCogs className="text-cyan-400 text-2xl" />,
+        icon: <FaCogs className="text-[#8ed3e3] text-2xl" />,
     },
     {
         title: "Blow Moulding Lines",
         description: "Process optimization",
         image: "/images/retrofit/blow-moulding-lines.png",
-        icon: <FaWind className="text-cyan-400 text-2xl" />,
+        icon: <FaWind className="text-[#8ed3e3] text-2xl" />,
     },
     {
         title: "Packaging Systems",
         description: "Automated packaging lines",
         image: "/images/retrofit/packaging-systems.png",
-        icon: <FaBox className="text-cyan-400 text-2xl" />,
+        icon: <FaBox className="text-[#8ed3e3] text-2xl" />,
     },
 ];
 
@@ -41,7 +41,7 @@ const RetrofitApplications = () => {
                         POPULAR APPLICATIONS
                     </p>
                     <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 font-outfit">
-                        Retrofit <span className="text-cyan-300">Applications</span>
+                        Retrofit <span className="text-[#8ed3e3]">Applications</span>
                     </h2>
                     <p className="text-gray-400 text-sm md:text-lg max-w-2xl mx-auto leading-relaxed">
                         Our retrofit solutions are commonly used across various industrial applications.

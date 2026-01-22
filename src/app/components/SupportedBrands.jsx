@@ -34,7 +34,7 @@ const SupportedBrands = () => {
                         COMPATIBILITY
                     </p>
                     <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 font-outfit">
-                        Supported <span className="text-cyan-300">Machine</span> Brands
+                        Supported <span className="text-[#8ed3e3]">Machine</span> Brands
                     </h2>
                     <p className="text-gray-400 text-sm md:text-base max-w-3xl mx-auto leading-relaxed">
                         We retrofit machines across leading OEM brands. Our solutions adapt seamlessly to most hydraulic and

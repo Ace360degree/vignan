@@ -31,7 +31,7 @@ const GlobalFootprint = () => {
                         WORLDWIDE PRESENCE
                     </p>
                     <h2 className="text-3xl md:text-6xl font-bold text-white mb-6 md:mb-8 font-outfit tracking-tight">
-                        Global <span className="text-cyan-300">Installation</span> Footprint
+                        Global <span className="text-[#8ed3e3]">Installation</span> Footprint
                     </h2>
                     <p className="text-gray-400 text-xs md:text-lg max-w-3xl mx-auto leading-relaxed font-light">
                         Retrofit solutions deployed across the globe, ensuring improved machine uptime, stable processing, and enhanced control accuracy.
