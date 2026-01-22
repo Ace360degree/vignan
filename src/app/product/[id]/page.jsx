@@ -33,7 +33,7 @@ export default async function ProductPage({ params }) {
             <VideoShowcase />
             <ProductAssistanceForm
                 badge="GET IN TOUCH"
-                title={<>Request a <span className="text-cyan-300">Quote</span></>}
+                title={<>Request a <span className="text-[#82caf9]">Quote</span></>}
                 subtitle="Tell us about your requirements and our team will get back to you with a tailored solution."
             />
         </main>

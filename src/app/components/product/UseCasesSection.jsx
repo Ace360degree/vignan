@@ -6,7 +6,7 @@ const UseCasesSection = ({ product }) => {
     if (!product || !product.use_cases) return null;
 
     return (
-        <section className="bg-[#02101c] text-white py-24 px-6 md:px-12 relative overflow-hidden">
+        <section className="bg-[radial-gradient(circle_at_center,#070d20,#08243d)] text-white py-24 px-6 md:px-12 relative overflow-hidden">
             <div className="relative max-w-7xl mx-auto z-10 text-center">
 
                 {/* Header */}
@@ -15,7 +15,7 @@ const UseCasesSection = ({ product }) => {
                         USE CASES
                     </p>
                     <h2 className="text-4xl md:text-5xl font-bold mb-6 font-outfit">
-                        Popular Applications for <span className="text-cyan-400">{product.name}</span>
+                        Popular Applications for <span className="text-[#82caf9]">{product.name}</span>
                     </h2>
                 </div>
 

@@ -6,7 +6,7 @@ const SpecsTableSection = ({ product }) => {
     if (!product || !product.specs) return null;
 
     return (
-        <section className="bg-[#02101c] text-white py-24 px-6 md:px-12 relative overflow-hidden">
+        <section className="bg-[radial-gradient(circle_at_center,#05182a,#072138)] text-white py-24 px-6 md:px-12 relative overflow-hidden">
             {/* Background Grid Pattern (Simplified) */}
             <div className="absolute inset-0 opacity-10 pointer-events-none"
                 style={{ backgroundImage: `radial-gradient(#7cc6ff 0.5px, transparent 0.5px)`, backgroundSize: '30px 30px' }} />

@@ -7,7 +7,7 @@ const DownloadsSection = ({ product }) => {
     if (!product || !product.downloads) return null;
 
     return (
-        <section className="bg-[#02101c] text-white py-24 px-6 md:px-12 relative overflow-hidden">
+        <section className="bg-[#09243d] text-white py-24 px-6 md:px-12 relative overflow-hidden">
             {/* Subtle Background Accent */}
             <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-blue-600/10 blur-[120px] rounded-full pointer-events-none" />
 
@@ -32,7 +32,7 @@ const DownloadsSection = ({ product }) => {
                             RESOURCES
                         </p>
                         <h2 className="text-4xl md:text-5xl font-bold mb-6 font-outfit">
-                            Technical <span className="text-cyan-400">Documents</span>
+                            Technical <span className="text-[#82caf9]">Documents</span>
                         </h2>
                         <p className="text-gray-400 text-lg max-w-xl leading-relaxed">
                             Download comprehensive documentation for {product.name} installation, configuration, and maintenance.
