@@ -48,8 +48,16 @@ const AchievementMilestones = () => {
   const [ref, inView] = useInView();
 
   return (
-    <section className="relative w-full bg-[#0A2235] py-20 px-6 font-outfit overflow-hidden">
-      <div className="max-w-[1500px] fade-in-up mx-auto flex flex-col lg:flex-row items-start gap-10">
+    <section className="relative w-full bg-[#02101c] py-20 px-6 font-outfit overflow-hidden">
+      {/* Background Grid Pattern */}
+      {/* <div className="absolute inset-0 z-0 opacity-10"
+        style={{
+          backgroundImage: `linear-gradient(#1e5b8c 2px, transparent 2px), linear-gradient(90deg, #1e5b8c 2px, transparent 2px)`,
+          backgroundSize: '60px 60px'
+        }}>
+      </div> */}
+
+      <div className="max-w-[1500px] fade-in-up mx-auto flex flex-col lg:flex-row items-start gap-10 relative z-10">
         {/* Left: Title and Description */}
         <div className="flex-1 min-w-[320px] max-w-lg md:max-w-xl lg:pl-12">
           <p className="text-[#D7B264] text-xs uppercase font-semibold tracking-widest mb-2">Our Achievements</p>

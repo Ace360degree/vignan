@@ -28,12 +28,12 @@ const cards = [
 
 const AboutPhilosophy = () => {
     return (
-        <section className="bg-[#02101c] text-white py-24 px-6 md:px-12 relative overflow-hidden">
+        <section className="bg-gradient-to-b from-[#05192c] to-[#08233c] text-white py-24 px-6 md:px-12 relative overflow-hidden">
             {/* Background Grid Pattern */}
             <div className="absolute inset-0 z-0 opacity-10"
                 style={{
-                    backgroundImage: `linear-gradient(#1e5b8c 1px, transparent 1px), linear-gradient(90deg, #1e5b8c 1px, transparent 1px)`,
-                    backgroundSize: '40px 40px'
+                    backgroundImage: `linear-gradient(#1e5b8c 2px, transparent 2px), linear-gradient(90deg, #1e5b8c 2px, transparent 2px)`,
+                    backgroundSize: '60px 60px'
                 }}>
             </div>
 

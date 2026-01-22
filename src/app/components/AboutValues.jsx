@@ -33,8 +33,16 @@ const values = [
 
 const AboutValues = () => {
     return (
-        <section className="bg-[#02101c] py-24 px-6 font-outfit relative overflow-hidden border-t border-white/5">
-            <div className="max-w-[1400px] fade-in-up mx-auto text-center">
+        <section className="bg-[#09243d] py-24 px-6 font-outfit relative overflow-hidden border-t border-white/5">
+            {/* Background Grid Pattern */}
+            {/* <div className="absolute inset-0 z-0 opacity-10"
+                style={{
+                    backgroundImage: `linear-gradient(#1e5b8c 2px, transparent 2px), linear-gradient(90deg, #1e5b8c 2px, transparent 2px)`,
+                    backgroundSize: '60px 60px'
+                }}>
+            </div> */}
+
+            <div className="max-w-[1400px] fade-in-up mx-auto text-center relative z-10">
                 <p className="text-[#D7B264] text-xs font-bold tracking-widest uppercase mb-4">
                     Our Values
                 </p>

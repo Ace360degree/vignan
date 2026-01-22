@@ -32,7 +32,15 @@ const items = [
 
 const WhyTrustPerformance = () => (
   <section className="relative w-full bg-[#0A2235] py-20 px-6 font-outfit overflow-hidden">
-    <div className="max-w-[1100px] fade-in-up mx-auto">
+    {/* Background Grid Pattern */}
+    <div className="absolute inset-0 z-0 opacity-10"
+      style={{
+        backgroundImage: `linear-gradient(#1e5b8c 2px, transparent 2px), linear-gradient(90deg, #1e5b8c 2px, transparent 2px)`,
+        backgroundSize: '60px 60px'
+      }}>
+    </div>
+
+    <div className="max-w-[1100px] fade-in-up mx-auto relative z-10">
       <div className="text-center mb-6">
         <p className="text-xs tracking-[.175em] text-[#D7B264] font-semibold uppercase mb-1">Why Industries Trust Vignan</p>
         <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">
