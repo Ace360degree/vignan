@@ -22,7 +22,7 @@ const Hero = () => {
         <div className="relative fade-in-up w-full min-h-[500px] md:min-h-0 xl:min-h-[calc(100vh-12vh)] pt-10 pb-20 md:pt-0 md:pb-32 xl:pb-32 overflow-hidden flex flex-col justify-center">
 
           {/* ✅ Static Background Layer (Machine & Arrow) - Hidden on Tablet (incl. iPad Pro), Visible on Desktop (xl+) */}
-          <div className="absolute hidden xl:block top-1/2 right-0 -translate-y-1/2 w-[60%] h-full z-0 pointer-events-none opacity-100">
+          <div className="absolute hidden xl:block top-1/2 right-10 -translate-y-1/2 w-[62%] h-full z-0 pointer-events-none opacity-100">
             <Image
               src="/images/homepage/bg-right.png"
               alt="Machine Diagram"
@@ -36,7 +36,7 @@ const Hero = () => {
           <div className="relative z-10 w-full md:h-full max-w-[1600px] mx-auto px-6 md:px-20 flex flex-col md:flex-row-reverse xl:flex-row items-center justify-center md:justify-between gap-6 xl:gap-10">
 
             {/* ⬅️ Product Carousel - (Right on Tablet, Left on Desktop) */}
-            <div className="w-full hidden md:block md:w-[40%] xl:w-[32%] h-[400px] md:h-[550px] xl:h-[600px] relative mt-16 md:mt-0 flex items-center justify-center">
+            <div className="w-full ml-10 hidden md:block md:w-[40%] xl:w-[32%] h-[400px] md:h-[550px] xl:h-[600px] relative mt-16 md:mt-0 flex items-center justify-center">
               <Swiper
                 modules={[Autoplay, Pagination]}
                 slidesPerView={1}
@@ -64,12 +64,12 @@ const Hero = () => {
             </div>
 
             {/* 🚀 Info Part - (Left on Tablet, Center/Right on Desktop) */}
-            <div className="w-full md:w-[60%] xl:w-[38%] mb-30 md:mb-0  z-10 text-center md:text-left xl:text-center text-white">
+            <div className="w-full md:mr-10 xl:-ml-20 md:mt-[-5%] md:w-[70%] xl:w-[38%] mb-30 md:mb-0  z-10 text-center md:text-left xl:text-center text-white">
               <div className="pointer-events-auto flex flex-col items-center md:items-start xl:items-center">
                 <p className="text-[10px] md:text-sm mb-6 tracking-widest border border-yellow-400 p-3 md:p-3.5 rounded-full uppercase text-white whitespace-nowrap">
                   Imagine. Inspire. Automate.
                 </p>
-                <h1 className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-bold mb-4 font-outfit leading-tight xl:leading-none">
+                <h1 className="text-3xl  w-[500px] sm:text-4xl md:text-5xl xl:text-6xl font-bold mb-4 font-outfit leading-tight xl:leading-none">
                   Precision in <br />
                   <span className="inline-block bg-[#D7B264] px-2 leading-tight">Motion</span> Control.
                 </h1>
