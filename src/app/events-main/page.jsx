@@ -2,6 +2,7 @@ import CommonHero from "../components/CommonHero";
 import EventsPresence from "../components/EventsPresence";
 import EventHighlights from "../components/EventHighlights";
 import UpcomingExhibitions from "../components/UpcomingExhibitions";
+import ProductAssistanceForm from "../components/ProductAssistanceForm";
 
 export default function EventsMainPage() {
     return (
@@ -25,6 +26,22 @@ export default function EventsMainPage() {
             <EventsPresence />
             <EventHighlights />
             <UpcomingExhibitions />
+            <ProductAssistanceForm
+                badge="CONNECT WITH US"
+                title={<>Want to See Vignan Technologies <span className="text-[#8ed3e3]">Live in Action?</span></>}
+                subtitle="Meet us at our next exhibition or schedule a personalized demo with our technical team."
+                formTitle="LIVE DEMOS • EXHIBITIONS • EVENT MEETINGS • ON-SITE DISCUSSIONS"
+                mainBtnText="Submit Your Enquiry"
+                selectPlaceholder="Interested In"
+                selectOptions={[
+                    "Injection Molding Solutions",
+                    "Retrofit Solutions",
+                    "Electronic Driver Cards",
+                    "Servo Systems",
+                    "Custom Automation",
+                    "Technical Support"
+                ]}
+            />
         </main>
     );
 }

@@ -9,7 +9,16 @@ const ProductAssistanceForm = ({
     showControllerSelect = false,
     formTitle = "REQUEST A QUOTE",
     mainBtnText = "Submit Enquiry",
-    secondaryBtnText = null
+    secondaryBtnText = null,
+    selectPlaceholder = "Machine Type",
+    selectOptions = [
+        "Injection Molding Machine",
+        "Blow Molding Machine",
+        "CNC Machine",
+        "Hydraulic Press",
+        "Packaging Machine",
+        "Other"
+    ]
 }) => {
     return (
         <section className="relative w-full py-28 px-6 bg-gradient-to-b from-[#061629] via-[#071d33] to-[#061629] overflow-hidden">
@@ -56,13 +65,10 @@ const ProductAssistanceForm = ({
                             <select
                                 className="w-full bg-transparent border border-cyan-300/40 rounded-full px-5 pr-12 py-3 text-sm text-white focus:outline-none focus:border-cyan-300 focus:ring-2 focus:ring-cyan-300/20 transition appearance-none"
                             >
-                                <option className="bg-[#071d33]">Machine Type</option>
-                                <option className="bg-[#071d33]">Injection Molding Machine</option>
-                                <option className="bg-[#071d33]">Blow Molding Machine</option>
-                                <option className="bg-[#071d33]">CNC Machine</option>
-                                <option className="bg-[#071d33]">Hydraulic Press</option>
-                                <option className="bg-[#071d33]">Packaging Machine</option>
-                                <option className="bg-[#071d33]">Other</option>
+                                <option className="bg-[#071d33]" value="" disabled selected>{selectPlaceholder}</option>
+                                {selectOptions.map((option, i) => (
+                                    <option key={i} value={option} className="bg-[#071d33]">{option}</option>
+                                ))}
                             </select>
 
                             {/* Yellow Dropdown Arrow */}
