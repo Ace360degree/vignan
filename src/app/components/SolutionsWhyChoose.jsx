@@ -28,7 +28,7 @@ const features = [
 
 const SolutionsWhyChoose = () => {
     return (
-        <section className="bg-[#02101c] py-24 px-6 md:px-12 lg:px-20 relative overflow-hidden">
+        <section className="bg-[#08223a] py-24 px-6 md:px-12 lg:px-20 relative overflow-hidden">
             <div className="max-w-6xl mx-auto relative z-10">
                 {/* Header */}
                 <div className="text-center mb-16">

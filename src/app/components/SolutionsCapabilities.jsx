@@ -71,7 +71,7 @@ const SolutionsCapabilities = () => {
                     {capabilitiesData.map((item, index) => (
                         <div
                             key={index}
-                            className="group relative h-[400px] rounded-2xl overflow-hidden border border-cyan-400/30 hover:border-[#8ed3e3] transition-all duration-500 hover:shadow-[0_0_30px_rgba(142,211,227,0.15)] flex flex-col justify-between p-8"
+                            className="group relative h-[400px] rounded-2xl overflow-hidden border-[3px] border-cyan-400/30 hover:border-[#8ed3e3] transition-all duration-500 hover:shadow-[0_0_30px_rgba(142,211,227,0.15)] flex flex-col justify-between p-8"
                         >
                             {/* Background Image (Random as requested) */}
                             <div className="absolute inset-0 z-0">
