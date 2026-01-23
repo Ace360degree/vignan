@@ -53,7 +53,7 @@ const Hero = () => {
                           src={img}
                           alt={`Product ${i + 1}`}
                           fill
-                          className="object-contain drop-shadow-[0_0_30px_rgba(142,211,227,0.2)]"
+                          className="object-contain"
                           priority
                         />
                       </div>

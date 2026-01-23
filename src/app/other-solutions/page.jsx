@@ -54,7 +54,7 @@ export default function OtherSolutionsPage() {
             <CommonHero
                 backgroundImage="/images/other-solutions/bg.png"
                 badge="CUSTOM AUTOMATION"
-                title={<>Other Automation <span className="text-cyan-300">Solutions</span></>}
+                title={<>Other Automation <span className="text-[#8ed3e3]">Solutions</span></>}
                 description={[
                     "Tailored control systems for packaging, CNC machinery, diamond tool processing, and industrial software applications.",
                     "Vignan delivers specialized automation modules built to meet specific industry needs — providing better control, higher accuracy, and improved operational efficiency across a range of niche manufacturing processes."
@@ -72,7 +72,7 @@ export default function OtherSolutionsPage() {
 
             <CommonFeatureGrid
                 badge="WHY THESE SOLUTIONS MATTER"
-                title={<>Built for <span className="text-cyan-300">Specialized Needs</span></>}
+                title={<>Built for <span className="text-[#8ed3e3]">Specialized Needs</span></>}
                 description="Engineered to deliver reliability, precision, and long-term performance in demanding industrial environments."
                 items={specializedNeedsItems}
             />
@@ -83,7 +83,7 @@ export default function OtherSolutionsPage() {
                 imageRight={false}
                 isDarker={false}
                 badge="CUSTOM AUTOMATION"
-                title={<>Packaging & Labelling <span className="text-cyan-300">Automation Solutions</span></>}
+                title={<>Packaging & Labelling <span className="text-[#8ed3e3]">Automation Solutions</span></>}
                 description={[
                     "Vignan offers control systems designed to automate multiple stages of packaging and labelling operations.",
                     "From product handling to final labeling, each module ensures precision, timing accuracy, and smooth integration with existing machinery."
@@ -103,7 +103,7 @@ export default function OtherSolutionsPage() {
                 imageRight={true}
                 isDarker={true}
                 badge="DIAMOND TOOL SOLUTIONS"
-                title={<>Diamond Tool <span className="text-cyan-300">Automation Solutions</span></>}
+                title={<>Diamond Tool <span className="text-[#8ed3e3]">Automation Solutions</span></>}
                 description={[
                     "Vignan's solutions for diamond tool production support high-precision processes such as cold compact pressing and hot sintering.",
                     "These controllers ensure stable output, controlled temperature/pressure cycles, and improved tool quality."
@@ -122,7 +122,7 @@ export default function OtherSolutionsPage() {
                 imageRight={false}
                 isDarker={false}
                 badge="CNC SOLUTIONS"
-                title={<>CNC Machinery <span className="text-cyan-300">Automation Solutions</span></>}
+                title={<>CNC Machinery <span className="text-[#8ed3e3]">Automation Solutions</span></>}
                 description={[
                     "Our CNC automation modules support hydraulic presses, NC-CNC machines, punching systems, and bending machines.",
                     "These solutions offer accurate cycle control and consistent performance based on machinery mechanics and production requirements."
@@ -142,7 +142,7 @@ export default function OtherSolutionsPage() {
                 imageRight={true}
                 isDarker={true}
                 badge="SOFTWARE SOLUTIONS"
-                title={<>Industrial <span className="text-cyan-300">Software Solutions</span></>}
+                title={<>Industrial <span className="text-[#8ed3e3]">Software Solutions</span></>}
                 description={[
                     "Vignan develops custom HMI and SCADA solutions designed to enhance machine monitoring, simplify operations, and improve production visibility."
                 ]}
@@ -159,7 +159,7 @@ export default function OtherSolutionsPage() {
 
             <ProductAssistanceForm
                 badge="CONNECT WITH US"
-                title={<>Need a custom automation <span className="text-cyan-300">solution for your machinery?</span></>}
+                title={<>Need a custom automation <span className="text-[#8ed3e3]">solution for your machinery?</span></>}
                 subtitle="Our engineers will help evaluate your process and design a solution that fits your operational needs."
             />
         </main>

@@ -79,7 +79,7 @@ const OtherSolutionsDetails = ({
                             <div className="grid grid-cols-1 gap-4">
                                 {capabilities.map((item, idx) => (
                                     <div key={idx} className="flex items-center gap-3">
-                                        <FaCircleCheck className="text-cyan-400 w-5 h-5 flex-shrink-0" />
+                                        <FaCircleCheck className="text-[#8ed3e3] w-5 h-5 flex-shrink-0" />
                                         <span className="text-gray-200 text-base">{item}</span>
                                     </div>
                                 ))}
