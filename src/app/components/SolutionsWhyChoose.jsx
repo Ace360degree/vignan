@@ -45,7 +45,7 @@ const SolutionsWhyChoose = () => {
                     {features.map((item, index) => (
                         <div
                             key={index}
-                            className="group relative rounded-2xl p-8 bg-transparent border border-cyan-400/30 hover:border-[#8ed3e3] hover:shadow-[0_0_30px_rgba(142,211,227,0.1)] transition-all duration-300 flex items-start gap-6"
+                            className="group relative rounded-2xl p-8 bg-transparent border-[3px] border-cyan-400/30 hover:border-[#8ed3e3] hover:shadow-[0_0_30px_rgba(142,211,227,0.1)] transition-all duration-300 flex items-start gap-6"
                         >
                             {/* Icon Box */}
                             <div className="shrink-0 w-14 h-14 rounded-xl bg-[#0a2339] border border-cyan-400/20 flex items-center justify-center text-[#8ed3e3] group-hover:scale-110 group-hover:bg-[#8ed3e3] group-hover:text-[#02101c] transition-all duration-300">

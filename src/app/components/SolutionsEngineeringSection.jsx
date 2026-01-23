@@ -30,7 +30,7 @@ const SolutionsEngineeringSection = () => {
                 {/* Right Side: Feature Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     {/* Card 1: Custom HMI */}
-                    <div className="group border border-[#1e3a56] rounded-2xl p-8 hover:border-[#8ed3e3] hover:shadow-[0_0_20px_rgba(142,211,227,0.15)] transition-all duration-300 bg-[#031525]">
+                    <div className="group border-[3px] border-[#1e3a56] rounded-2xl p-8 hover:border-[#8ed3e3] hover:shadow-[0_0_20px_rgba(142,211,227,0.15)] transition-all duration-300 bg-[#031525]">
                         <div className="flex flex-col items-center text-center">
                             <div className="mb-4 p-4 rounded-xl bg-[#0c2e4e] text-[#8ed3e3] group-hover:bg-[#8ed3e3] group-hover:text-[#02101c] transition-colors duration-300">
                                 <FaDesktop size={40} />
@@ -45,7 +45,7 @@ const SolutionsEngineeringSection = () => {
                     </div>
 
                     {/* Card 2: Embedded Systems */}
-                    <div className="group border border-[#1e3a56] rounded-2xl p-8 hover:border-[#8ed3e3] hover:shadow-[0_0_20px_rgba(142,211,227,0.15)] transition-all duration-300 bg-[#031525]">
+                    <div className="group border-[3px] border-[#1e3a56] rounded-2xl p-8 hover:border-[#8ed3e3] hover:shadow-[0_0_20px_rgba(142,211,227,0.15)] transition-all duration-300 bg-[#031525]">
                         <div className="flex flex-col items-center text-center">
                             <div className="mb-4 p-4 rounded-xl bg-[#0c2e4e] text-[#8ed3e3] group-hover:bg-[#8ed3e3] group-hover:text-[#02101c] transition-colors duration-300">
                                 <FaMicrochip size={40} />
@@ -60,7 +60,7 @@ const SolutionsEngineeringSection = () => {
                     </div>
 
                     {/* Card 3: Retrofit */}
-                    <div className="group border border-[#1e3a56] rounded-2xl p-8 hover:border-[#8ed3e3] hover:shadow-[0_0_20px_rgba(142,211,227,0.15)] transition-all duration-300 bg-[#031525]">
+                    <div className="group border-[3px] border-[#1e3a56] rounded-2xl p-8 hover:border-[#8ed3e3] hover:shadow-[0_0_20px_rgba(142,211,227,0.15)] transition-all duration-300 bg-[#031525]">
                         <div className="flex flex-col items-center text-center">
                             <div className="mb-4 p-4 rounded-xl bg-[#0c2e4e] text-[#8ed3e3] group-hover:bg-[#8ed3e3] group-hover:text-[#02101c] transition-colors duration-300">
                                 <FaSync size={40} />
@@ -75,7 +75,7 @@ const SolutionsEngineeringSection = () => {
                     </div>
 
                     {/* Card 4: IoT-Driven Upgrades */}
-                    <div className="group border border-[#1e3a56] rounded-2xl p-8 hover:border-[#8ed3e3] hover:shadow-[0_0_20px_rgba(142,211,227,0.15)] transition-all duration-300 bg-[#031525]">
+                    <div className="group border-[3px] border-[#1e3a56] rounded-2xl p-8 hover:border-[#8ed3e3] hover:shadow-[0_0_20px_rgba(142,211,227,0.15)] transition-all duration-300 bg-[#031525]">
                         <div className="flex flex-col items-center text-center">
                             <div className="mb-4 p-4 rounded-xl bg-[#0c2e4e] text-[#8ed3e3] group-hover:bg-[#8ed3e3] group-hover:text-[#02101c] transition-colors duration-300">
                                 <FaWifi size={40} />
