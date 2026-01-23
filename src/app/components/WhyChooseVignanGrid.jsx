@@ -25,10 +25,10 @@ const WhyChooseVignanGrid = ({
                     {items.map((item, index) => (
                         <div
                             key={index}
-                            className="relative rounded-2xl p-8 bg-transparent border-2 border-cyan-400/30 transition-all duration-300 hover:border-cyan-400 hover:shadow-[0_0_30px_rgba(34,211,238,0.1)] group flex flex-col items-start"
+                            className="relative rounded-2xl p-8 bg-transparent border-2 border-[#8ed3e3]/30 transition-all duration-300 hover:border-[#8ed3e3] hover:shadow-[0_0_30px_rgba(34,211,238,0.1)] group flex flex-col items-start"
                         >
                             {/* Icon Box */}
-                            <div className="w-12 h-12 rounded-xl bg-cyan-400 flex items-center justify-center text-[#02101c] mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <div className="w-12 h-12 rounded-xl bg-[#8ed3e3] flex items-center justify-center text-[#02101c] mb-6 group-hover:scale-110 transition-transform duration-300">
                                 {item.icon}
                             </div>
 

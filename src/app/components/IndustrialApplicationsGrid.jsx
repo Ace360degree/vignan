@@ -35,7 +35,7 @@ const IndustrialApplicationsGrid = ({
                     {items.map((item, index) => (
                         <div
                             key={index}
-                            className="group relative h-[450px] rounded-2xl overflow-hidden border-3 border-cyan-400/50 flex flex-col justify-end p-8 transition-all duration-500 hover:border-cyan-400"
+                            className="group relative h-[450px] rounded-2xl overflow-hidden border-3 border-[#8ed3e3]/50 flex flex-col justify-end p-8 transition-all duration-500 hover:border-[#8ed3e3]"
                         >
                             {/* Card Background Image */}
                             <div className="absolute inset-0 z-0">
@@ -52,7 +52,7 @@ const IndustrialApplicationsGrid = ({
                             </div>
 
                             {/* Icon Badge (Top Left) - Light blue background with dark icon per reference */}
-                            <div className="absolute top-6 left-6 z-20 w-14 h-14 rounded-xl bg-cyan-400 flex items-center justify-center text-[#02101c] shadow-[0_0_20px_rgba(34,211,238,0.3)] group-hover:scale-110 transition-transform duration-300">
+                            <div className="absolute top-6 left-6 z-20 w-14 h-14 rounded-xl bg-[#8ed3e3] flex items-center justify-center text-[#02101c] shadow-[0_0_20px_rgba(34,211,238,0.3)] group-hover:scale-110 transition-transform duration-300">
                                 {item.icon}
                             </div>
 
