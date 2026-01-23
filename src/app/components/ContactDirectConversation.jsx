@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 const ContactDirectConversation = () => {
     return (
-        <section className="bg-[#02101c] py-24 px-6 md:px-12 font-outfit relative overflow-hidden border-t border-[#1e293b]">
+        <section className="bg-[#021b3a] py-24 px-6 md:px-12 font-outfit relative overflow-hidden border-t border-[#1e293b]">
             {/* Background Glow */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-[#8ed3e3]/5 blur-[120px] rounded-full pointer-events-none" />
 

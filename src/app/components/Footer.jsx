@@ -138,6 +138,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/careers" className="hover:text-yellow-400">
+                  Careers
+                </Link>
+              </li>
+              <li>
                 <Link href="/Contact" className="hover:text-yellow-400">
                   Contact Us
                 </Link>

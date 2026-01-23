@@ -88,10 +88,7 @@ export default function OurLocations() {
           {offices.map((office, idx) => (
             <div
               key={idx}
-              className={`p-10 rounded-[2rem] border transition-all duration-300 ${office.featured
-                ? "bg-[#0a1a2a]/60 border-[#8ed3e3]/30 shadow-[0_0_40px_rgba(142,211,227,0.05)]"
-                : "bg-[#0a1a2a]/30 border-[#1e293b] hover:border-[#8ed3e3]/20"
-                }`}
+              className="p-10 rounded-[2rem] bg-[#0a1a2a]/60 border-[3px] border-[#8ed3e3]/30 shadow-[0_0_40px_rgba(142,211,227,0.05)] hover:border-[#8ed3e3] hover:shadow-[0_0_30px_rgba(142,211,227,0.1)] transition-all duration-300"
             >
               <h3 className="text-xl font-bold mb-6 text-white">{office.name}</h3>
 

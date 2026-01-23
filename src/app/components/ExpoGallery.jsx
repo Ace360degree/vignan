@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function ExpoGallery() {
   const images = [
@@ -24,9 +25,9 @@ export default function ExpoGallery() {
             We actively participate in leading industry expos, displaying our<br />
             innovations and engaging with partners and clients globally.
           </p>
-          <button className="theme-btn tracking-widest">
+          <Link href="/events-main" className="theme-btn tracking-widest">
             View Expo Gallery
-          </button>
+          </Link>
         </div>
 
         {/* Image Grid Layout */}
