@@ -39,7 +39,12 @@ const features = [
 
 const IndustriesWhyChoose = () => {
     return (
-        <section className="bg-[#02101c] py-24 px-6 md:px-12 lg:px-20 relative overflow-hidden">
+        <section
+            className="py-24 px-6 md:px-12 lg:px-20 relative overflow-hidden"
+            style={{
+                background: "radial-gradient(ellipse at 50% 100%, #050919 0%, #08243d 100%)"
+            }}
+        >
             <div className="max-w-7xl mx-auto relative z-10">
                 {/* Header */}
                 <div className="text-center mb-16">
