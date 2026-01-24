@@ -67,6 +67,9 @@ const ServiceCentersGrid = () => {
                 }}
             />
 
+            {/* Radial Gradient Glow */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[600px] bg-blue-500/10 blur-[160px] rounded-full pointer-events-none z-0" />
+
             <div className="max-w-7xl mx-auto relative z-10">
                 <div className="text-center mb-20">
                     <p className="text-[#D4AF37] uppercase text-[10px] md:text-xs font-bold tracking-[0.3em] mb-4">
