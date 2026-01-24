@@ -49,7 +49,7 @@ export default function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex space-x-6 text-sm font-medium">
+        <nav className="hidden lg:flex space-x-6 text-sm font-medium">
           {[
             { href: "/Solutions", label: "Solutions" },
             { href: "/product-main", label: "Products" },
@@ -72,30 +72,31 @@ export default function Header() {
           ))}
         </nav>
 
-        {/* Desktop Button */}
-        <Link href="/Contact" className="theme-btn text-xs px-4">
-          REQUEST A DEMO!
-        </Link>
+        {/* Desktop Button & Mobile Hamburger Icon Wrapper */}
+        <div className="flex items-center space-x-4 ml-auto lg:ml-0">
+          <Link href="/Contact" className="theme-btn text-xs px-4">
+            REQUEST A DEMO!
+          </Link>
 
-        {/* Mobile Hamburger Icon */}
-        <button
-          className="md:hidden text-white text-2xl focus:outline-none"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
-        >
-          {menuOpen ? <HiX /> : <HiMenu />}
-        </button>
+          <button
+            className="lg:hidden text-white text-2xl focus:outline-none"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle menu"
+          >
+            {menuOpen ? <HiX /> : <HiMenu />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Menu */}
       {menuOpen && (
-        <div className="md:hidden bg-[#021B3A] border-t border-gray-700">
+        <div className="lg:hidden bg-[#021B3A] border-t border-gray-700">
           <nav className="flex flex-col items-center space-y-4 py-4 text-sm font-medium">
             {[
               { href: "/Solutions", label: "Solutions" },
               { href: "/product-main", label: "Products" },
-              { href: "/Application", label: "Application" },
-              { href: "/IndustriesWeServe", label: "Industries We Serve" },
+              { href: "/applications", label: "Application" },
+              { href: "/industries", label: "Industries We Serve" },
               { href: "/Support", label: "Support & Resources" },
               { href: "/blogs-main", label: "Blogs & Insights" },
               { href: "/Contact", label: "Contact Us" },
@@ -112,14 +113,6 @@ export default function Header() {
                 {link.label}
               </Link>
             ))}
-
-            <Link
-              href="/Contact"
-              onClick={() => setMenuOpen(false)}
-              className="theme-btn"
-            >
-              REQUEST A DEMO!
-            </Link>
           </nav>
         </div>
       )}

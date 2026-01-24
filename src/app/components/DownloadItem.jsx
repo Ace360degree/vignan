@@ -8,25 +8,25 @@ const DownloadItem = ({ download, onClick }) => {
         switch (type?.toUpperCase()) {
             case 'ZIP':
             case 'RAR':
-                return <FaFileArchive className="text-blue-400" size={20} />;
+                return <FaFileArchive className="text-[#8ed3e3]" size={20} />;
             case 'EXE':
             case 'MSI':
-                return <FaFileCode className="text-blue-400" size={20} />;
+                return <FaFileCode className="text-[#8ed3e3]" size={20} />;
             default:
-                return <FaFilePdf className="text-blue-400" size={20} />;
+                return <FaFilePdf className="text-[#8ed3e3]" size={20} />;
         }
     };
 
     return (
         <div
             onClick={() => onClick(download)}
-            className="flex items-center justify-between p-4 px-6 rounded-xl border border-white/5 bg-white/5 hover:bg-white/10 hover:border-blue-500/30 transition-all duration-300 cursor-pointer group mb-3 shadow-lg backdrop-blur-md"
+            className="flex items-center justify-between p-4 px-6 rounded-xl border border-white/5 bg-white/5 hover:bg-white/10 hover:border-[#8ed3e3]/30 transition-all duration-300 cursor-pointer group mb-3 shadow-lg backdrop-blur-md"
         >
             <div className="flex items-center gap-4">
-                <div className="w-10 h-10 flex items-center justify-center rounded-lg bg-blue-500/10 border border-blue-500/20 group-hover:bg-blue-500/20 transition-colors">
+                <div className="w-10 h-10 flex items-center justify-center rounded-lg bg-[#8ed3e3]/10 border border-[#8ed3e3]/20 group-hover:bg-[#8ed3e3]/20 transition-colors">
                     {getIcon(download.file_type)}
                 </div>
-                <span className="text-white/80 font-medium group-hover:text-blue-300 transition-colors tracking-wide">
+                <span className="text-white/80 font-medium group-hover:text-[#8ed3e3] transition-colors tracking-wide">
                     {download.name}
                 </span>
             </div>

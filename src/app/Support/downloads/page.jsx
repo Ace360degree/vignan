@@ -76,7 +76,7 @@ const DownloadCenterPage = () => {
                         RESOURCE LIBRARY
                     </p>
                     <h1 className="text-5xl md:text-7xl font-bold mb-8 font-outfit tracking-tight">
-                        Download <span className="text-cyan-400">Center</span>
+                        Download <span className="text-[#8ed3e3]">Center</span>
                     </h1>
                     <p className="text-white/40 text-lg max-w-2xl leading-relaxed">
                         Select the desired resource from the list of available titles below. Your complete library of manuals,

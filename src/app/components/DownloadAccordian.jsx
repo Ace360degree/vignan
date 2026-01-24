@@ -14,7 +14,7 @@ const DownloadAccordian = ({ title, children, defaultOpen = false }) => {
                 onClick={() => setIsOpen(!isOpen)}
                 className="w-full flex items-center justify-between p-6 md:p-8 text-left hover:bg-white/5 transition-colors group"
             >
-                <h3 className="text-xl md:text-2xl font-bold text-white font-outfit tracking-wide group-hover:text-blue-400 transition-colors">
+                <h3 className="text-xl md:text-2xl font-bold text-white font-outfit tracking-wide group-hover:text-[#8ed3e3] transition-colors">
                     {title}
                 </h3>
                 <motion.div
