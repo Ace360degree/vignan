@@ -207,7 +207,7 @@ const VideoTutorialsPage = () => {
             )}
 
             {/* Need Assistance Section */}
-            <section className="bg-gradient-to-b from-[#02101c] to-[#0a1a2a] py-24 text-center px-6 border-t border-[#1e293b]">
+            <section className="bg-[#021b3a] py-24 text-center px-6 border-t border-[#1e293b]">
                 <div className="max-w-4xl mx-auto">
                     <h2 className="text-3xl md:text-5xl font-bold mb-8">Need <span className="text-[#8ed3e3]">Assistance?</span></h2>
                     <p className="text-gray-400 mb-12 max-w-2xl mx-auto text-lg">
@@ -223,24 +223,6 @@ const VideoTutorialsPage = () => {
                     </div>
                 </div>
             </section>
-
-            {/* Connect Section Placeholder */}
-            <div className="bg-[#02101c] py-24 px-6 md:px-12">
-                <div className="max-w-7xl mx-auto border border-[#1e293b] rounded-[3rem] overflow-hidden relative group">
-                    <div className="absolute inset-0 grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-60 transition-all duration-700">
-                        <Image src="/images/support/bg.png" alt="Connect" fill className="object-cover" />
-                    </div>
-                    <div className="relative z-10 p-12 md:p-24 bg-gradient-to-r from-[#02101c] via-[#02101c]/80 to-transparent">
-                        <h2 className="text-3xl md:text-5xl font-bold mb-8">Connect <span className="text-[#8ed3e3]">With Us</span></h2>
-                        <p className="text-gray-300 max-w-lg mb-12 text-lg">
-                            Experience the future of industrial automation. Reach out for partnership or technical support.
-                        </p>
-                        <Link href="/Contact" className="theme-btn px-10 py-4 uppercase text-xs tracking-widest inline-block">
-                            Get In Touch
-                        </Link>
-                    </div>
-                </div>
-            </div>
         </div>
     );
 };

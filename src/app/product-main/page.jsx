@@ -11,7 +11,7 @@ export const metadata = {
 
 export default function ProductMainPage() {
   return (
-    <main>
+    <main className="bg-[#02101c]">
       <ProductMainHero />
       <ProductCategories />
       <ApplicationsSection />
