@@ -21,9 +21,11 @@ const ComparisonSection = ({ product }) => {
                         p.specs && p.specs.some(s => ['Screen Size', 'Suitable For', 'I/O Capacity', 'Wi-Fi'].includes(s.label))
                     );
 
-                    // Ensure current product is first, then add others
-                    const others = comparisonProducts.filter(p => p.id !== product.id);
-                    setRelatedProducts([product, ...others].slice(0, 4));
+                    // Ensure current product is first, then add 3 others (total 4)
+                    const others = comparisonProducts
+                        .filter(p => p.id !== product.id)
+                        .slice(0, 3);
+                    setRelatedProducts([product, ...others]);
                 }
             } catch (error) {
                 console.error("Failed to fetch related products for comparison", error);
