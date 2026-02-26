@@ -18,7 +18,7 @@ const ModelComparison = () => {
                     const comparisonProducts = data.filter(p =>
                         p.specs && p.specs.some(s => ['Screen Size', 'Suitable For', 'I/O Capacity', 'Wi-Fi'].includes(s.label))
                     );
-                    setProducts(comparisonProducts);
+                    setProducts(comparisonProducts.slice(0, 4));
                 }
             } catch (error) {
                 console.error("Error fetching comparison products:", error);
@@ -142,46 +142,46 @@ const ModelComparison = () => {
                     {/* Desktop: Product Columns Grid */}
                     <div className="hidden md:block flex-1">
                         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                        {products.map((product, pIdx) => {
-                            const isCurrent = pIdx === 0; // SG101 is usually first
-                            return (
-                                <div key={product.id} className="relative group">
-                                    {isCurrent && (
-                                        <div className="absolute -top-10 left-1/2 -translate-x-1/2 px-4 py-1.5 bg-cyan-500/20 border border-cyan-500/30 rounded-lg backdrop-blur-md">
-                                            <span className="text-cyan-400 text-xs font-bold tracking-widest uppercase">Current</span>
-                                        </div>
-                                    )}
-
-                                    <div className={`flex flex-col h-full gap-3 p-[2px] rounded-2xl bg-gradient-to-b ${isCurrent ? 'from-cyan-500/40 to-transparent' : 'from-white/5 to-transparent'}`}>
-                                        <div className={`flex flex-col h-full gap-3 p-4 rounded-[14px] bg-[#031525] backdrop-blur-xl ${isCurrent ? 'ring-1 ring-cyan-500/20 shadow-[0_0_40px_rgba(6,182,212,0.1)]' : ''}`}>
-
-                                            {/* Model Name Card */}
-                                            <div className="h-16 flex items-center justify-center rounded-xl bg-[#0f2a42]/60 border border-white/5 shadow-inner">
-                                                <span className={`text-xl font-bold ${isCurrent ? 'text-cyan-400' : 'text-white'}`}>{product.name}</span>
+                            {products.map((product, pIdx) => {
+                                const isCurrent = pIdx === 0; // SG101 is usually first
+                                return (
+                                    <div key={product.id} className="relative group">
+                                        {isCurrent && (
+                                            <div className="absolute -top-10 left-1/2 -translate-x-1/2 px-4 py-1.5 bg-cyan-500/20 border border-cyan-500/30 rounded-lg backdrop-blur-md">
+                                                <span className="text-cyan-400 text-xs font-bold tracking-widest uppercase">Current</span>
                                             </div>
+                                        )}
 
-                                            {/* Feature Values */}
-                                            {features.map((feature, fIdx) => {
-                                                const val = getSpecValue(product, feature.label);
-                                                return (
-                                                    <div key={fIdx} className="h-16 flex items-center justify-center rounded-xl bg-[#0f2a42]/30 border border-white/5">
-                                                        {typeof val === "boolean" ? (
-                                                            val ? (
-                                                                <FaCheck className="text-cyan-400 text-xl drop-shadow-[0_0_8px_rgba(34,211,238,0.5)]" />
+                                        <div className={`flex flex-col h-full gap-3 p-[2px] rounded-2xl bg-gradient-to-b ${isCurrent ? 'from-cyan-500/40 to-transparent' : 'from-white/5 to-transparent'}`}>
+                                            <div className={`flex flex-col h-full gap-3 p-4 rounded-[14px] bg-[#031525] backdrop-blur-xl ${isCurrent ? 'ring-1 ring-cyan-500/20 shadow-[0_0_40px_rgba(6,182,212,0.1)]' : ''}`}>
+
+                                                {/* Model Name Card */}
+                                                <div className="h-16 flex items-center justify-center rounded-xl bg-[#0f2a42]/60 border border-white/5 shadow-inner">
+                                                    <span className={`text-xl font-bold ${isCurrent ? 'text-cyan-400' : 'text-white'}`}>{product.name}</span>
+                                                </div>
+
+                                                {/* Feature Values */}
+                                                {features.map((feature, fIdx) => {
+                                                    const val = getSpecValue(product, feature.label);
+                                                    return (
+                                                        <div key={fIdx} className="h-16 flex items-center justify-center rounded-xl bg-[#0f2a42]/30 border border-white/5">
+                                                            {typeof val === "boolean" ? (
+                                                                val ? (
+                                                                    <FaCheck className="text-cyan-400 text-xl drop-shadow-[0_0_8px_rgba(34,211,238,0.5)]" />
+                                                                ) : (
+                                                                    <FaTimes className="text-white/10 text-xl" />
+                                                                )
                                                             ) : (
-                                                                <FaTimes className="text-white/10 text-xl" />
-                                                            )
-                                                        ) : (
-                                                            <span className="text-sm font-medium text-white/80 text-center px-2">{val}</span>
-                                                        )}
-                                                    </div>
-                                                );
-                                            })}
+                                                                <span className="text-sm font-medium text-white/80 text-center px-2">{val}</span>
+                                                            )}
+                                                        </div>
+                                                    );
+                                                })}
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                            );
-                        })}
+                                );
+                            })}
                         </div>
                     </div>
                 </div>
