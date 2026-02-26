@@ -49,6 +49,30 @@ export default function HeroSection({ product }) {
                             const ioCapacity = findSpec("I/O Capacity");
                             const bestFor = findSpec("Best For");
 
+                            const formatConnectivity = (val) => {
+                                if (!val) return "";
+                                const upper = String(val).toUpperCase();
+                                const parts = [];
+
+                                if (upper.includes("USB") || upper.includes("IXUSB")) parts.push("USB");
+                                if (upper.includes("ETHERNET")) parts.push("Ethernet");
+                                if (upper.includes("WIFI") || upper.includes("WI-FI")) parts.push("WiFi");
+
+                                const alphaNumeric = upper.match(/[A-Z]+\d+/g);
+                                if (alphaNumeric) {
+                                    alphaNumeric.forEach(match => {
+                                        if (!match.includes("USB") && !match.includes("WIFI") && !match.includes("ETHERNET")) {
+                                            parts.push(match);
+                                        }
+                                    });
+                                }
+
+                                if (parts.length > 0) {
+                                    return [...new Set(parts)].join(" / ");
+                                }
+                                return val; // Fallback if no specific patterns were found
+                            };
+
                             const stats = [
                                 {
                                     label: "Screen Size",
@@ -62,7 +86,7 @@ export default function HeroSection({ product }) {
                                 },
                                 {
                                     label: "Connectivity",
-                                    value: "WiFi / USB / Ethernet",
+                                    value: formatConnectivity(connectivity?.value),
                                     icon: "📡", // Placeholder
                                     show: !!connectivity
                                 },
