@@ -54,8 +54,9 @@ const SpecsTableSection = ({ product }) => {
                             <tbody>
                                 {product.specs
                                     .filter(spec => {
-                                        const label = (spec.label || "").toLowerCase();
-                                        return label !== "wifi" && label !== "suitable for";
+                                        const label = (spec.label || "").toLowerCase().replace(/[-\s]/g, '');
+                                        // Ignore "wifi", "wi-fi", "suitable for", "best for"
+                                        return label !== "wifi" && label !== "suitablefor" && label !== "bestfor";
                                     })
                                     .map((spec, index) => (
                                         <tr
