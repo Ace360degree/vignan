@@ -52,20 +52,25 @@ const SpecsTableSection = ({ product }) => {
                                 </tr>
                             </thead>
                             <tbody>
-                                {product.specs.map((spec, index) => (
-                                    <tr
-                                        key={spec.id}
-                                        className={`border-b border-blue-500/10 hover:bg-blue-500/5 transition-colors duration-200 ${index % 2 === 0 ? 'bg-transparent' : 'bg-blue-900/10'
-                                            }`}
-                                    >
-                                        <td className="px-8 py-5 text-white/90 font-medium text-xs uppercase tracking-wider">
-                                            {spec.label}
-                                        </td>
-                                        <td className="px-8 py-5 text-white font-bold text-xs uppercase tracking-wide">
-                                            {spec.value}
-                                        </td>
-                                    </tr>
-                                ))}
+                                {product.specs
+                                    .filter(spec => {
+                                        const label = (spec.label || "").toLowerCase();
+                                        return label !== "wifi" && label !== "suitable for";
+                                    })
+                                    .map((spec, index) => (
+                                        <tr
+                                            key={spec.id}
+                                            className={`border-b border-blue-500/10 hover:bg-blue-500/5 transition-colors duration-200 ${index % 2 === 0 ? 'bg-transparent' : 'bg-blue-900/10'
+                                                }`}
+                                        >
+                                            <td className="px-8 py-5 text-white/90 font-medium text-xs uppercase tracking-wider">
+                                                {spec.label}
+                                            </td>
+                                            <td className="px-8 py-5 text-white font-bold text-xs uppercase tracking-wide">
+                                                {spec.value}
+                                            </td>
+                                        </tr>
+                                    ))}
                             </tbody>
                         </table>
                     </div>
