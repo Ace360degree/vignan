@@ -137,12 +137,21 @@ export default async function BlogInnerPage({ params }) {
                             <div className="bg-[#0a1926] border border-slate-800 p-6 rounded-2xl">
                                 <h3 className="text-white font-bold mb-4 text-lg">In This Article</h3>
                                 <ul className="space-y-3 text-sm text-slate-400">
-                                    {blog.acf.in_this_article.split(',').map((item, i) => (
-                                        <li key={i} className="hover:text-[#8ed3e3] cursor-pointer transition-colors flex items-start">
-                                            <span className="mr-2 text-[#8ed3e3]">•</span>
-                                            {item.trim()}
-                                        </li>
-                                    ))}
+                                    {blog.acf.in_this_article.split(',').map((item, i) => {
+                                        const label = item.trim();
+                                        const sectionId = label.replace(/\s+/g, '-').replace(/[^a-zA-Z0-9-]/g, '').replace(/-+/g, '-').replace(/^-|-$/g, '');
+                                        return (
+                                            <li key={i} className="flex items-start">
+                                                <span className="mr-2 text-[#8ed3e3] flex-shrink-0">•</span>
+                                                <a
+                                                    href={`#${sectionId}`}
+                                                    className="hover:text-[#8ed3e3] transition-colors"
+                                                >
+                                                    {label}
+                                                </a>
+                                            </li>
+                                        );
+                                    })}
                                 </ul>
                             </div>
                         )}
