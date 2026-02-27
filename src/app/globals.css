@@ -1,16 +1,13 @@
-/* ✅ 1. Import Google Font before Tailwind */
+/* ✅ 1. All @imports must come first */
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap');
-
-/* ✅ 2. Import Tailwind */
-@import "tailwindcss";
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-/* ✅ 3. Import Swiper styles */
 @import 'swiper/css';
 @import 'swiper/css/navigation';
 @import 'swiper/css/pagination';
+
+/* ✅ 2. Tailwind directives */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 /* ✅ 4. Theme variables */
 :root {
