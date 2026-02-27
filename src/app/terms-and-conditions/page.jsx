@@ -1,5 +1,5 @@
 import React from 'react';
-import ReuseableHero from '../components/ReuseableHero';
+import CommonHero from '../components/CommonHero';
 
 export const metadata = {
     title: "Terms & Conditions - Vignan Electronics",
@@ -81,11 +81,15 @@ const TermsAndConditions = () => {
 
     return (
         <main className="w-full min-h-screen bg-[#021B3A] font-outfit">
-            <ReuseableHero
-                title={<>Terms &amp; Conditions <span className="text-xl md:text-2xl font-normal block mt-2">(Website Terms of Use)</span></>}
-                description="Welcome to Vignan Electronics! These terms and conditions outline the rules and regulations for the use of Vignan Electronics's Website. By accessing this website we assume you accept these terms and conditions."
-                buttonText="Contact Us"
-                image="contact-hero.png"
+            <CommonHero
+                badge="IMAGINE. INSPIRE. AUTOMATE."
+                title="Terms & Conditions"
+                description={[
+                    "(Website Terms of Use)",
+                    "Welcome to Vignan Electronics! These terms and conditions outline the rules and regulations for the use of Vignan Electronics's Website. By accessing this website we assume you accept these terms and conditions."
+                ]}
+                primaryBtn={{ text: "CONTACT US", link: "#contact" }}
+                backgroundImage="/images/contact-hero.png"
             />
 
             <section className="w-full text-white">
