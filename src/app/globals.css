@@ -1,15 +1,15 @@
-/* ✅ 1. All @imports must come first */
+/* Google Font */
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap');
+
+/* Swiper */
 @import 'swiper/css';
 @import 'swiper/css/navigation';
 @import 'swiper/css/pagination';
 
-/* ✅ 2. Tailwind directives */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Tailwind v4 */
+@import "tailwindcss";
 
-/* ✅ 4. Theme variables */
+/* Theme variables */
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -19,9 +19,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-outfit: "Outfit", sans-serif;
-  /* 👈 Set Outfit as global sans font */
   --font-mono: var(--font-geist-mono);
-  /* keep mono if you use it */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -33,16 +31,14 @@
 
 @layer components {
   .theme-btn {
-    @apply text-white uppercase font-outfit text-sm px-7 py-2 rounded-full bg-[linear-gradient(90deg, #2974B3_0%, #68ADCE_63%, #97D0DA_82%, #FFB07B_100%)] shadow-md transition-all duration-200 hover:opacity-90 hover:scale-105 active:scale-95;
+    @apply text-white uppercase font-outfit text-sm px-7 py-2 rounded-full shadow-md transition-all duration-200 hover:opacity-90 hover:scale-105 active:scale-95;
+    background: linear-gradient(90deg, #2974B3 0%, #68ADCE 63%, #97D0DA 82%, #FFB07B 100%);
   }
 }
 
-
-/* ✅ 5. Apply Outfit globally */
 body {
   background: var(--background);
   color: var(--foreground);
-  /* font-family: "Outfit", sans-serif; 👈 Apply globally */
 }
 
 html,
@@ -51,7 +47,7 @@ body {
   width: 100%;
 }
 
-/* ==== FADE-IN-UP Animation ==== */
+/* FADE-IN-UP Animation */
 @keyframes fade-in-up {
   0% {
     opacity: 0;
@@ -100,12 +96,10 @@ a {
   transition: color 0.3s ease, border-color 0.3s ease;
 }
 
-
 .animate-fade-down {
   animation: fade-down 0.5s ease forwards;
 }
 
-/* swiper customizations */
 /* Swiper Pagination Custom Style */
 .custom-pagination .swiper-pagination-bullet {
   background-color: #D9D9D9;
@@ -136,7 +130,6 @@ a {
 .custom-hero-swiper .swiper-pagination-bullet-active {
   background-color: transparent !important;
   border: 2px solid #D7B264 !important;
-  /* Gold color */
   width: 18px !important;
   height: 18px !important;
   position: relative;
