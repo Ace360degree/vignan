@@ -3,6 +3,7 @@ import Link from "next/link";
 import { fetchBlog } from "@/lib/api";
 import BlogTopicRequest from "@/app/components/BlogTopicRequest";
 import RelatedBlogs from "@/app/components/RelatedBlogs";
+import InThisArticle from "@/app/components/InThisArticle";
 
 export default async function BlogInnerPage({ params }) {
     const { slug } = await params;
@@ -89,7 +90,7 @@ export default async function BlogInnerPage({ params }) {
                                     <React.Fragment key={index}>
                                         {blockText && (
                                             <div
-                                                className="mb-16 space-y-6 [&>p]:mb-8 [&>ul]:mb-8 [&>ul]:list-disc [&>ul]:pl-6 [&>ul>li]:mb-4 [&>ol]:list-decimal [&>ol]:pl-6 [&>ol>li]:mb-4 [&>h2]:text-3xl [&>h2]:font-bold [&>h2]:mt-16 [&>h2]:mb-8 [&>h3]:text-2xl [&>h3]:font-bold [&>h3]:mt-12 [&>h3]:mb-6"
+                                                className="mb-16 space-y-6 [&>p]:mb-8 [&>ul]:mb-8 [&>ul]:list-disc [&>ul]:pl-6 [&>ul>li]:mb-4 [&>ol]:list-decimal [&>ol]:pl-6 [&>ol>li]:mb-4 [&>h2]:text-3xl [&>h2]:font-bold [&>h2]:mt-16 [&>h2]:mb-8 [&>h3]:text-2xl [&>h3]:font-bold [&>h3]:mt-12 [&>h3]:mb-6 [&>h2]:scroll-mt-36 [&>h3]:scroll-mt-36"
                                                 dangerouslySetInnerHTML={{ __html: blockText }}
                                             />
                                         )}
@@ -134,26 +135,7 @@ export default async function BlogInnerPage({ params }) {
 
                         {/* In This Article / TOC */}
                         {blog.acf?.in_this_article && (
-                            <div className="bg-[#0a1926] border border-slate-800 p-6 rounded-2xl">
-                                <h3 className="text-white font-bold mb-4 text-lg">In This Article</h3>
-                                <ul className="space-y-3 text-sm text-slate-400">
-                                    {blog.acf.in_this_article.split(',').map((item, i) => {
-                                        const label = item.trim();
-                                        const sectionId = label.replace(/\s+/g, '-').replace(/[^a-zA-Z0-9-]/g, '').replace(/-+/g, '-').replace(/^-|-$/g, '');
-                                        return (
-                                            <li key={i} className="flex items-start">
-                                                <span className="mr-2 text-[#8ed3e3] flex-shrink-0">•</span>
-                                                <a
-                                                    href={`#${sectionId}`}
-                                                    className="hover:text-[#8ed3e3] transition-colors"
-                                                >
-                                                    {label}
-                                                </a>
-                                            </li>
-                                        );
-                                    })}
-                                </ul>
-                            </div>
+                            <InThisArticle items={blog.acf.in_this_article} />
                         )}
 
                         {/* Quick Links */}
