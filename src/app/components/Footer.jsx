@@ -51,7 +51,7 @@ export default function Footer() {
               </p>
 
               <Link
-                href="/contact"
+                href="/Contact"
                 className="theme-btn w-full sm:w-auto text-sm sm:text-base px-6 py-3 sm:px-8 sm:py-4 text-center block sm:inline-block whitespace-normal break-words"
               >
                 REQUEST PRODUCT CONSULTATION!
@@ -155,7 +155,7 @@ export default function Footer() {
             <h4 className="text-[#8ED3E3] text-lg font-medium mb-3">Resources</h4>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href="#" className="hover:text-yellow-400">
+                <Link href="/Support/downloads" className="hover:text-yellow-400">
                   Download Brochure
                 </Link>
               </li>

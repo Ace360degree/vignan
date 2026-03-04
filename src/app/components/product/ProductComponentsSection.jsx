@@ -15,7 +15,7 @@ const ProductComponentsSection = ({ product }) => {
                         PRODUCT COMPONENTS
                     </p>
                     <h2 className="text-4xl md:text-5xl font-bold mb-6">
-                        Unboxing
+                        What's in the box
                     </h2>
                 </div>
 

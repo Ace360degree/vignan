@@ -70,7 +70,7 @@ export default function ApplicationsSection() {
           {applications.map((app, i) => (
             <div
               key={i}
-              className="relative rounded-2xl overflow-hidden shadow-lg group cursor-pointer h-64 md:h-72"
+              className="relative rounded-2xl overflow-hidden shadow-lg group h-64 md:h-72"
             >
               {/* Background Image */}
               <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-all duration-300 z-10"></div>

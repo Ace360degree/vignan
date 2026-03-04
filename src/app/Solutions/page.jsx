@@ -20,11 +20,11 @@ export default function SolutionsPage() {
         ]}
         primaryBtn={{
           text: "EXPLORE PRODUCTS",
-          link: "/products" // Assuming a products page exists or will be created
+          link: "/product-main" // Assuming a products page exists or will be created
         }}
         secondaryBtn={{
           text: "TALK TO AN ENGINEER",
-          link: "#contact"
+          link: "/Contact"
         }}
         showStats={false}
       />

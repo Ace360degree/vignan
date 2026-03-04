@@ -1,3 +1,4 @@
+import Link from "next/link";
 import React from "react";
 
 const WhoWeAre = () => {
@@ -28,9 +29,9 @@ const WhoWeAre = () => {
           </div>
 
           <div className="mt-6">
-            <button className="theme-btn tracking-widest text-xs md:text-sm">
+            <Link href="/Solutions" className="theme-btn tracking-widest text-xs md:text-sm">
               Explore Solutions
-            </button>
+            </Link>
           </div>
         </div>
 
@@ -61,9 +62,9 @@ const WhoWeAre = () => {
           </div>
 
           <div className="mt-6 flex flex-wrap gap-3 items-center">
-            <button className="tracking-widest text-xs md:text-sm rounded-full border border-[#F5F0E6] text-[#8ED3E3] px-8 py-3 font-semibold bg-transparent hover:bg-white/5 transition-colors uppercase">
+            <Link href="/applications" className="tracking-widest text-xs md:text-sm rounded-full border border-[#F5F0E6] text-[#8ED3E3] px-8 py-3 font-semibold bg-transparent hover:bg-white/5 transition-colors uppercase">
               DISCOVER OUR CAPABILITIES
-            </button>
+            </Link>
           </div>
         </div>
       </div>

@@ -128,16 +128,16 @@ export default function ApplicationsPage() {
                 ]}
                 primaryBtn={{
                     text: "EXPLORE HOW VIGNAN SUPPORTS YOUR INDUSTRY.",
-                    link: "#"
+                    link: "#industries"
                 }}
                 secondaryBtn={{
                     text: "TALK TO AN ENGINEER",
-                    link: "#"
+                    link: "/Contact"
                 }}
                 showStats={false}
             />
 
-            <IndustrialApplicationsGrid items={applicationItems} />
+            <IndustrialApplicationsGrid id="industries" items={applicationItems} />
 
             <WhyChooseVignanGrid items={whyChooseItems} />
 

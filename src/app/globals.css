@@ -41,6 +41,11 @@ body {
   color: var(--foreground);
 }
 
+::selection {
+  background-color: #8ed3e3;
+  color: #02101c;
+}
+
 html,
 body {
   overflow-x: clip !important;
