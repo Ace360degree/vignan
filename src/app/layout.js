@@ -2,6 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import FloatingButtons from "./components/FloatingButtons";
 import ScrollAnimations from "./scrollAnimations";
 
 const geistSans = Geist({
@@ -25,10 +26,11 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <Header/>
-        <ScrollAnimations/>
+        <Header />
+        <ScrollAnimations />
+        <FloatingButtons />
         {children}
-        <Footer/>
+        <Footer />
       </body>
     </html>
   );
