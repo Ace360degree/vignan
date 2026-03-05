@@ -10,8 +10,16 @@ import MobileSlider from "./MobileSlider";
 
 const Hero = () => {
   const products = [
-    "/images/homepage/products/product1.png",
-    "/images/homepage/products/product1.png",
+    "/images/homepage/slider-images/SG101NOBGL 1.png",
+    "/images/homepage/slider-images/SG101NOBGR 1.png",
+    "/images/homepage/slider-images/SG12F.png",
+    "/images/homepage/slider-images/SG12NOBG 1.png",
+    "/images/homepage/slider-images/SG12nobgL 1.png",
+    "/images/homepage/slider-images/SS57F 1.png",
+    "/images/homepage/slider-images/SS57L 1.png",
+    "/images/homepage/slider-images/SS57RL 1.png",
+    "/images/homepage/slider-images/SS7 1.png",
+    "/images/homepage/slider-images/Flexem 1.png",
   ];
 
   return (
@@ -48,12 +56,12 @@ const Hero = () => {
                 {products.map((img, i) => (
                   <SwiperSlide key={i}>
                     <div className="relative w-full h-full flex items-center justify-center">
-                      <div className="relative w-[90%] h-[90%]">
+                      <div className="relative w-[100%] h-[100%]">
                         <Image
                           src={img}
                           alt={`Product ${i + 1}`}
                           fill
-                          className="object-contain drop-shadow-[0_0_10px_rgba(0,255,255,0.6)]"
+                          className="object-contain drop-shadow-[0_0_10px_rgba(0,255,255,0.6)] scale-110"
                           priority
                         />
                       </div>
