@@ -6,42 +6,22 @@ import Link from "next/link";
 
 const AboutHero = () => {
     return (
-        <div className="relative w-full min-h-screen bg-gradient-to-b from-[#07172c] to-[#09253d] text-white overflow-hidden flex items-center">
+        <div className="relative w-full bg-[#021f40] min-h-screen text-white overflow-hidden flex items-center">
 
-            {/* ── Background Accent Image ── */}
-            <div className="absolute inset-0 z-0 pointer-events-none">
-                <div className="relative w-full h-full">
-                    <Image
-                        src="/images/about/bg-accent.png"
-                        alt=""
-                        fill
-                        className="object-cover object-center opacity-40"
-                        priority
-                    />
-                </div>
-            </div>
-
-            {/* ── Gradient Image (on top of accent) ── */}
-            <div className="absolute inset-0 z-[1] pointer-events-none">
-                <div className="relative w-full h-full">
-                    <Image
-                        src="/images/about/Gradient.png"
-                        alt=""
-                        fill
-                        className="object-cover opacity-80 object-center"
-                        priority
-                    />
-                </div>
-            </div>
-
-            {/* ── Dark Gradient Overlay ── */}
-            {/* <div className="absolute inset-0 z-[2] bg-gradient-to-r from-[#07172c]/20 via-[#07172c]/20 to-transparent" /> */}
+            {/* ── Background Image ── */}
+            <Image
+                src="/images/about/bg.png"
+                alt=""
+                fill
+                className="object-cover object-center"
+                priority
+            />
 
             {/* ── Main Content ── */}
-            <div className="relative z-10 w-full max-w-[1400px] mx-auto px-8 md:px-16 flex flex-col md:flex-row items-center justify-between gap-10 pt-28 pb-16">
+            <div className="relative  z-10 w-full max-w-[86rem] mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-20 pt-28 pb-16">
 
                 {/* LEFT: Text Content */}
-                <div className="w-full md:w-[40%] flex flex-col items-start text-left">
+                <div className="w-full ml-15 md:w-[40%] flex flex-col items-start text-left">
 
                     {/* Pill Label */}
                     <div className="inline-block border border-[#d7b264] rounded-full px-5 py-2 mb-8">
@@ -52,8 +32,10 @@ const AboutHero = () => {
 
                     {/* Main Title */}
                     <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold font-outfit uppercase leading-none mb-5 tracking-tight">
-                        <span className="text-white">About </span>
-                        <span className="text-[#3b82f6]">Vignan</span>
+                        <span className="whitespace-nowrap">
+                            <span className="text-white">About </span>
+                            <span className="text-[#3b82f6]">Vignan</span>
+                        </span>
                         <br />
                         <span className="text-[#D7B264]">Electronics</span>
                     </h1>
@@ -92,7 +74,7 @@ const AboutHero = () => {
                 </div>
 
                 {/* RIGHT: Hero Product Image */}
-                <div className="w-full md:w-[60%] flex justify-center md:justify-end items-center relative">
+                <div className="w-full ml-20 md:w-[60%] flex justify-center md:justify-end items-center relative">
                     <div className="relative w-full max-w-[860px] h-[520px] md:h-[820px]">
                         <Image
                             src="/images/about/hero-right.png"
@@ -106,8 +88,7 @@ const AboutHero = () => {
 
             </div>
 
-            {/* Bottom fade */}
-            <div className="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-[#09253d] to-transparent z-[2] pointer-events-none" />
+
         </div>
     );
 };

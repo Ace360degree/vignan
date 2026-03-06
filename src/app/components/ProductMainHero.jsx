@@ -45,7 +45,7 @@ export default function ProductMainHero() {
   return (
     <section ref={ref} className="relative overflow-hidden bg-gradient-to-b from-[#031b35] via-[#042540] to-[#021827] py-28">
       <div className="max-w-[86rem] mx-auto px-6">
-        <div className="flex flex-col lg:flex-row items-center gap-12">
+        <div className="flex flex-col lg:flex-row items-center gap-12 px-6">
           {/* Left content */}
           <div className="w-full lg:w-1/2 text-white">
             <div className="inline-flex items-center px-3 py-1 rounded-full border border-white/20 text-xs mb-4">
@@ -99,13 +99,16 @@ export default function ProductMainHero() {
 
           {/* Right image */}
           <div className="w-full lg:w-1/2 flex justify-center lg:justify-end">
-            <div className="w-full max-w-[820px] lg:max-w-[920px] opacity-50 transition-all duration-700 hover:opacity-100 hover:scale-[1.02] cursor-pointer">
+            <div className="relative w-full max-w-[820px] lg:max-w-[920px] transition-all duration-700 hover:scale-[1.02] cursor-pointer">
+              {/* Neon glow bloom behind image */}
+              <div className="absolute inset-0 rounded-2xl bg-[#8ed3e3] opacity-30 blur-[60px] scale-95 pointer-events-none" />
+              <div className="absolute inset-0 rounded-2xl bg-[#8ed3e3] opacity-20 blur-[100px] pointer-events-none" />
               <Image
-                src="/images/product-main/hero.png"
+                src="/images/product-main/products.png"
                 alt="Product"
                 width={920}
                 height={600}
-                className="w-full h-auto rounded-xl object-contain"
+                className="relative w-full h-auto rounded-xl object-contain drop-shadow-[0_0_18px_rgba(142,211,227,1)] drop-shadow-[0_0_45px_rgba(142,211,227,0.7)]"
               />
             </div>
           </div>
