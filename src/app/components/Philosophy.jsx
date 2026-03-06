@@ -22,7 +22,7 @@ const Philosophy = () => {
         </div>
 
         {/* 📝 Right Text Content */}
-        <div className="w-full md:w-1/2 -ml-13 text-center md:text-left">
+        <div className="w-full md:w-1/2 md:-ml-13 text-center md:text-left">
           <p className="text-[#F7C948] uppercase text-xs font-semibold mb-4 tracking-widest">
             Philosophy We Believe
           </p>
