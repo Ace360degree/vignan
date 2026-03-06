@@ -44,7 +44,7 @@ const Hero = () => {
           <div className="relative z-10 w-full md:h-full max-w-[1600px] mx-auto px-6 md:px-20 flex flex-col md:flex-row-reverse xl:flex-row items-center justify-center md:justify-between gap-6 xl:gap-10">
 
             {/* ⬅️ Product Carousel - (Right on Tablet, Left on Desktop) */}
-            <div className="w-full ml-10 hidden md:block md:w-[40%] xl:w-[32%] h-[400px] md:h-[550px] xl:h-[600px] relative mt-16 md:mt-0 flex items-center justify-center">
+            <div className="w-full hidden md:block md:w-[40%] xl:w-[32%] h-[400px] md:h-[550px] xl:h-[600px] relative mt-16 md:mt-0 flex items-center justify-center">
               <Swiper
                 modules={[Autoplay, Pagination]}
                 slidesPerView={1}
