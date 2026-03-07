@@ -63,13 +63,13 @@ const InjectionMoldingSection = () => {
                                 <div className="relative rounded-[14px] p-4 md:p-6 lg:p-8 bg-gradient-to-b from-[#0f3554] to-[#020f1d] flex flex-row gap-3 md:gap-6 h-full border-2 border-[#668f99]">
 
                                     {/* Image */}
-                                    <div className="flex-shrink-0 flex items-start">
+                                    <div className="flex-shrink-0 w-24 md:w-40 relative min-h-[160px]">
                                         <Image
                                             src={product.image || "/images/injection-molding/hmi-controller.png"}
                                             alt={product.name}
-                                            width={110}
-                                            height={180}
-                                            className="rounded-md object-contain w-24 h-36 md:w-[140px] md:h-[140px]"
+                                            fill
+                                            sizes="(max-width: 768px) 100px, 160px"
+                                            className="object-contain drop-shadow-md"
                                         />
                                     </div>
 
