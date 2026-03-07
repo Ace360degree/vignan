@@ -81,7 +81,7 @@ export default function AboutHeart() {
 
         {/* Right: Image */}
         <div className="relative w-full md:w-1/2 flex justify-center md:justify-end group cursor-pointer">
-          <div className="relative w-full max-w-[600px] overflow-hidden shadow-2xl rounded-[2.5rem] opacity-50 transition-all duration-700 group-hover:opacity-100 group-hover:scale-[1.02]">
+          <div className="relative w-full max-w-[600px] overflow-hidden shadow-2xl rounded-[2.5rem] opacity-70 transition-all duration-700 group-hover:opacity-100 group-hover:scale-[1.02]">
             <Image
               src="/images/about/business-people-meeting 1.png"
               alt="Vignan Team"

@@ -9,13 +9,13 @@ const ExploreProducts = () => {
       <div className="max-w-[85rem] mx-auto fade-in-up grid grid-cols-1 lg:grid-cols-[50%_50%] gap-8 items-start px-6 md:px-8">
         {/* LEFT (wider) */}
         <div className="min-w-0 space-y-10">
-          <div className="bg-white rounded-xl p-4 px-8 shadow-lg w-full">
+          <div className="bg-white rounded-xl shadow-[0_0_20px_rgba(142,211,227,0.4)] w-full">
             <Image
               src="/images/products.png"
               alt="Product Showcase"
               width={1200}
               height={600}
-              className="w-full h-auto object-contain rounded-lg"
+              className="w-full h-auto object-cover rounded-lg"
               priority
             />
           </div>
