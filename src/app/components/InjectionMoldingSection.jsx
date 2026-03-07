@@ -67,8 +67,8 @@ const InjectionMoldingSection = () => {
                                         <Image
                                             src={product.image || "/images/injection-molding/hmi-controller.png"}
                                             alt={product.name}
-                                            width={140}
-                                            height={140}
+                                            width={110}
+                                            height={180}
                                             className="rounded-md object-contain w-24 h-36 md:w-[140px] md:h-[140px]"
                                         />
                                     </div>
