@@ -1,5 +1,6 @@
 import { fetchProduct } from "@/lib/api";
 import HeroSection from "@/app/components/product/HeroSection";
+import ProductNavigation from "@/app/components/product/ProductNavigation";
 import KeyFeaturesSection from "@/app/components/product/KeyFeaturesSection";
 import SpecsTableSection from "@/app/components/product/SpecsTableSection";
 import ProductComponentsSection from "@/app/components/product/ProductComponentsSection";
@@ -18,19 +19,21 @@ export default async function ProductPage({ params }) {
         <main className="text-white bg-[#0a0a0a]">
             <HeroSection product={product} />
 
-            <KeyFeaturesSection product={product} />
+            <ProductNavigation />
 
-            <SpecsTableSection product={product} />
+            <div id="key-features"><KeyFeaturesSection product={product} /></div>
 
-            <ProductComponentsSection product={product} />
+            <div id="specifications"><SpecsTableSection product={product} /></div>
 
-            <DownloadsSection product={product} />
+            <div id="unboxing"><ProductComponentsSection product={product} /></div>
 
-            <ComparisonSection product={product} />
+            <div id="technical-documents"><DownloadsSection product={product} /></div>
 
-            <UseCasesSection product={product} />
+            <div id="product-comparison"><ComparisonSection product={product} /></div>
+
+            <div id="application"><UseCasesSection product={product} /></div>
             <IndustriesSection />
-            <VideoShowcase />
+            <div id="in-action"><VideoShowcase /></div>
             <ProductAssistanceForm
                 badge="GET IN TOUCH"
                 title={<>Request a <span className="text-[#82caf9]">Quote</span></>}
