@@ -8,7 +8,7 @@ export default function OurLocations() {
       address: "F-36, Marol Nand Dham Indl. Estate, Marol-Maroshi Road, Andheri (E), Mumbai - 400059",
       phone: ["+91 9820953762", "+91 022 40030193"],
       email: "info@vignanelectronics.com",
-      mapLink: "#",
+      mapLink: "https://www.google.com/maps?cid=6729018182797856801&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAEYASAB&hl=en&gl=IN&source=embed",
       featured: true
     },
     {
@@ -121,7 +121,7 @@ export default function OurLocations() {
 
                 {office.mapLink && (
                   <div className="pt-2">
-                    <a href={office.mapLink} className="text-[#8ed3e3] text-xs font-bold underline underline-offset-4 hover:text-white transition-colors uppercase tracking-widest">
+                    <a href={office.mapLink} target="_blank" rel="noopener noreferrer" className="text-[#8ed3e3] text-xs font-bold underline underline-offset-4 hover:text-white transition-colors uppercase tracking-widest">
                       Open map ↗
                     </a>
                   </div>
