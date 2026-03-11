@@ -81,12 +81,13 @@ export default function Header() {
             onMouseEnter={() => setProductsOpen(true)}
             onMouseLeave={() => setProductsOpen(false)}
           >
-            <button
-              className={`flex items-center gap-1 transition whitespace-nowrap py-2 ${productLinks.some(link => isActive(link.href)) ? "text-yellow-400" : "hover:text-yellow-400"}`}
+            <Link
+              href="/product-main"
+              className={`flex items-center gap-1 transition whitespace-nowrap py-2 ${isActive("/product-main") || productLinks.some(link => isActive(link.href)) ? "text-yellow-400" : "hover:text-yellow-400"}`}
             >
               Products
               <svg className={`w-4 h-4 transition-transform duration-300 ${productsOpen ? "rotate-180" : ""}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
-            </button>
+            </Link>
             <div className={`absolute top-full left-0 w-64 bg-[#032C52] border border-white/10 rounded-xl shadow-2xl py-3 transition-all duration-300 backdrop-blur-xl ${productsOpen ? "opacity-100 visible translate-y-0" : "opacity-0 invisible -translate-y-2"}`}>
               {productLinks.map((link) => (
                 <Link
@@ -121,12 +122,13 @@ export default function Header() {
             onMouseEnter={() => setSupportOpen(true)}
             onMouseLeave={() => setSupportOpen(false)}
           >
-            <button
-              className={`flex items-center gap-1 transition whitespace-nowrap py-2 ${supportLinks.some(link => isActive(link.href)) ? "text-yellow-400" : "hover:text-yellow-400"}`}
+            <Link
+              href="/Support"
+              className={`flex items-center gap-1 transition whitespace-nowrap py-2 ${isActive("/Support") || supportLinks.some(link => isActive(link.href)) ? "text-yellow-400" : "hover:text-yellow-400"}`}
             >
               Support & Resources
               <svg className={`w-4 h-4 transition-transform duration-300 ${supportOpen ? "rotate-180" : ""}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
-            </button>
+            </Link>
             <div className={`absolute top-full left-0 w-64 bg-[#032C52] border border-white/10 rounded-xl shadow-2xl py-3 transition-all duration-300 backdrop-blur-xl ${supportOpen ? "opacity-100 visible translate-y-0" : "opacity-0 invisible -translate-y-2"}`}>
               {supportLinks.map((link) => (
                 <Link
@@ -188,7 +190,7 @@ export default function Header() {
             <div>
               <button
                 onClick={() => setMobileProductsOpen(!mobileProductsOpen)}
-                className="flex items-center justify-between w-full py-2 text-white hover:text-yellow-400"
+                className={`flex items-center justify-between w-full py-2 ${isActive("/product-main") || productLinks.some(link => isActive(link.href)) ? "text-yellow-400" : "text-white hover:text-yellow-400"}`}
               >
                 Products
                 <svg className={`w-4 h-4 transition-transform ${mobileProductsOpen ? "rotate-180" : ""}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
@@ -229,7 +231,7 @@ export default function Header() {
             <div>
               <button
                 onClick={() => setMobileSupportOpen(!mobileSupportOpen)}
-                className="flex items-center justify-between w-full py-2 text-white hover:text-yellow-400"
+                className={`flex items-center justify-between w-full py-2 ${isActive("/Support") || supportLinks.some(link => isActive(link.href)) ? "text-yellow-400" : "text-white hover:text-yellow-400"}`}
               >
                 Support & Resources
                 <svg className={`w-4 h-4 transition-transform ${mobileSupportOpen ? "rotate-180" : ""}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
