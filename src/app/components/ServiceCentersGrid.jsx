@@ -11,7 +11,7 @@ const ServiceCentersGrid = () => {
             address: "F-36, Maral Nand Dham Ind. Estate, Maral-Maroshi Road, Maral, Andheri (E), Mumbai - 400059, Maharashtra, India.",
             phones: ["+91 9820953762", "+91 022 40030193"],
             email: "info@vignanelectronics.com",
-            mapLink: "#"
+            mapLink: "https://www.google.com/maps?cid=6729018182797856801&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAEYASAB&hl=en&gl=IN&source=embed"
         },
         {
             city: "Chennai",
