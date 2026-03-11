@@ -15,6 +15,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+import NextTopLoader from "nextjs-toploader";
 import SmoothScroll from "./components/SmoothScroll";
 
 export const metadata = {
@@ -28,6 +29,17 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <NextTopLoader
+          color="#8ed3e3"
+          initialPosition={0.08}
+          crawlSpeed={200}
+          height={3}
+          crawl={true}
+          showSpinner={false}
+          easing="ease"
+          speed={200}
+          shadow="0 0 10px #8ed3e3,0 0 5px #8ed3e3"
+        />
         <SmoothScroll>
           <Header />
           <ScrollAnimations />
