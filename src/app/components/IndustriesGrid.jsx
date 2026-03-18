@@ -17,49 +17,58 @@ import {
 
 const industriesData = [
     {
-        title: "Plastics & Injection Moulding",
+        title: "Injection Molding",
         description: "Automation controllers engineered for high-speed IMM machines, ensuring consistent melt flow, cycle accuracy, and part quality.",
-        icon: <LuLayers size={28} />
+        icon: <LuLayers size={28} />,
+        hidden: false
     },
     {
-        title: "Blow Moulding & Packaging Plastics",
+        title: "Blow Molding + Packaging",
         description: "Advanced HMI interfaces for single and double-station blow molding machines with precise parison control and operational efficiency.",
-        icon: <LuWind size={28} />
+        icon: <LuWind size={28} />,
+        hidden: false
+    },
+    {
+        title: "Rubber Molding",
+        description: "Precision-driven automation solutions designed for rubber processing applications requiring consistent quality, controlled cycles, and reliable machine performance.",
+        icon: <LuDisc size={28} />,
+        hidden: false
     },
     {
         title: "Automotive Components",
         description: "Stable control systems supporting critical component manufacturing workflows, from molding to metal-forming and assembly.",
-        icon: <LuCar size={28} />
+        icon: <LuCar size={28} />,
+        hidden: false
     },
     {
-        title: "Packaging & FMCG Machinery",
+        title: "Packaging & FMCG",
         description: "Solutions that power filling, labeling, sealing, weighing, and packaging-line automation with accuracy and ease of use.",
-        icon: <LuPackage size={28} />
+        icon: <LuPackage size={28} />,
+        hidden: false
     },
     {
-        title: "Electronics & Electrical Manufacturing",
+        title: "Electronics & Electrical",
         description: "Precision driver cards and HMIs used in electrohydraulic, CNC & specialized assembly equipment for small-component production.",
-        icon: <LuCpu size={28} />
+        icon: <LuCpu size={28} />,
+        hidden: false
     },
     {
         title: "Tooling, CNC & Metal-Forming",
         description: "Reliable control modules for hydraulic presses, punching systems, and CNC machinery—ensuring consistency and operator-friendly performance.",
-        icon: <LuSettings size={28} />
+        icon: <LuSettings size={28} />,
+        hidden: true
     },
     {
         title: "Pharmaceutical Machinery",
         description: "High-stability control interfaces for blister packaging, labeling, dosing, and automated pharma equipment requiring stringent reliability.",
-        icon: <LuPill size={28} />
-    },
-    {
-        title: "Rubber & Elastomer Industries",
-        description: "Precision-driven automation solutions designed for rubber processing applications requiring consistent quality, controlled cycles, and reliable machine performance.",
-        icon: <LuDisc size={28} />
+        icon: <LuPill size={28} />,
+        hidden: true
     },
     {
         title: "General Industrial Manufacturing",
         description: "Stable control systems supporting critical component manufacturing workflows, from molding to metal-forming and assembly.",
-        icon: <LuFactory size={28} />
+        icon: <LuFactory size={28} />,
+        hidden: true
     }
 ];
 
@@ -87,7 +96,7 @@ const IndustriesGrid = () => {
 
                 {/* Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {industriesData.map((item, index) => (
+                    {industriesData.filter(item => !item.hidden).map((item, index) => (
                         <div
                             key={index}
                             className="group relative h-[400px] rounded-2xl overflow-hidden border border-cyan-400/30 hover:border-[#8ed3e3] transition-all duration-500 hover:shadow-[0_0_30px_rgba(142,211,227,0.15)] flex flex-col justify-between p-8"
