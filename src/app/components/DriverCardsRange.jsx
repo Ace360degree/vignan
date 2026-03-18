@@ -1,69 +1,72 @@
 "use client";
 
 import React from "react";
-import { FaBolt, FaPowerOff, FaSignal, FaWaveSquare } from "react-icons/fa";
+import { FaBolt, FaSync, FaMicrochip, FaLayerGroup } from "react-icons/fa";
 
 const productRange = [
     {
         id: "01",
         icon: <FaBolt />,
-        title: "Proportional Amplifier Cards",
+        title: "Proportional Amplifier Card",
         image: "/images/edriver-cards/cards/amplifiercard.png",
-        headline: "For linear amplification and PWM control with or without feedback.",
-        description: "Engineered for precision valve management, these cards deliver stable, low-noise amplification suitable for high-performance hydraulic controls.",
+        headline: "Precision control for electro-hydraulic proportional valves.",
+        description: "High-stability amplifier designed for accurate PWM control and industrial valve management.",
         capabilities: [
             "PWM Or Linear Drive Control",
-            "2 Channels Per Card",
             "24VDC Input Supply",
-            "3A Output Power Capability",
-            "Supports All Proportional Valve Brands"
+            "High Precision Signal Processing",
+            "Adjustable Gain & Bias",
+            "Supports All Major Valve Brands"
         ],
-        bestSuited: "Proportional valve systems, injection moulding hydraulics, precision motion control."
+        bestSuited: "Injection moulding, hydraulic presses, precision motion systems."
     },
     {
         id: "02",
-        icon: <FaPowerOff />,
-        title: "Relay Driver Cards",
+        icon: <FaSync />,
+        title: "Amplifier Card with LVDT Feedback",
         image: "/images/edriver-cards/cards/relaydrivercard.png",
-        headline: "Reliable ON/OFF switching for industrial machine operations.",
-        description: "Designed for applications requiring durable relay control, these cards provide consistent output switching even under high-load cycles.",
+        headline: "Integrated closed-loop precision with LVDT monitoring.",
+        description: "Specifically designed for valves and cylinders requiring accurate position feedback for robust closed-loop control.",
         capabilities: [
-            "8 Relays Per Card",
-            "Wide Output Range: 24VAC/DC, 110VAC/DC, 240VAC/DC",
-            "Up To 10A Switching Capability",
-            "24VDC Input Supply"
+            "LVDT Position Feedback",
+            "Closed-Loop Control Modes",
+            "High Stability Error Sensing",
+            "24VDC Operating Power",
+            "Fast Response Characteristics"
         ],
-        bestSuited: "Solenoids, auxiliary machine controls, heavy-duty switching tasks."
+        bestSuited: "High-end servo-proportional systems, synchronized cylinders, fine positioning."
     },
     {
         id: "03",
-        icon: <FaSignal />,
-        title: "Transistor Driver Cards",
+        icon: <FaMicrochip />,
+        title: "Compressor & Digital Output Extension Card",
         image: "/images/edriver-cards/cards/transistordrivercard.png",
-        headline: "Stable, high-response current-driven control.",
-        description: "These cards offer smooth, consistent current output ideal for systems requiring load current driving and fast response characteristics.",
+        headline: "Versatile digital expansion for auxiliary machine controls.",
+        description: "Expands your system's output capabilities for compressor management and general digital control tasks.",
         capabilities: [
-            "8 Drivers Per Card",
-            "Output Rating: 24VDC, 2A",
-            "24VDC Input Supply",
-            "Ideal For Current Variable Outputs"
+            "8 Digital Outputs",
+            "Compressor Signal Timing",
+            "Opto-Isolated Protection",
+            "24VDC System Integration",
+            "High Reliability Operation"
         ],
-        bestSuited: "Servo valves, proportional controllers, fast-response industrial systems."
+        bestSuited: "Packaging machines, compressor units, auxiliary I/O expansion."
     },
     {
         id: "04",
-        icon: <FaWaveSquare />,
-        title: "Triac Driver Cards",
+        icon: <FaLayerGroup />,
+        title: "Relay, Transistor & Track Card",
         image: "/images/edriver-cards/cards/triacdrivercard.png",
-        headline: "High-frequency ON/OFF switching for AC-powered systems.",
-        description: "Built for rapidly switching AC loads, these cards maintain reliability and performance even under demanding operating conditions.",
+        headline: "Hybrid output solution for diverse switching requirements.",
+        description: "A unified card providing relay and transistor outputs along with tracking capabilities for versatile machine automation.",
         capabilities: [
-            "8 Triacs Per Card",
-            "10A / 230VAC Output Capability",
-            "24VDC Input Supply",
-            "Suitable For High-Frequency Switching"
+            "Hybrid Output: Relay & Transistor",
+            "Tracking Signal Isolation",
+            "Multiple Output Rating Options",
+            "Modular Design Format",
+            "Rugged Industrial Build"
         ],
-        bestSuited: "Heaters, AC drive elements, packaging & molding auxiliary units."
+        bestSuited: "CNC machines, general purpose automation, hybrid switching loads."
     }
 ];
 

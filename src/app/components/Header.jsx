@@ -19,9 +19,9 @@ export default function Header() {
 
   const productLinks = [
     { href: "/injection-molding", label: "Injection Molding" },
+    { href: "/rubber-molding", label: "Rubber Molding" },
     { href: "/retrofit", label: "Retrofit Solutions" },
     { href: "/electronic-driver-cards", label: "Electronic Drivers" },
-    { href: "/rubber-molding", label: "Rubber Molding Solutions" },
     { href: "/other-solutions", label: "Other Automation Solutions" },
   ];
 

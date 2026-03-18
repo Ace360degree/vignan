@@ -81,7 +81,7 @@ const ExploreProducts = () => {
               </div>
             </div>
 
-            {/* Other Automation Solutions - Mobile: 2nd, Desktop: 2nd */}
+            {/* Rubber Molding Solutions - Mobile: 2nd, Desktop: 2nd */}
             <Link
               href="/rubber-molding"
               className="group relative rounded-xl p-6 bg-[#8ed3e3] text-[#07172c] shadow-md order-2 md:order-2 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl no-underline"
