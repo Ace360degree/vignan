@@ -17,7 +17,7 @@ export default function WhyVignan() {
   ];
 
   return (
-    <section className="relative bg-[#071424] text-white py-20 overflow-hidden">
+    <section id="why-vignan" className="relative bg-[#071424] text-white py-20 overflow-hidden">
       {/* Center gradient background (image) */}
       <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-full max-w-[1000px] pointer-events-none">
         <Image

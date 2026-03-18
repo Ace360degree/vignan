@@ -38,42 +38,52 @@ const ExploreProducts = () => {
         {/* RIGHT (cards grid) */}
         <div className="min-w-0 mr-10 h-full flex items-stretch">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
-            {/* Electronic Driver Cards & I/O Modules - Mobile: 1st, Desktop: 4th */}
-            <Link
-              href="/electronic-driver-cards"
-              className="group relative rounded-xl p-6 bg-[#d7b264] text-[#07172c] shadow-md order-1 md:order-4 group transition-all duration-300 hover:-translate-y-1 hover:shadow-xl no-underline"
+            {/* Electronic Drivers & Other Solutions Split Card - Mobile: 1st, Desktop: 4th */}
+            <div
+              className="relative rounded-xl p-5 bg-[#d7b264] text-[#07172c] shadow-md order-1 md:order-4 transition-all duration-300 hover:shadow-xl flex flex-col"
             >
-              <div className="absolute top-4 right-4 rounded-full p-3 bg-[#0d273f] text-white border border-white/20 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12">
-                <svg
-                  className="transition-transform duration-300 group-hover:scale-200"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
+              {/* Electronic Drivers Section */}
+              <div className="pb-2 border-b border-[#07172c]/20">
+                <h3 className="text-base md:text-lg font-bold mb-2">
+                  Electronic Driver Cards
+                </h3>
+                <p className="text-[12px] leading-relaxed opacity-85 mb-3">
+                  Analogue & digital cards for precise valve control and robust field I/O.
+                </p>
+                <Link
+                  href="/electronic-driver-cards"
+                  className="inline-flex items-center gap-1.5 bg-[#0d273f] text-white text-[10px] font-bold px-3 py-1.5 rounded-lg hover:bg-black transition-colors uppercase tracking-wider"
                 >
-                  <path
-                    d="M7 17L17 7M17 7H9M17 7V15"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+                  View Details
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                    <path d="M7 17L17 7M17 7H9M17 7V15" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </Link>
               </div>
-              <h3 className="text-lg md:text-xl font-semibold mb-3">
-                Electronic Driver Cards
-                <br />
-                &amp; I/O Modules
-              </h3>
-              <p className="mt-1 text-sm leading-relaxed opacity-80">
-                Analogue and digital electrohydraulic driver cards engineered for
-                precise open/closed-loop valve control and robust field I/O.
-              </p>
-            </Link>
+
+              {/* Other Solutions Section */}
+              <div className="pt-2">
+                <h3 className="text-base md:text-lg font-bold mb-2">
+                  Other Solutions
+                </h3>
+                <p className="text-[12px] leading-relaxed opacity-85 mb-3">
+                  Custom controllers for packaging, CNC, and industrial software.
+                </p>
+                <Link
+                  href="/other-solutions"
+                  className="inline-flex items-center gap-1.5 bg-[#0d273f] text-white text-[10px] font-bold px-3 py-1.5 rounded-lg hover:bg-black transition-colors uppercase tracking-wider"
+                >
+                  View Details
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                    <path d="M7 17L17 7M17 7H9M17 7V15" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </Link>
+              </div>
+            </div>
 
             {/* Other Automation Solutions - Mobile: 2nd, Desktop: 2nd */}
             <Link
-              href="/other-solutions"
+              href="/rubber-molding"
               className="group relative rounded-xl p-6 bg-[#8ed3e3] text-[#07172c] shadow-md order-2 md:order-2 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl no-underline"
             >
               <div className="absolute top-4 right-4 rounded-full p-3 bg-[#0d273f] text-white border border-white/20 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12">
@@ -94,20 +104,20 @@ const ExploreProducts = () => {
                 </svg>
               </div>
               <h3 className="text-lg md:text-xl font-semibold mb-3">
-                Other Automation
+                Rubber Molding
                 <br />
                 Solutions
               </h3>
               <p className="mt-1 text-sm leading-relaxed opacity-80">
-                Specialised controllers and modules for packaging, CNC machines,
-                diamond tools, and industrial automation software.
+                Advanced controllers and automation systems specifically designed
+                for horizontal and vertical rubber molding machines.
               </p>
             </Link>
 
             {/* Injection Molding HMIs - Mobile: 3rd, Desktop: 1st */}
             <Link
               href="/injection-molding"
-              className="group relative rounded-xl p-6 bg-[#d7b264] text-[#07172c] shadow-md order-3 md:order-1 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl no-underline"
+              className="group relative rounded-xl p-6 pb-20 bg-[#d7b264] text-[#07172c] shadow-md order-3 md:order-1 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl no-underline"
             >
               <div className="absolute top-4 right-4 rounded-full p-3 bg-[#0d273f] text-white border border-white/20 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12">
                 <svg

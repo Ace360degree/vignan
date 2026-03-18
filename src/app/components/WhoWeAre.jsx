@@ -51,13 +51,11 @@ const WhoWeAre = () => {
             <p className="text-gray-100 text-sm md:text-base leading-relaxed mb-4">
               From injection molding and blow molding to packaging, material
               handling, and customized retrofits — our controllers and
-              electronics power thousands of machines running 24/7 across India.
+              electronics power thousands of machines running 24/7 across India and Globally.
             </p>
 
             <p className="text-gray-100 text-sm md:text-base leading-relaxed">
-              Our mission is simple: build intelligent, reliable, and
-              cost-effective automation that helps factories operate smarter,
-              safer, and more efficiently.
+              Our mission is to build intelligent, rugged and reliable automation that helps factories operate highly accurate and repeatable
             </p>
           </div>
 

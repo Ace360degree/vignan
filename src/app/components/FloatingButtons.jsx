@@ -16,7 +16,7 @@ const FloatingButtons = () => {
                     writingMode: "vertical-rl",
                     textOrientation: "mixed",
                     width: "5px",
-                    padding: "16.5px",
+                    padding: "10px 12px",
                     textDecoration: "none"
                 }}
             >
@@ -33,12 +33,28 @@ const FloatingButtons = () => {
                     writingMode: "vertical-rl",
                     textOrientation: "mixed",
                     width: "5px",
-                    padding: "16.5px",
+                    padding: "10px 12px",
                     textDecoration: "none"
                 }}
             >
                 <span className="text-white font-outfit text-[10px] md:text-[12px] font-bold tracking-[0.1em] uppercase rotate-180">
                     Download Documents
+                </span>
+            </a>
+            {/* Why Vignan Button */}
+            <a
+                href="#why-vignan"
+                className="pointer-events-auto cursor-pointer flex items-center justify-center rounded-l-lg transition-all duration-300 hover:pr-2 hover:opacity-80 group shadow-lg border-2 border-white/30 bg-[#07172c]/80 backdrop-blur-sm"
+                style={{
+                    writingMode: "vertical-rl",
+                    textOrientation: "mixed",
+                    width: "5px",
+                    padding: "10px 12px",
+                    textDecoration: "none"
+                }}
+            >
+                <span className="text-white font-outfit text-[10px] md:text-[12px] font-bold tracking-[0.1em] uppercase rotate-180">
+                    Why Vignan ?
                 </span>
             </a>
         </div>

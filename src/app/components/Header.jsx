@@ -21,6 +21,7 @@ export default function Header() {
     { href: "/injection-molding", label: "Injection Molding" },
     { href: "/retrofit", label: "Retrofit Solutions" },
     { href: "/electronic-driver-cards", label: "Electronic Drivers" },
+    { href: "/rubber-molding", label: "Rubber Molding Solutions" },
     { href: "/other-solutions", label: "Other Automation Solutions" },
   ];
 

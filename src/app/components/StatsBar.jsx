@@ -41,7 +41,7 @@ export default function StatsBar() {
   const [ref, inView] = useInView();
 
   const stats = [
-    { to: 34, suffix: "+", label: "YEARS OF EXPERTISE" },
+    { to: 35, suffix: "+", label: "YEARS OF EXPERTISE" },
     { to: 1000, suffix: "+", label: "INSTALLATIONS ANNUALLY" },
     { to: 30, suffix: "%", label: "ANNUAL GROWTH" },
     { to: 50, suffix: "+", label: "OEM & MACHINE BUILDER PARTNERSHIPS" },

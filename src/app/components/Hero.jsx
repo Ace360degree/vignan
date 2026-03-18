@@ -32,7 +32,7 @@ const Hero = () => {
           {/* ✅ Static Background Layer (Machine & Arrow) - Hidden on Tablet (incl. iPad Pro), Visible on Desktop (xl+) */}
           <div className="absolute hidden xl:block top-[44%] right-10 -translate-y-1/2 w-[40%] h-full z-0 pointer-events-none opacity-100">
             <Image
-              src="/images/home-bg.png"
+              src="/images/homepage/bg-right.png"
               alt="Machine Diagram"
               fill
               className="object-contain object-right scale-90"
