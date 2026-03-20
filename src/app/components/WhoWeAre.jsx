@@ -21,7 +21,7 @@ const WhoWeAre = () => {
             <p className="text-gray-100 text-sm md:text-base leading-relaxed">
               At Vignan Electronics, we design and manufacture advanced
               motion-control systems, HMIs, and automation solutions trusted by
-              OEMs, machine builders, and factories across India. With 30+ years
+              OEMs, machine builders, and factories across India. With 35+ years
               of engineering excellence, our solutions deliver unmatched
               reliability, long-term performance, and measurable efficiency
               gains.

@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { HiMenu, HiX } from "react-icons/hi";
+import DemoFormModal from "./DemoFormModal";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -16,6 +17,7 @@ export default function Header() {
   const [supportOpen, setSupportOpen] = useState(false);
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
   const [mobileSupportOpen, setMobileSupportOpen] = useState(false);
+  const [isDemoModalOpen, setIsDemoModalOpen] = useState(false);
 
   const productLinks = [
     { href: "/injection-molding", label: "Injection Molding" },
@@ -161,9 +163,18 @@ export default function Header() {
 
         {/* Desktop Button & Mobile Hamburger Icon Wrapper */}
         <div className="flex items-center space-x-4 ml-auto lg:ml-0">
-          <Link href="/Contact" className="theme-btn text-xs px-4">
-            REQUEST A DEMO!
-          </Link>
+          <div className="relative">
+            <button
+              onClick={() => setIsDemoModalOpen(!isDemoModalOpen)}
+              className="theme-btn text-xs px-4 cursor-pointer"
+            >
+              REQUEST A DEMO!
+            </button>
+            <DemoFormModal
+              isOpen={isDemoModalOpen}
+              onClose={() => setIsDemoModalOpen(false)}
+            />
+          </div>
 
           <button
             className="lg:hidden text-white text-2xl focus:outline-none"

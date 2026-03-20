@@ -8,6 +8,7 @@ use App\Http\Controllers\EventController;
 use App\Http\Controllers\CareerController;
 use App\Http\Controllers\VideoTutorialController;
 use App\Http\Controllers\Api\DownloadController;
+use App\Http\Controllers\Api\AppointmentController;
 
 /*
 |--------------------------------------------------------------------------
@@ -33,3 +34,5 @@ Route::get('/video-tutorials', [VideoTutorialController::class, 'index']);
 Route::get('/video-tutorials/{id}', [VideoTutorialController::class, 'show']);
 
 Route::get('/downloads', [DownloadController::class, 'index']);
+
+Route::post('/appointments', [AppointmentController::class, 'store']);

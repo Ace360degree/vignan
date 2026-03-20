@@ -38,7 +38,7 @@ function CountUp({ to = 0, duration = 1200, prefix = "", suffix = "", run = fals
 }
 
 const stats = [
-  { to: 30, suffix: "+", label: "years of engineering excellence" },
+  { to: 35, suffix: "+", label: "years of engineering excellence" },
   { to: 1000, suffix: "+", label: "OEM deployments" },
   { to: 40, suffix: "+", label: "global supply regions" },
   { to: 15, suffix: "%", label: "R&D Investment" },
