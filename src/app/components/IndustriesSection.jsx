@@ -13,9 +13,19 @@ export default function IndustriesSection() {
 
   const industries = [
     {
+      src: "/images/industry1.png",
+      title: "Injection Molding",
+      subtitle: "Precision controllers designed for accuracy, consistency & cycle-optimization."
+    },
+    {
       src: "/images/industry2.png",
-      title: "OEMs & System Integrators",
-      subtitle: "Custom motion control solutions for complex industrial machinery."
+      title: "Blow Molding",
+      subtitle: "Advanced solutions for efficient and precise blow molding processes."
+    },
+    {
+      src: "/images/industry3.png",
+      title: "Rubber Molding",
+      subtitle: "Robust control systems tailored for rubber component manufacturing."
     },
     {
       src: "/images/industry1.png",
@@ -23,31 +33,21 @@ export default function IndustriesSection() {
       subtitle: "Precision controllers designed for accuracy, consistency & cycle-optimization."
     },
     {
-      src: "/images/industry3.png",
-      title: "Hydraulic Presses",
-      subtitle: "High-performance control systems for heavy-duty applications."
-    },
-    {
       src: "/images/industry2.png",
-      title: "OEMs & System Integrators",
-      subtitle: "Custom motion control solutions for complex industrial machinery."
-    },
-    {
-      src: "/images/industry1.png",
-      title: "Injection Molding",
-      subtitle: "Precision controllers designed for accuracy, consistency & cycle-optimization."
+      title: "Blow Molding",
+      subtitle: "Advanced solutions for efficient and precise blow molding processes."
     },
     {
       src: "/images/industry3.png",
-      title: "Hydraulic Presses",
-      subtitle: "High-performance control systems for heavy-duty applications."
+      title: "Rubber Molding",
+      subtitle: "Robust control systems tailored for rubber component manufacturing."
     },
   ];
 
   const tags = [
-    "OEMs & System Integrators",
-    "Hydraulic Presses",
     "Injection Molding",
+    "Blow Molding",
+    "Rubber Molding",
   ];
 
   // Handle tag click
