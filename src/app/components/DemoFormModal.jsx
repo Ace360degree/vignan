@@ -25,7 +25,7 @@ const DemoFormModal = ({ isOpen, onClose }) => {
         e.preventDefault();
         
         try {
-            const response = await fetch("https://backend.vignanelectronics.com/api/appointments", {
+            const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/appointments`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

@@ -60,10 +60,10 @@ export default function ProductMainHero() {
               <span className="text-[#8ed3e3]">Precision Automation</span>
             </h1>
 
-            <p className="text-sm text-white/80 max-w-xl mb-6">
+            {/* <p className="text-sm text-white/80 max-w-xl mb-6">
               IOT & Robotic Controllers, drivers, retrofit systems & automation
               modules engineered for modern manufacturing.
-            </p>
+            </p> */}
 
             <div className="flex items-center gap-4 mb-8">
               <Link href="/products" className="theme-btn inline-flex items-center">
