@@ -1,9 +1,22 @@
 "use client";
 
-import React from "react";
-import { FaCheck, FaTimes } from "react-icons/fa";
+import React, { useRef } from "react";
+import { FaCheck, FaTimes, FaChevronLeft, FaChevronRight } from "react-icons/fa";
 
 const GlobalModelComparison = () => {
+    const scrollRef = useRef(null);
+
+    const scroll = (direction) => {
+        if (scrollRef.current) {
+            const { current } = scrollRef;
+            const scrollAmount = 300;
+            if (direction === "left") {
+                current.scrollBy({ left: -scrollAmount, behavior: "smooth" });
+            } else {
+                current.scrollBy({ left: scrollAmount, behavior: "smooth" });
+            }
+        }
+    };
     const products = [
         {
             name: "SG101",
@@ -168,7 +181,25 @@ const GlobalModelComparison = () => {
                 </div>
 
                 {/* Comparison Grid */}
-                <div className="flex flex-col md:flex-row gap-4 items-stretch justify-center w-full">
+                <div className="relative flex flex-col md:flex-row gap-4 items-stretch justify-center w-full group/slider">
+
+                    {/* Left Scroll Arrow */}
+                    <button 
+                        onClick={() => scroll("left")}
+                        className="hidden md:flex absolute top-1/2 left-[15rem] z-20 -translate-y-1/2 w-12 h-12 items-center justify-center bg-[#0a1e30] border border-white/10 rounded-full text-white/50 hover:text-cyan-400 hover:bg-[#0f2a42] hover:border-cyan-500/30 transition-all opacity-0 group-hover/slider:opacity-100 shadow-xl"
+                        aria-label="Scroll Left"
+                    >
+                        <FaChevronLeft />
+                    </button>
+
+                    {/* Right Scroll Arrow */}
+                    <button 
+                        onClick={() => scroll("right")}
+                        className="hidden md:flex absolute top-1/2 -right-6 z-20 -translate-y-1/2 w-12 h-12 items-center justify-center bg-[#0a1e30] border border-white/10 rounded-full text-white/50 hover:text-cyan-400 hover:bg-[#0f2a42] hover:border-cyan-500/30 transition-all opacity-0 group-hover/slider:opacity-100 shadow-xl"
+                        aria-label="Scroll Right"
+                    >
+                        <FaChevronRight />
+                    </button>
 
                     {/* Feature Labels Pillar - Desktop Only */}
                     <div className="hidden md:flex flex-col gap-3 w-64 pt-[2px] flex-shrink-0">
@@ -184,7 +215,7 @@ const GlobalModelComparison = () => {
                     </div>
 
                     {/* Scrollable Container for Products */}
-                    <div className="overflow-x-auto pb-6 w-full custom-scrollbar flex-1">
+                    <div className="overflow-x-auto pb-6 w-full custom-scrollbar flex-1" ref={scrollRef}>
                         <div className="flex gap-4 w-max">
                             {products.map((product) => (
                                 <div key={product.name} className="relative group flex-shrink-0 w-[240px] md:w-[260px]">
