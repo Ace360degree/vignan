@@ -66,7 +66,7 @@ export default function ProductMainHero() {
             </p> */}
 
             <div className="flex items-center gap-4 mb-8">
-              <Link href="/products" className="theme-btn inline-flex items-center">
+              <Link href="#categories" className="theme-btn inline-flex items-center">
                 EXPLORE CATEGORIES
               </Link>
 

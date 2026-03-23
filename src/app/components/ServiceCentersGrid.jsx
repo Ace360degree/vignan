@@ -16,14 +16,14 @@ const ServiceCentersGrid = () => {
         {
             city: "Chennai",
             type: "Chennai Office",
-            address: "No. 10/1, 2nd Floor, Anna Salai, Chennai - 600002.",
+            address: "Chennai, India",
             phones: ["+91 9969615052", "+91 9841314874"],
             email: "info@vignanelectronics.com"
         },
         {
             city: "Bangalore",
             type: "Bangalore Office",
-            address: "No. 12, 1st Cross, Hebbal Extension, Bangalore - 560024.",
+            address: "Bangalore, India",
             phones: ["+91 9845139573"],
             email: "info@vignanelectronics.com"
         }

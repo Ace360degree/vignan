@@ -36,6 +36,13 @@ const applicationItems = [
         tags: ["Bottles", "Containers", "Industrial packaging"]
     },
     {
+        title: "Rubber Molding Machines",
+        image: "/images/injection-molding.png",
+        icon: <LuSettings2 size={28} />,
+        description: "Robust control systems tailored for rubber component manufacturing, delivering precise temperature and pressure management.",
+        tags: ["Rubber seals", "Automotive components", "Industrial rubber"]
+    },
+    {
         title: "Hydraulic Presses & CNC Machines",
         image: "/images/application/bg.png", // Using hero bg as placeholder
         icon: <LuArrowDownToDot size={28} />,
@@ -49,13 +56,7 @@ const applicationItems = [
         description: "Control modules engineered for filling, sealing, labeling, and packaging-line motion.",
         tags: ["FMCG", "Pharma", "Food processing"]
     },
-    {
-        title: "Diamond Tool Machinery Automation",
-        image: "/images/other-solutions/diamong.png",
-        icon: <LuGem size={28} />,
-        description: "Controllers designed for precision tasks such as cold-compaction press control and hot-sintering process automation.",
-        tags: ["Industrial tooling", "Diamond tool manufacturing"]
-    },
+
     {
         title: "Industrial Software & Monitoring",
         image: "/images/other-solutions/industrial.png",

@@ -18,6 +18,12 @@ export default function ApplicationsSection() {
       bgColor: "#d7b264",
     },
     {
+      title: "Rubber Molding",
+      image: "/images/product-main/injection-molding.png",
+      icon: "/images/product-main/factory.png",
+      bgColor: "#d7b264",
+    },
+    {
       title: "CNC Machinery",
       image: "/images/product-main/cnc-machinery.png",
       icon: "/images/product-main/cnc.png",
@@ -29,12 +35,7 @@ export default function ApplicationsSection() {
       icon: "/images/product-main/pack.png",
       bgColor: "#d7b264",
     },
-    {
-      title: "Hydraulic Presses",
-      image: "/images/product-main/hydraulic-press.png",
-      icon: "/images/product-main/press.png",
-      bgColor: "#d7b264",
-    },
+
     {
       title: "Tool Processing",
       image: "/images/product-main/tool-processing.png",
@@ -58,7 +59,7 @@ export default function ApplicationsSection() {
         <div className="text-center mb-12">
           <div className="text-sm text-yellow-400 uppercase tracking-wider mb-2">Applications</div>
           <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-4">
-            A Proven Legacy of <span className="text-yellow-400">Performance</span>
+            A Proven Legacy of <span className="text-[#d7b264]">Performance</span>
           </h2>
           <p className="text-sm text-white/80 max-w-3xl mx-auto">
             Our systems deliver <span className="font-semibold">thousands of cycles per day</span>, operating with precision and consistency that manufacturers rely on.

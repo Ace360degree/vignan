@@ -27,7 +27,7 @@ export default function OEMBrands() {
           {/* Left: Copy */}
           <div className="w-full lg:w-5/12 text-white fade-in-up">
             <p className="text-yellow-400 text-[11px] font-bold tracking-[0.25em] uppercase mb-3">PRODUCT ECOSYSTEM</p>
-            <h2 className="text-4xl md:text-5xl font-bold leading-tight mb-5">Trusted by Leading <span className="text-sky-300">OEMs</span> Worldwide</h2>
+            <h2 className="text-4xl md:text-5xl font-bold leading-tight mb-5">Trusted by retro fitters, <span className="text-sky-300">OEMs</span> worldwide</h2>
             <p className="text-white/80 text-sm md:text-base max-w-md">
               Our systems deliver <strong>thousands of cycles per day</strong>, operating with precision and consistency that manufacturers rely on.
             </p>

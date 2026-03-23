@@ -108,7 +108,7 @@ const DownloadCenterPage = () => {
                         Object.entries(filteredGroups).map(([category, items], index) => (
                             <DownloadAccordian
                                 key={category}
-                                title={category}
+                                title={category === "Certificates" ? "Test Quality certificates" : category}
                                 defaultOpen={index === 0}
                             >
                                 <div className="space-y-3">
