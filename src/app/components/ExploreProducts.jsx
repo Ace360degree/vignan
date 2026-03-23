@@ -81,7 +81,7 @@ const ExploreProducts = () => {
               </div>
             </div>
 
-            {/* Rubber Molding Solutions - Mobile: 2nd, Desktop: 2nd */}
+            {/* Blow Molding Solutions - Mobile: 2nd, Desktop: 2nd */}
             <Link
               href="/rubber-molding"
               className="group relative rounded-xl p-6 bg-[#8ed3e3] text-[#07172c] shadow-md order-2 md:order-2 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl no-underline"
@@ -104,13 +104,13 @@ const ExploreProducts = () => {
                 </svg>
               </div>
               <h3 className="text-lg md:text-xl font-semibold mb-3">
-                Rubber Molding
+                Blow Molding
                 <br />
                 Solutions
               </h3>
               <p className="mt-1 text-sm leading-relaxed opacity-80">
-                Advanced controllers and automation systems specifically designed
-                for horizontal and vertical rubber molding machines.
+                Advanced controllers for single and double-station blow molding 
+                machines with precise parison control and rapid cycle tuning.
               </p>
             </Link>
 

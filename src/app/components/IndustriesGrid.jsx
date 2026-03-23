@@ -29,8 +29,8 @@ const industriesData = [
         hidden: false
     },
     {
-        title: "Rubber Molding",
-        description: "Precision-driven automation solutions designed for rubber processing applications requiring consistent quality, controlled cycles, and reliable machine performance.",
+        title: "Blow Molding Specialist",
+        description: "Advanced HMI interfaces for single and double-station blow molding machines with precise parison control and operational efficiency.",
         icon: <LuDisc size={28} />,
         hidden: false
     },

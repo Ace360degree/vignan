@@ -16,31 +16,31 @@ import {
 } from "react-icons/fa";
 import { HiCheckBadge } from "react-icons/hi2";
 
-const rubberMoldingFeatures = [
+const blowMoldingFeatures = [
     {
         icon: <HiCheckBadge size={36} />,
-        title: "Precise Temperature Control",
-        description: "Multi-zone PID control ensuring uniform heating and preventing rubber scorch."
+        title: "Precise Parison Control",
+        description: "Highly accurate parison programming for consistent wall thickness and reduced material waste."
     },
     {
         icon: <FaCogs size={36} />,
-        title: "Optimized Cure Cycles",
-        description: "Programmable timers and pressure profiles for consistent part quality and reduced waste."
+        title: "Multi-Station Sync",
+        description: "Seamless synchronization for single and double-station blow molding machines."
     },
     {
         icon: <FaShieldAlt size={36} />,
         title: "Rugged Industrial Design",
-        description: "Built to withstand high temperatures and harsh factory environments 24/7."
+        description: "Built to withstand high-cycle production and harsh factory environments 24/7."
     },
     {
         icon: <FaMicrochip size={36} />,
         title: "Advanced PLC Integration",
-        description: "Seamlessly connects with complex hydraulic systems and auxiliary equipment."
+        description: "Direct interface with extrusion systems and automated take-out equipment."
     },
     {
         icon: <FaClock size={36} />,
         title: "Reduced Cycle Times",
-        description: "Smart sequencing and rapid response controls to maximize production throughput."
+        description: "Optimized valve timing and rapid response controls to maximize production throughput."
     },
     {
         icon: <FaTools size={36} />,
@@ -49,16 +49,16 @@ const rubberMoldingFeatures = [
     }
 ];
 
-export default function RubberMoldingPage() {
+export default function BlowMoldingPage() {
     return (
         <main className="bg-[#02101c]">
             <CommonHero
                 backgroundImage="/images/other-solutions/bg.png"
-                badge="RUBBER MOLDING"
-                title={<>Rubber Molding <span className="text-[#8ed3e3]">Solutions</span></>}
+                badge="BLOW MOLDING"
+                title={<>Blow Molding <span className="text-[#8ed3e3]">Solutions</span></>}
                 description={[
-                    "High-precision control systems designed for both horizontal and vertical rubber molding machines.",
-                    "Vignan delivers specialized automation modules that ensure precise pressure, temperature, and timing control — helping you achieve superior part quality and operational efficiency."
+                    "Advanced control systems designed for high-performance single and multi-station blow molding machines.",
+                    "Vignan delivers specialized automation modules that ensure precise wall thickness, cooling timing, and station synchronization — helping you achieve superior part quality."
                 ]}
                 primaryBtn={{
                     text: "REQUEST A QUOTE",
@@ -73,57 +73,57 @@ export default function RubberMoldingPage() {
 
             <CommonFeatureGrid
                 badge="CORE CAPABILITIES"
-                title={<>Excellence in <span className="text-[#8ed3e3]">Rubber Processing</span></>}
-                description="Our automation solutions are engineered to handle the unique challenges of rubber vulcanization and molding."
-                items={rubberMoldingFeatures}
+                title={<>Excellence in <span className="text-[#8ed3e3]">Blow Molding</span></>}
+                description="Our automation solutions are engineered to handle the unique challenges of modern blow molding technology."
+                items={blowMoldingFeatures}
             />
 
-            {/* Horizontal Molding Section */}
+            {/* Section 1 */}
             <OtherSolutionsDetails
                 image="/images/industries/industries-1.png"
                 imageRight={false}
                 isDarker={false}
-                badge="HORIZONTAL MOLDING"
-                title={<>High-Speed <span className="text-[#8ed3e3]">Horizontal Solutions</span></>}
+                badge="SINGLE STATION"
+                title={<>High-Stability <span className="text-[#8ed3e3]">Single Station</span></>}
                 description={[
-                    "Designed for high-volume production, our horizontal rubber molding controllers provide rapid cycle times and precise material injection.",
-                    "The system handles complex mold sequences and ensures consistent clamp pressure throughout the curing process."
+                    "Optimized for precision containers and specialized parts, our controllers provide absolute control over the blow sequence.",
+                    "Integrates with all major extrusion systems for a unified operator interface."
                 ]}
                 capabilities={[
-                    "High-speed injection control",
+                    "100-point parison programming",
                     "Mold safety and protection",
                     "Integrated heater zone management",
-                    "Multi-stage clamping profiles"
+                    "Automated takeout sync"
                 ]}
-                industries={["Automotive", "Industrial Seals", "Consumer Goods"]}
+                industries={["Personal Care", "Pharmaceutical", "Consumer Goods"]}
             />
 
-            {/* Vertical Molding Section */}
+            {/* Section 2 */}
             <OtherSolutionsDetails
                 image="/images/industries/industries-2.png"
                 imageRight={true}
                 isDarker={true}
-                badge="VERTICAL MOLDING"
-                title={<>Precision <span className="text-[#8ed3e3]">Vertical Solutions</span></>}
+                badge="DOUBLE STATION"
+                title={<>High-Volume <span className="text-[#8ed3e3]">Double Station</span></>}
                 description={[
-                    "Our vertical molding automation is ideal for insert molding and specialized rubber components requiring careful manual or automated placement.",
-                    "Compact HMI designs and intuitive controls make it easy for operators to manage complex molding tasks efficiently."
+                    "Designed for high-output production environments, supporting synchronized dual-station operations.",
+                    "Touch-screen HMIs make it easy for operators to monitor and adjust both stations from a single point."
                 ]}
                 capabilities={[
-                    "Shuttle and rotary table support",
-                    "Insert placement synchronization",
-                    "Precision pressure holding",
-                    "Compact foot-print HMI"
+                    "Station sync and load balancing",
+                    "Rapid cycle optimization",
+                    "Real-time diagnostic alerts",
+                    "Recipe management system"
                 ]}
-                industries={["Electronics", "Medical Devices", "Aerospace"]}
+                industries={["Automotive", "Industrial Containers", "FMCG"]}
             />
 
             <IndustriesSection />
 
             <ProductAssistanceForm
                 badge="CONNECT WITH US"
-                title={<>Need specialized <span className="text-[#8ed3e3]">rubber molding automation?</span></>}
-                subtitle="Our engineers will help you design a control system that optimizes your molding process for quality and speed."
+                title={<>Need specialized <span className="text-[#8ed3e3]">blow molding automation?</span></>}
+                subtitle="Our engineers will help you design a control system that optimizes your production for quality and efficiency."
             />
         </main>
     );

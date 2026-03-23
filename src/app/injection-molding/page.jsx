@@ -4,7 +4,7 @@ import VisionCards from '../components/VisionCards'
 import InjectionMoldingSection from '../components/InjectionMoldingSection'
 import InjectionSmartControlSection from '../components/InjectionSmartControlSection'
 import AdvancedFeaturesSection from '../components/AdvancedFeaturesSection'
-import ModelComparison from '../components/ModelComparison'
+import GlobalModelComparison from '../components/GlobalModelComparison'
 import VideoShowcase from '../components/VideoShowcase'
 import IndustriesSection from '../components/IndustriesSection'
 import ProductAssistanceForm from '../components/ProductAssistanceForm'
@@ -17,7 +17,7 @@ const page = () => {
             <InjectionMoldingSection />
             <InjectionSmartControlSection />
             <AdvancedFeaturesSection />
-            <ModelComparison />
+            <GlobalModelComparison />
             <IndustriesSection />
             <VideoShowcase />
             <ProductAssistanceForm

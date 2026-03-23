@@ -5,7 +5,7 @@ import KeyFeaturesSection from "@/app/components/product/KeyFeaturesSection";
 import SpecsTableSection from "@/app/components/product/SpecsTableSection";
 import ProductComponentsSection from "@/app/components/product/ProductComponentsSection";
 import UseCasesSection from "@/app/components/product/UseCasesSection";
-import ComparisonSection from "@/app/components/product/ComparisonSection";
+import GlobalModelComparison from "@/app/components/GlobalModelComparison";
 import DownloadsSection from "@/app/components/product/DownloadsSection";
 import IndustriesSection from "@/app/components/IndustriesSection";
 import VideoShowcase from "@/app/components/VideoShowcase";
@@ -29,7 +29,7 @@ export default async function ProductPage({ params }) {
 
             <div id="technical-documents"><DownloadsSection product={product} /></div>
 
-            <div id="product-comparison"><ComparisonSection product={product} /></div>
+            <div id="product-comparison"><GlobalModelComparison /></div>
 
             <div id="application"><UseCasesSection product={product} /></div>
             <IndustriesSection />
