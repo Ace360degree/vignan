@@ -6,7 +6,10 @@ import { fetchBlogs } from "@/lib/api";
 export default async function BlogsMainPage() {
     let blogs = [];
     try {
-        blogs = await fetchBlogs();
+        const fetchedBlogs = await fetchBlogs();
+        if (Array.isArray(fetchedBlogs)) {
+            blogs = fetchedBlogs;
+        }
     } catch (error) {
         console.error("Error fetching blogs:", error);
     }
