@@ -10,7 +10,7 @@ import DownloadsSection from "@/app/components/product/DownloadsSection";
 import IndustriesSection from "@/app/components/IndustriesSection";
 import VideoShowcase from "@/app/components/VideoShowcase";
 import ProductAssistanceForm from "@/app/components/ProductAssistanceForm";
-import MoadelComparision from "@/app/components/MoadelComparision";
+import ComparisonSection from "@/app/components/product/ComparisonSection";
 
 export default async function ProductPage({ params }) {
     const { id } = await params;
@@ -32,7 +32,7 @@ export default async function ProductPage({ params }) {
 
             {/* <div id="product-comparison"><GlobalModelComparison /></div> */}
 
-            <div id="product-comparison"><MoadelComparision /></div>
+            <div id="product-comparison"><ComparisonSection product={product} /></div>
 
             <div id="application"><UseCasesSection product={product} /></div>
             <IndustriesSection />
