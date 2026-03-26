@@ -83,7 +83,7 @@ const ExploreProducts = () => {
 
             {/* Blow Molding Solutions - Mobile: 2nd, Desktop: 2nd */}
             <Link
-              href="/rubber-molding"
+              href="/blow-molding"
               className="group relative rounded-xl p-6 bg-[#8ed3e3] text-[#07172c] shadow-md order-2 md:order-2 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl no-underline"
             >
               <div className="absolute top-4 right-4 rounded-full p-3 bg-[#0d273f] text-white border border-white/20 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12">
