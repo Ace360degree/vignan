@@ -98,7 +98,7 @@ export default function OtherSolutionsPage() {
             />
 
             {/* Diamond Tool */}
-            <OtherSolutionsDetails
+            {/* <OtherSolutionsDetails
                 image="/images/other-solutions/diamong.png"
                 imageRight={true}
                 isDarker={true}
@@ -114,12 +114,12 @@ export default function OtherSolutionsPage() {
                     "Dual Axis RAM & Punch Controller"
                 ]}
                 industries={["Diamond Tooling", "Powder Metallurgy"]}
-            />
+            /> */}
 
             {/* CNC Machinery */}
             <OtherSolutionsDetails
                 image="/images/other-solutions/cnc.png"
-                imageRight={false}
+                imageRight={true}
                 isDarker={false}
                 badge="CNC SOLUTIONS"
                 title={<>CNC Machinery <span className="text-[#8ed3e3]">Automation Solutions</span></>}
@@ -139,7 +139,7 @@ export default function OtherSolutionsPage() {
             {/* Industrial Software */}
             <OtherSolutionsDetails
                 image="/images/other-solutions/industrial.png"
-                imageRight={true}
+                imageRight={false}
                 isDarker={true}
                 badge="SOFTWARE SOLUTIONS"
                 title={<>Industrial <span className="text-[#8ed3e3]">Software Solutions</span></>}
