@@ -22,6 +22,7 @@ const Hero = () => {
     "/images/homepage/slider-images/Flexem 1.png",
     "/images/homepage/slider-images/test.png",
     "/images/homepage/slider-images/sg101.png",
+    "/images/homepage/slider-images/testing.png",
   ];
 
   return (

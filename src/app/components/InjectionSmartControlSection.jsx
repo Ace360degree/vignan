@@ -40,8 +40,8 @@ const InjectionSmartControlSection = () => {
                 }}
             />
 
-            {/* Dark Overlay */}
-            {/* <div className="absolute inset-0 bg-gradient-to-r from-[#020f1d]/95 via-[#021b32]/90 to-[#021b32]/70" /> */}
+            {/* Black Overlay for Text Prominence */}
+            <div className="absolute inset-0 bg-black/60" />
 
             {/* Content */}
             <div className="relative z-10 h-full max-w-7xl mx-auto px-6 md:px-12 flex items-center">
