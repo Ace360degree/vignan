@@ -21,6 +21,7 @@ const Hero = () => {
     "/images/homepage/slider-images/SS7 1.png",
     "/images/homepage/slider-images/Flexem 1.png",
     "/images/homepage/slider-images/test.png",
+    "/images/homepage/slider-images/sg101.png",
   ];
 
   return (
@@ -62,7 +63,7 @@ const Hero = () => {
                           src={img}
                           alt={`Product ${i + 1}`}
                           fill
-                          className="object-contain drop-shadow-[0_0_10px_rgba(0,255,255,0.6)] scale-110"
+                          className="p-4 object-contain drop-shadow-[0_0_10px_rgba(0,255,255,0.6)] scale-110"
                           priority
                         />
                       </div>
@@ -83,7 +84,7 @@ const Hero = () => {
                   <span className="inline-block bg-[#D7B264] px-2 leading-tight">Motion</span> Control.
                 </h1>
                 <p className="max-w-xl mb-7 mt-4 text-xs md:text-base xl:text-lg text-gray-300 font-medium">
-                  Servo & Hydraulic Automation for Machine Builders & OEMs.
+                  Servo & Hydraulic Automation for <br />Machine Builders & OEMs.
                 </p>
                 <div className="flex gap-3 md:gap-4 flex-wrap justify-center md:justify-start xl:justify-center">
                   <Link href="/product-main" className="theme-btn tracking-widest text-[10px] md:text-xs px-6 py-3 text-center inline-block">
