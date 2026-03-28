@@ -5,23 +5,47 @@ import Link from "next/link";
 import { FaCheck, FaTimes } from "react-icons/fa";
 import { fetchProductsByCategory } from "@/lib/api";
 
+const categoryConfigs = {
+    'injection-moulding-solutions': {
+        features: [
+            { label: "Screen Size" },
+            { label: "Suitable For" },
+            { label: "I/O Capacity" },
+            { label: "Wi-Fi" },
+        ],
+        filterLabels: ['Screen Size', 'Suitable For', 'I/O Capacity', 'Wi-Fi']
+    },
+    'blow-moulding-solutions': {
+        features: [
+            { label: "Screen Size" },
+            { label: "Blow Molding Capacity" },
+            { label: "Parison Programming" },
+            { label: "I/O Support" },
+            { label: "Wi-Fi Ready" },
+        ],
+        filterLabels: ['Screen Size', 'Blow Molding Capacity', 'Parison Programming', 'I/O Support']
+    }
+};
+
 const ComparisonSection = ({ product }) => {
     const [relatedProducts, setRelatedProducts] = useState([]);
     const [loading, setLoading] = useState(true);
 
+    const currentSlug = product.category?.slug || 'injection-moulding-solutions';
+    const config = categoryConfigs[currentSlug] || categoryConfigs['injection-moulding-solutions'];
+
     useEffect(() => {
         const loadRelated = async () => {
             try {
-                const categorySlug = product.category?.slug || 'injection-moulding-solutions';
-                const data = await fetchProductsByCategory(categorySlug);
+                const data = await fetchProductsByCategory(currentSlug);
 
                 if (data) {
-                    // Filter products that have comparison specs
+                    // Filter products that have at least one relevant spec for the category
                     const comparisonProducts = data.filter(p =>
-                        p.specs && p.specs.some(s => ['Screen Size', 'Suitable For', 'I/O Capacity', 'Wi-Fi'].includes(s.label))
+                        p.specs && p.specs.some(s => config.filterLabels.includes(s.label))
                     );
 
-                    // Ensure current product is first, then add 3 others (total 4)
+                    // Ensure current product is first, then add 3 others (total up to 4)
                     const others = comparisonProducts
                         .filter(p => p.id !== product.id)
                         .slice(0, 3);
@@ -36,24 +60,20 @@ const ComparisonSection = ({ product }) => {
         };
 
         loadRelated();
-    }, [product]);
+    }, [product, currentSlug, config.filterLabels]);
 
     const getVal = (p, label) => {
         const spec = p.specs?.find(s => s.label === label);
         if (!spec) return "-";
 
-        if (label === 'Wi-Fi') {
-            return spec.value === "1" || spec.value === "true";
+        // Handle common boolean-like labels
+        if (label === 'Wi-Fi' || label === 'Wi-Fi Ready' || label === 'Parison Programming') {
+            return spec.value === "1" || spec.value === "true" || spec.value === "Yes";
         }
         return spec.value;
     };
 
-    const features = [
-        { label: "Screen Size" },
-        { label: "Suitable For" },
-        { label: "I/O Capacity" },
-        { label: "Wi-Fi" },
-    ];
+    const features = config.features;
 
     if (loading) return null;
 

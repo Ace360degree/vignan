@@ -4,6 +4,8 @@ import React from "react";
 import CommonHero from "@/app/components/CommonHero";
 import CommonFeatureGrid from "@/app/components/CommonFeatureGrid";
 import BlowMoldingSection from "@/app/components/BlowMoldingSection";
+import BlowMoldingSmartControlSection from "@/app/components/BlowMoldingSmartControlSection";
+import BlowMoldingComparison from "@/app/components/BlowMoldingComparison";
 import IndustriesSection from "@/app/components/IndustriesSection";
 import ProductAssistanceForm from "@/app/components/ProductAssistanceForm";
 import OtherSolutionsDetails from "@/app/components/OtherSolutionsDetails";
@@ -80,7 +82,8 @@ export default function BlowMoldingPage() {
             />
 
             <BlowMoldingSection />
-
+            <BlowMoldingSmartControlSection />
+            <BlowMoldingComparison />
             <IndustriesSection />
 
             <ProductAssistanceForm
