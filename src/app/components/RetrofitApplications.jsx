@@ -12,9 +12,9 @@ const applications = [
         icon: <FaIndustry className="text-[#8ed3e3] text-2xl" />,
     },
     {
-        title: "Hydraulic Presses",
-        description: "Precision control upgrades",
-        image: "/images/retrofit/hydraulic-presses.png",
+        title: "Rubber Molding",
+        description: "Precision control for rubber molding",
+        image: "/images/product-main/rubber-molding.png",
         icon: <FaCogs className="text-[#8ed3e3] text-2xl" />,
     },
     {
