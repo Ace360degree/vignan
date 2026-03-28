@@ -40,9 +40,9 @@ const AdvancedFeaturesSection = () => {
                         <div className="relative rounded-[14px] h-full p-8 bg-gradient-to-b from-[#0f3554] to-[#020f1d] overflow-hidden flex flex-col justify-end">
 
                             {/* Background Image */}
-                            <div className="absolute inset-0 opacity-30">
+                            <div className="absolute inset-0 opacity-40">
                                 <Image
-                                    src="/images/injection-molding/hmi-controller.png"
+                                    src="/images/injection-molding/features2.png"
                                     alt="Real-Time Production Intelligence"
                                     fill
                                     className="object-cover"
@@ -81,9 +81,9 @@ const AdvancedFeaturesSection = () => {
                         <div className="relative rounded-[14px] h-full p-8 bg-gradient-to-b from-[#0f3554] to-[#020f1d] overflow-hidden flex flex-col justify-end">
 
                             {/* Background Image */}
-                            <div className="absolute inset-0 opacity-30">
+                            <div className="absolute inset-0 opacity-40">
                                 <Image
-                                    src="/images/injection-molding/hmi-controller.png"
+                                    src="/images/injection-molding/features1.png"
                                     alt="OEM & Retrofit Compatibility"
                                     fill
                                     className="object-cover"
