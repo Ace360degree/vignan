@@ -1,23 +1,7 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
-
-const brands = [
-  { name: "ENGEL", file: "engel.png" },
-  { name: "JSW", file: "jsw.png" },
-  { name: "ARBURG", file: "arburg.png" },
-  { name: "NEGRI BOSSI", file: "negribossi.png" },
-  { name: "TOSHIBA", file: "toshiba.png" },
-  { name: "Sumitomo", file: "sumitomo.png" },
-  { name: "BOYE", file: "boye.png" },
-  { name: "Cincinnati", file: "cincinnati.png" },
-  { name: "WMG", file: "wmg.png" },
-  { name: "electronica", file: "electronica.png" },
-  { name: "NIGATA", file: "nigata.png" },
-  { name: "REMO", file: "remo.png" },
-  { name: "HMT", file: "hmt.png" }
-];
+import BrandGrid from "./BrandGrid";
 
 export default function OEMBrands() {
   return (
@@ -36,26 +20,11 @@ export default function OEMBrands() {
           {/* Right: Logo Grid */}
           <div className="w-full lg:w-7/12 fade-in-up">
             <div className="rounded-3xl p-6 shadow-xl ring-1 ring-black/5">
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
-                {brands.map((b, idx) => (
-                  <div
-                    key={b.name + idx}
-                    className="rounded-xl bg-white border border-slate-200 shadow-sm p-4 flex items-center justify-center hover:shadow-md transition-shadow"
-                  >
-                    <Image
-                      src={`/images/product-main/brands/${b.file}`}
-                      alt={`${b.name} logo`}
-                      width={180}
-                      height={80}
-                      className="w-auto h-10 md:h-12 object-contain"
-                    />
-                  </div>
-                ))}
-              </div>
+              <BrandGrid />
             </div>
           </div>
         </div>
       </div>
     </section>
   );
-}
+}

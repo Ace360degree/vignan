@@ -50,7 +50,29 @@ const slidesData = [
       "Easy system integration",
       "Dependable local support",
     ],
-    img: "/images/oem-integrator.png",
+    img: "/images/industry-oem.png",
+  },
+  {
+    title: "Packaging Automation",
+    description:
+      "Vignan provides high-speed, precise motion control solutions for advanced packaging, sorting, and wrapping machinery, ensuring maximum throughput and minimal downtime.",
+    points: [
+      "High-speed precision",
+      "Maximum throughput",
+      "Minimal downtime",
+    ],
+    img: "/images/industry-packaging.png",
+  },
+  {
+    title: "Plastics Ecosystem",
+    description:
+      "Supporting the entire plastics lifecycle, our integrated solutions cover everything from raw material processing to advanced recycling systems, promoting a circular economy.",
+    points: [
+      "Lifecycle integration",
+      "Sustainable production",
+      "Circular economy support",
+    ],
+    img: "/images/industry-plastics.png",
   },
 ];
 
@@ -59,7 +81,7 @@ export default function IndustriesSwiper() {
 
   return (
     <section className="w-full bg-[#021B3A] py-20 px-6 md:px-12 overflow-hidden">
-      <div className="max-w-[1350px] mx-auto flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
+      <div className="max-w-[1450px] mx-auto flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
         {/* === Left Swiper === */}
         <div className="w-full lg:w-1/2">
           <div className="relative">
@@ -88,11 +110,10 @@ export default function IndustriesSwiper() {
               {slidesData.map((slide, index) => (
                 <SwiperSlide key={index}>
                   <div
-                    className={`relative py-10 transition-all duration-500 ease-in-out ${
-                      index === activeIndex
+                    className={`relative py-10 transition-all duration-500 ease-in-out ${index === activeIndex
                         ? "scale-110 opacity-100 z-20"
                         : "scale-90 opacity-60 z-10"
-                    }`}
+                      }`}
                   >
                     <div className="aspect-square overflow-visible shadow-lg">
                       <Image
