@@ -8,22 +8,26 @@ import { fetchProductsByCategory } from "@/lib/api";
 const categoryConfigs = {
     'injection-moulding-solutions': {
         features: [
+            { label: "Model Feature" },
             { label: "Screen Size" },
-            { label: "Suitable For" },
-            { label: "I/O Capacity" },
+            { label: "Suitable for Machines" },
+            { label: "I/O Compatibility" },
+            { label: "Year of Release" },
             { label: "Wi-Fi" },
         ],
-        filterLabels: ['Screen Size', 'Suitable For', 'I/O Capacity', 'Wi-Fi']
+        filterLabels: ['Model Feature', 'Screen Size', 'Suitable for Machines', 'I/O Compatibility', 'Year of Release', 'Wi-Fi']
     },
     'blow-moulding-solutions': {
         features: [
+            { label: "Model Feature" },
             { label: "Screen Size" },
-            { label: "Blow Molding Capacity" },
-            { label: "Parison Programming" },
-            { label: "I/O Support" },
-            { label: "Wi-Fi Ready" },
+            { label: "Suitable for Machines" },
+            { label: "I/O Compatibility" },
+            { label: "Proportional Valve compatibility" },
+            { label: "Machine Real-time Graphics" },
+            { label: "Year of Release" },
         ],
-        filterLabels: ['Screen Size', 'Blow Molding Capacity', 'Parison Programming', 'I/O Support']
+        filterLabels: ['Model Feature', 'Screen Size', 'Suitable for Machines', 'I/O Compatibility', 'Proportional Valve compatibility', 'Machine Real-time Graphics', 'Year of Release']
     }
 };
 
@@ -66,11 +70,18 @@ const ComparisonSection = ({ product }) => {
         const spec = p.specs?.find(s => s.label === label);
         if (!spec) return "-";
 
+        let val = spec.value;
+
         // Handle common boolean-like labels
-        if (label === 'Wi-Fi' || label === 'Wi-Fi Ready' || label === 'Parison Programming') {
-            return spec.value === "1" || spec.value === "true" || spec.value === "Yes";
+        if (label === 'Wi-Fi' || label === 'Proportional Valve compatibility' || label === 'Machine Real-time Graphics') {
+            if (val === "1" || val === "true" || val === "Yes") {
+                return true;
+            } else if (val === "0" || val === "false" || val === "No" || val === "-") {
+                return false;
+            }
         }
-        return spec.value;
+        
+        return val;
     };
 
     const features = config.features;
