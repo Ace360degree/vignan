@@ -43,7 +43,7 @@ export default function InjectionMoldingHero() {
                         </p>
                         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
                             <Link
-                                href="/products/injection"
+                                href="/injection-molding#products"
                                 className="theme-btn"
                             >
                                 VIEW CONTROLLER RANGE
