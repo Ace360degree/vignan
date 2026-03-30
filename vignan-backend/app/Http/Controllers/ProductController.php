@@ -21,12 +21,15 @@ class ProductController extends Controller
                 }
             })
                 ->where('status', 'active')
+                ->orderBy('sort_order')
+                ->orderBy('id')
                 ->with(['features', 'downloads', 'specs'])
                 ->select([
                     'id',
                     'category_id',
                     'name',
                     'model',
+                    'sort_order',
                     'subtitle',
                     'tagline',
                     'badge',

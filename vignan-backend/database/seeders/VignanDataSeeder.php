@@ -205,12 +205,13 @@ class VignanDataSeeder extends Seeder
             ],
         ];
 
-        foreach ($productsData as $pData) {
+        foreach ($productsData as $index => $pData) {
             $features = $pData['features'] ?? [];
             $specs = $pData['specs'] ?? [];
             unset($pData['features'], $pData['specs']);
 
             $pData['status'] = 'active';
+            $pData['sort_order'] = $pData['sort_order'] ?? ($index + 1);
 
             $product = Product::updateOrCreate(
                 ['name' => $pData['name']],

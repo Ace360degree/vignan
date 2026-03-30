@@ -21,7 +21,12 @@ class Product extends Model
         'hero_description',
         'image',
         'download_image',
+        'sort_order',
         'status'
+    ];
+
+    protected $casts = [
+        'sort_order' => 'integer',
     ];
 
     /*
