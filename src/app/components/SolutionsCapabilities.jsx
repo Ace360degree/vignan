@@ -76,14 +76,13 @@ const SolutionsCapabilities = () => {
                             {/* Background Image (Random as requested) */}
                             <div className="absolute inset-0 z-0">
                                 <Image
-                                    src={`https://picsum.photos/600/400?random=${index + 20}`}
+                                    src={`/images/solutions/grid-bg/solution-bg${(index % 5) + 1}.png`}
                                     alt={item.title}
                                     fill
-                                    className="object-cover transition-transform duration-700 group-hover:scale-110 opacity-40 group-hover:opacity-60"
-                                    unoptimized
+                                    className="object-cover transition-transform duration-700 group-hover:scale-110 opacity-60 group-hover:opacity-80"
                                 />
-                                {/* Gradient Overlay for readability */}
-                                <div className="absolute inset-0 bg-gradient-to-t from-[#02101c] via-[#02101c]/80 to-[#02101c]/40" />
+                                {/* Gradient Overlay for readability - slightly lightened */}
+                                <div className="absolute inset-0 bg-gradient-to-t from-[#02101c] via-[#02101c]/70 to-[#02101c]/30" />
                             </div>
 
                             {/* Top Content: Icon + Title */}

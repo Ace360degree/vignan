@@ -14,7 +14,11 @@ class ProductController extends Controller
     {
         return response()->json(
             Product::whereHas('category', function ($q) use ($slug) {
-                $q->where('slug', $slug);
+                if (is_numeric($slug)) {
+                    $q->where('id', $slug);
+                } else {
+                    $q->where('slug', $slug);
+                }
             })
                 ->where('status', 'active')
                 ->orderBy('sort_order')

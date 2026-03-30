@@ -19,7 +19,7 @@ export default function ApplicationsSection() {
     },
     {
       title: "Rubber Molding",
-      image: "/images/product-main/injection-molding.png",
+      image: "/images/product-main/rubber-molding.png",
       icon: "/images/product-main/factory.png",
       bgColor: "#d7b264",
     },

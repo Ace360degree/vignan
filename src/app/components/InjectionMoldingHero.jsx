@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 
+import BrandGrid from "./BrandGrid";
+
 export default function InjectionMoldingHero() {
     return (
         <section className="relative overflow-hidden bg-[#0a1929] py-40 md:py-62">
@@ -41,7 +43,7 @@ export default function InjectionMoldingHero() {
                         </p>
                         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
                             <Link
-                                href="/products/injection"
+                                href="/injection-molding#products"
                                 className="theme-btn"
                             >
                                 VIEW CONTROLLER RANGE
@@ -55,17 +57,11 @@ export default function InjectionMoldingHero() {
                             </Link>
                         </div>
                     </div>
-                    {/* Right image - HMI Controller */}
+                    {/* Right: Brand Grid */}
                     <div className="w-full lg:w-1/2 flex justify-center lg:justify-end">
-                        {/* <div className="relative w-full max-w-[500px]">
-                            <Image
-                                src="/images/injection-molding/hmi-controller.png"
-                                alt="HMI Controller"
-                                width={600}
-                                height={500}
-                                className="w-full h-auto"
-                            />
-                        </div> */}
+                        <div className=" backdrop-blur-sm p-4 rounded-2xl shadow-2xl border border-white/10 fade-in-up">
+                            <BrandGrid />
+                        </div>
                     </div>
 
                 </div>

@@ -25,7 +25,7 @@ const AboutVision = () => {
                     {/* Image Container with Glow */}
                     <div className="relative rounded-3xl overflow-hidden bg-[#02101c] opacity-50 transition-all duration-700 group-hover:opacity-100 group-hover:scale-[1.02]">
                         <Image
-                            src="/images/about/business-people-meeting 2.png"
+                            src="/images/about/vision.png"
                             alt="Vision - Global Partnership"
                             width={600}
                             height={400}

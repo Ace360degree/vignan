@@ -43,7 +43,7 @@ const FloatingButtons = () => {
             </a>
             {/* Why Vignan Button */}
             <a
-                href="#why-vignan"
+                href="/#why-vignan"
                 className="pointer-events-auto cursor-pointer flex items-center justify-center rounded-l-lg transition-all duration-300 hover:pr-2 hover:opacity-80 group shadow-lg border-2 border-white/30 bg-[#07172c]/80 backdrop-blur-sm"
                 style={{
                     writingMode: "vertical-rl",

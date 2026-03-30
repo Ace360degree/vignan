@@ -43,10 +43,10 @@ const applicationItems = [
         tags: ["Rubber seals", "Automotive components", "Industrial rubber"]
     },
     {
-        title: "Hydraulic Presses & CNC Machines",
+        title: "CNC Machines",
         image: "/images/application/bg.png", // Using hero bg as placeholder
         icon: <LuArrowDownToDot size={28} />,
-        description: "Reliable controllers for hydraulic systems, punching machines, press automation, and CNC machinery.",
+        description: "Reliable controllers for punching machines, press automation, and CNC machinery.",
         tags: ["Metal forming", "Toolmaking", "Component pressing"]
     },
     {
@@ -99,7 +99,7 @@ const matchedSolutionsData = [
         models: "FLEXEM SERIES, SG101, SS57"
     },
     {
-        application: "Hydraulic / CNC",
+        application: "CNC",
         models: "CUSTOM HMI, DRIVER CARDS, 40 I/O, 32 I/O"
     },
     {

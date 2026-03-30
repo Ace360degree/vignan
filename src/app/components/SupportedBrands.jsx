@@ -17,7 +17,8 @@ const brands = [
     { name: "electronica", file: "electronica.png" },
     { name: "NIGATA", file: "nigata.png" },
     { name: "REMO", file: "remo.png" },
-    { name: "HMT", file: "hmt.png" }
+    { name: "HMT", file: "hmt.png" },
+    { name: "NISSEI", file: "nissei.png" }
 ];
 
 const SupportedBrands = () => {
@@ -63,7 +64,7 @@ const SupportedBrands = () => {
                 {/* Bottom CTA Pill */}
                 <div className="flex justify-center">
                     <Link
-                        href="/contact"
+                        href="/Contact"
                         className="theme-btn flex items-center gap-3 pr-8 pl-2 py-2 hover:scale-105 transition-all duration-300 group"
                     >
                         <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold text-lg">

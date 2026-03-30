@@ -33,7 +33,7 @@ export default async function BlogsMainPage() {
                 }}
                 secondaryBtn={{
                     text: "CONNECT WITH US",
-                    link: "#contact"
+                    link: "/Contact"
                 }}
                 showStats={false}
             />

@@ -29,8 +29,8 @@ const industriesData = [
         hidden: false
     },
     {
-        title: "Blow Molding Specialist",
-        description: "Advanced HMI interfaces for single and double-station blow molding machines with precise parison control and operational efficiency.",
+        title: "Rubber & Elastomer Industries",
+        description: "Precision-driven automation solutions designed for rubber processing applications requiring consistent quality, controlled cycles, and reliable machine performance.",
         icon: <LuDisc size={28} />,
         hidden: false
     },
@@ -104,14 +104,13 @@ const IndustriesGrid = () => {
                             {/* Background Image (Random for now as requested) */}
                             <div className="absolute inset-0 z-0">
                                 <Image
-                                    src={`https://picsum.photos/600/400?random=${index + 10}`}
+                                    src={`/images/industries/grid${index + 1}.png`}
                                     alt={item.title}
                                     fill
-                                    className="object-cover transition-transform duration-700 group-hover:scale-110 opacity-40 group-hover:opacity-60"
-                                    unoptimized
+                                    className="object-cover transition-transform duration-700 group-hover:scale-110 opacity-75 group-hover:opacity-90"
                                 />
-                                {/* Gradient Overlay for readability */}
-                                <div className="absolute inset-0 bg-gradient-to-t from-[#02101c] via-[#02101c]/80 to-[#02101c]/40" />
+                                {/* Gradient Overlay for readability - lightened for more brightness */}
+                                <div className="absolute inset-0 bg-gradient-to-t from-[#02101c] via-[#02101c]/50 to-transparent" />
                             </div>
 
                             {/* Top Content: Icon + Title */}

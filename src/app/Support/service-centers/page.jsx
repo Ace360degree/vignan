@@ -64,7 +64,7 @@ const ServiceCentersPage = () => {
                     </p>
                     <div className="flex flex-col sm:flex-row justify-center items-center gap-6">
                         <Link
-                            href="/contact#contact-form"
+                            href="/Contact"
                             className="theme-btn px-10 py-4 uppercase text-xs tracking-widest min-w-[240px]"
                         >
                             REQUEST SUPPORT

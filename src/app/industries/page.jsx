@@ -26,7 +26,7 @@ export default function IndustriesPage() {
                 }}
                 secondaryBtn={{
                     text: "TALK TO EXPERT",
-                    link: "#contact"
+                    link: "/Contact"
                 }}
                 showStats={false}
             />
@@ -41,6 +41,7 @@ export default function IndustriesPage() {
             <IndustriesSection />
 
             <ProductAssistanceForm
+                id="contact"
                 badge="CONNECT WITH US"
                 title={<>Looking to improve your <span className="text-[#8ed3e3">machine performance or modernize your industry operations with precision automation?</span></>}
                 subtitle="Our engineering experts can help you select the right control solution for your machinery and production goals."

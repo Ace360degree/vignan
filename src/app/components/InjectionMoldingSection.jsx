@@ -26,7 +26,7 @@ const InjectionMoldingSection = () => {
     }, []);
 
     return (
-        <section className="relative bg-[radial-gradient(circle_at_center,#061023,#072138)] text-white py-12 md:py-24 px-4 md:px-12 overflow-hidden">
+        <section id="products" className="relative bg-[radial-gradient(circle_at_center,#061023,#072138)] text-white py-12 md:py-24 px-4 md:px-12 overflow-hidden">
             <div className="relative max-w-7xl mx-auto z-10">
                 {/* Header */}
                 <div className="text-center mb-8 md:mb-16">

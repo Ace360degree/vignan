@@ -28,6 +28,21 @@ export default function IndustriesSection() {
       subtitle: "Robust control systems tailored for rubber component manufacturing."
     },
     {
+      src: "/images/industry-oem.png",
+      title: "OEMs & System Integrators",
+      subtitle: "Tailored components and control solutions designed for seamless machine integration."
+    },
+    {
+      src: "/images/industry-packaging.png",
+      title: "Packaging Automation",
+      subtitle: "High-speed, precise control for advanced packaging and sorting machinery."
+    },
+    {
+      src: "/images/industry-plastics.png",
+      title: "Plastics Ecosystem",
+      subtitle: "Integrated solutions supporting the entire plastics lifecycle from production to recycling."
+    },
+    {
       src: "/images/industry1.png",
       title: "Injection Molding",
       subtitle: "Precision controllers designed for accuracy, consistency & cycle-optimization."
@@ -42,12 +57,30 @@ export default function IndustriesSection() {
       title: "Rubber Molding",
       subtitle: "Robust control systems tailored for rubber component manufacturing."
     },
+    {
+      src: "/images/industry-oem.png",
+      title: "OEMs & System Integrators",
+      subtitle: "Tailored components and control solutions designed for seamless machine integration."
+    },
+    {
+      src: "/images/industry-packaging.png",
+      title: "Packaging Automation",
+      subtitle: "High-speed, precise control for advanced packaging and sorting machinery."
+    },
+    {
+      src: "/images/industry-plastics.png",
+      title: "Plastics Ecosystem",
+      subtitle: "Integrated solutions supporting the entire plastics lifecycle from production to recycling."
+    },
   ];
 
   const tags = [
     "Injection Molding",
     "Blow Molding",
     "Rubber Molding",
+    "OEMs & System Integrators",
+    "Packaging Automation",
+    "Plastics Ecosystem",
   ];
 
   // Handle tag click
@@ -72,7 +105,7 @@ export default function IndustriesSection() {
       />
 
       {/* Header container */}
-      <div className="relative fade-in-up max-w-7xl mx-auto px-6 md:px-12 lg:px-20 text-left">
+      <div className="relative fade-in-up max-w-[1400px] mx-auto px-6 md:px-12 lg:px-20 text-left">
         <p className="text-xs uppercase text-yellow-400 tracking-widest mb-2">
           Industries We Serve
         </p>
@@ -145,7 +178,7 @@ export default function IndustriesSection() {
       </div>
 
       {/* Navigation + Button */}
-      <div className="relative max-w-7xl mx-auto mt-10 flex flex-col md:flex-row items-start md:items-center justify-center gap-6 px-6 md:px-12 lg:px-20">
+      <div className="relative max-w-[1400px] mx-auto mt-10 flex flex-col md:flex-row items-start md:items-center justify-center gap-6 px-6 md:px-12 lg:px-20">
         <div className="flex gap-3">
           <button className="swiper-prev w-10 h-10 rounded-full bg-white hover:bg-white/80 text-black text-lg transition">
             ←

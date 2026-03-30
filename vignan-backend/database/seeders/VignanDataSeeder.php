@@ -16,8 +16,8 @@ class VignanDataSeeder extends Seeder
      */
     public function run(): void
     {
-        // 1. Get or Create Category
-        $category = Category::firstOrCreate(
+        // 1. Create Categories
+        $injectionCategory = Category::updateOrCreate(
             ['slug' => Str::slug('Injection Moulding Solutions')],
             [
                 'name' => 'Injection Moulding Solutions',
@@ -26,8 +26,20 @@ class VignanDataSeeder extends Seeder
             ]
         );
 
-        $productsData = [
+        $blowCategory = Category::updateOrCreate(
+            ['slug' => Str::slug('Blow Moulding Solutions')],
             [
+                'name' => 'Blow Moulding Solutions',
+                'description' => 'Expertly engineered control systems for high-performance blow molding applications.',
+                'status' => 'active',
+            ]
+        );
+
+        // 2. Products Data
+        $productsData = [
+            // Injection Molding Products
+            [
+                'category_id' => $injectionCategory->id,
                 'name' => 'SG101',
                 'model' => 'SG101 Series',
                 'subtitle' => '10.1" HMI | New Generation Controller',
@@ -46,10 +58,11 @@ class VignanDataSeeder extends Seeder
                     ['label' => 'Screen Size', 'value' => '10.1"'],
                     ['label' => 'Suitable For', 'value' => 'All IM'],
                     ['label' => 'I/O Capacity', 'value' => 'Up to 64'],
-                    ['label' => 'Wi-Fi', 'value' => '1'], // Boolean represented as string for uniform handling
+                    ['label' => 'Wi-Fi', 'value' => '1'],
                 ]
             ],
             [
+                'category_id' => $injectionCategory->id,
                 'name' => 'SG121',
                 'model' => 'SG121',
                 'subtitle' => '12" HMI | Premium Controller',
@@ -68,24 +81,9 @@ class VignanDataSeeder extends Seeder
                     ['label' => 'Wi-Fi', 'value' => '1'],
                 ]
             ],
+            // Blow Molding Products
             [
-                'name' => 'SUPER',
-                'model' => 'SUPER',
-                'subtitle' => '7" HMI | Toggle Machine Specialist',
-                'image' => '/images/injection-molding/hmi-controller.png',
-                'features' => [
-                    'Compact design',
-                    'Toggle machine optimized',
-                    'Cost-effective solution',
-                ],
-                'specs' => [
-                    ['label' => 'Screen Size', 'value' => '7"'],
-                    ['label' => 'Suitable For', 'value' => 'Toggle IM'],
-                    ['label' => 'I/O Capacity', 'value' => 'Medium'],
-                    ['label' => 'Wi-Fi', 'value' => '0'],
-                ]
-            ],
-            [
+                'category_id' => $blowCategory->id,
                 'name' => 'FLEXEM',
                 'model' => 'FLEXEM',
                 'subtitle' => '10.1" HMI | Versatile Controller',
@@ -97,13 +95,92 @@ class VignanDataSeeder extends Seeder
                     'Modern interface',
                 ],
                 'specs' => [
-                    ['label' => 'Screen Size', 'value' => '10.1"'],
-                    ['label' => 'Suitable For', 'value' => 'Blow/IM'],
-                    ['label' => 'I/O Capacity', 'value' => 'Medium'],
-                    ['label' => 'Wi-Fi', 'value' => '1'],
+                    ['label' => 'Standard Feature', 'value' => 'Multi-Industry'],
+                    ['label' => 'Screen Size', 'value' => '10.1" TFT'],
+                    ['label' => 'Blow Molding Capacity', 'value' => 'Single Station'],
+                    ['label' => 'Machine Type', 'value' => 'Extrusion/Injection Blow'],
+                    ['label' => 'Parison Programming', 'value' => 'Yes'],
+                    ['label' => 'I/O Support', 'value' => 'Upto 48'],
+                    ['label' => 'Wi-Fi Ready', 'value' => 'Yes'],
+                    ['label' => 'Real-time Trends', 'value' => 'Yes'],
                 ]
             ],
             [
+                'category_id' => $blowCategory->id,
+                'name' => 'PV100',
+                'model' => 'PV100',
+                'subtitle' => 'Blow Molding Specialist',
+                'list_badge' => 'NEW',
+                'image' => '/images/injection-molding/hmi-controller.png',
+                'features' => [
+                    'Parison control ready',
+                    'Dual station support',
+                    'Rapid cycle tuning',
+                ],
+                'specs' => [
+                    ['label' => 'Standard Feature', 'value' => 'High Output Specialist'],
+                    ['label' => 'Screen Size', 'value' => '12.1" TFT'],
+                    ['label' => 'Blow Molding Capacity', 'value' => 'Double Station'],
+                    ['label' => 'Machine Type', 'value' => 'Accumulator Blow Molding'],
+                    ['label' => 'Parison Programming', 'value' => 'Yes'],
+                    ['label' => 'I/O Support', 'value' => 'Upto 128'],
+                    ['label' => 'Wi-Fi Ready', 'value' => 'Yes'],
+                    ['label' => 'Real-time Trends', 'value' => 'Yes'],
+                ]
+            ],
+            [
+                'category_id' => $blowCategory->id,
+                'name' => 'SSB (BLUE SCREEN)',
+                'model' => 'SSB-BLUE',
+                'subtitle' => '4.7" HMI | Compact Controller',
+                'image' => '/images/injection-molding/hmi-controller.png',
+                'features' => [
+                    'Compact design',
+                    'High reliability',
+                    'Entry level control',
+                ],
+                'specs' => [
+                    ['label' => 'Screen Size', 'value' => '4.7" HMI'],
+                    ['label' => 'Blow Molding Capacity', 'value' => 'Single Station'],
+                    ['label' => 'Parison Programming', 'value' => 'No'],
+                    ['label' => 'I/O Support', 'value' => 'Upto 24'],
+                    ['label' => 'Wi-Fi Ready', 'value' => 'No'],
+                ]
+            ],
+            [
+                'category_id' => $blowCategory->id,
+                'name' => 'SSB (GREEN SCREEN)',
+                'model' => 'SSB-GREEN',
+                'subtitle' => '4.7" HMI | Classic Controller',
+                'image' => '/images/injection-molding/hmi-controller.png',
+                'features' => [
+                    'Classic interface',
+                    'Rugged performance',
+                    'Cost effective',
+                ],
+                'specs' => [
+                    ['label' => 'Screen Size', 'value' => '4.7" HMI'],
+                    ['label' => 'Blow Molding Capacity', 'value' => 'Single Station'],
+                    ['label' => 'Parison Programming', 'value' => 'No'],
+                    ['label' => 'I/O Support', 'value' => 'Upto 24'],
+                    ['label' => 'Wi-Fi Ready', 'value' => 'No'],
+                ]
+            ],
+            // ... Adding others back to Injection Molding for completeness
+            [
+                'category_id' => $injectionCategory->id,
+                'name' => 'SUPER',
+                'model' => 'SUPER',
+                'subtitle' => '7" HMI | Toggle Machine Specialist',
+                'image' => '/images/injection-molding/hmi-controller.png',
+                'features' => [
+                    'Compact design',
+                    'Toggle machine optimized',
+                    'Cost-effective solution',
+                ]
+            ],
+            [
+                'category_id' => $injectionCategory->id,
                 'name' => 'SV84',
                 'model' => 'SV84',
                 'subtitle' => '7" HMI | Compact Controller',
@@ -115,6 +192,7 @@ class VignanDataSeeder extends Seeder
                 ]
             ],
             [
+                'category_id' => $injectionCategory->id,
                 'name' => 'SS57',
                 'model' => 'SS57',
                 'subtitle' => '5.7" HMI | Entry-Level Controller',
@@ -125,61 +203,6 @@ class VignanDataSeeder extends Seeder
                     'Simple operation',
                 ]
             ],
-            [
-                'name' => 'SSB / I/O Systems',
-                'model' => 'SSB',
-                'subtitle' => '4 Line Display',
-                'image' => '/images/injection-molding/hmi-controller.png',
-                'features' => [
-                    'Scalable I/O options',
-                    'PLC integration',
-                    'Industrial grade',
-                ]
-            ],
-            [
-                'name' => 'AMPLIFIER CARD',
-                'model' => 'AMPLIFIER CARD',
-                'subtitle' => 'Accessory Module',
-                'image' => '/images/injection-molding/hmi-controller.png',
-                'features' => [
-                    'Signal amplification',
-                    'System expansion',
-                    'OEM compatible',
-                ]
-            ],
-            [
-                'name' => '40 I/O Board System',
-                'model' => '40 I/O Board',
-                'subtitle' => '16-Bit Microchip® DSP Processor',
-                'image' => '/images/injection-molding/hmi-controller.png',
-                'features' => [
-                    'Onsite programmable',
-                    'Advanced Adaptive PID control',
-                    '4 Nos. digitally user calibrated',
-                ]
-            ],
-            [
-                'name' => '32 I/O Board System',
-                'model' => '32 I/O Board',
-                'subtitle' => '16-Bit Microchip® DSP Processor',
-                'image' => '/images/injection-molding/hmi-controller.png',
-                'features' => [
-                    'Onsite programmable',
-                    'Advanced Adaptive PID control',
-                    '4 Nos. digitally user calibrated',
-                ]
-            ],
-            [
-                'name' => '64 I/O Board System',
-                'model' => '64 I/O Board',
-                'subtitle' => '32-Bit ARM-Cortex M4 Embedded Processor',
-                'image' => '/images/injection-molding/hmi-controller.png',
-                'features' => [
-                    'Field-programmable',
-                    '8 Nos. digitally user calibrated',
-                    'Single board form with LED indication',
-                ]
-            ],
         ];
 
         foreach ($productsData as $index => $pData) {
@@ -187,7 +210,6 @@ class VignanDataSeeder extends Seeder
             $specs = $pData['specs'] ?? [];
             unset($pData['features'], $pData['specs']);
 
-            $pData['category_id'] = $category->id;
             $pData['status'] = 'active';
             $pData['sort_order'] = $pData['sort_order'] ?? ($index + 1);
 

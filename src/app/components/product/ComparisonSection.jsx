@@ -5,23 +5,51 @@ import Link from "next/link";
 import { FaCheck, FaTimes } from "react-icons/fa";
 import { fetchProductsByCategory } from "@/lib/api";
 
+const categoryConfigs = {
+    'injection-moulding-solutions': {
+        features: [
+            { label: "Model Feature" },
+            { label: "Screen Size" },
+            { label: "Suitable for Machines" },
+            { label: "I/O Compatibility" },
+            { label: "Year of Release" },
+            { label: "Wi-Fi" },
+        ],
+        filterLabels: ['Model Feature', 'Screen Size', 'Suitable for Machines', 'I/O Compatibility', 'Year of Release', 'Wi-Fi']
+    },
+    'blow-moulding-solutions': {
+        features: [
+            { label: "Model Feature" },
+            { label: "Screen Size" },
+            { label: "Suitable for Machines" },
+            { label: "I/O Compatibility" },
+            { label: "Proportional Valve compatibility" },
+            { label: "Machine Real-time Graphics" },
+            { label: "Year of Release" },
+        ],
+        filterLabels: ['Model Feature', 'Screen Size', 'Suitable for Machines', 'I/O Compatibility', 'Proportional Valve compatibility', 'Machine Real-time Graphics', 'Year of Release']
+    }
+};
+
 const ComparisonSection = ({ product }) => {
     const [relatedProducts, setRelatedProducts] = useState([]);
     const [loading, setLoading] = useState(true);
 
+    const currentSlug = product.category?.slug || 'injection-moulding-solutions';
+    const config = categoryConfigs[currentSlug] || categoryConfigs['injection-moulding-solutions'];
+
     useEffect(() => {
         const loadRelated = async () => {
             try {
-                const categorySlug = product.category?.slug || 'injection-moulding-solutions';
-                const data = await fetchProductsByCategory(categorySlug);
+                const data = await fetchProductsByCategory(currentSlug);
 
                 if (data) {
-                    // Filter products that have comparison specs
+                    // Filter products that have at least one relevant spec for the category
                     const comparisonProducts = data.filter(p =>
-                        p.specs && p.specs.some(s => ['Screen Size', 'Suitable For', 'I/O Capacity', 'Wi-Fi'].includes(s.label))
+                        p.specs && p.specs.some(s => config.filterLabels.includes(s.label))
                     );
 
-                    // Ensure current product is first, then add 3 others (total 4)
+                    // Ensure current product is first, then add 3 others (total up to 4)
                     const others = comparisonProducts
                         .filter(p => p.id !== product.id)
                         .slice(0, 3);
@@ -36,24 +64,27 @@ const ComparisonSection = ({ product }) => {
         };
 
         loadRelated();
-    }, [product]);
+    }, [product, currentSlug, config.filterLabels]);
 
     const getVal = (p, label) => {
         const spec = p.specs?.find(s => s.label === label);
         if (!spec) return "-";
 
-        if (label === 'Wi-Fi') {
-            return spec.value === "1" || spec.value === "true";
+        let val = spec.value;
+
+        // Handle common boolean-like labels
+        if (label === 'Wi-Fi' || label === 'Proportional Valve compatibility' || label === 'Machine Real-time Graphics') {
+            if (val === "1" || val === "true" || val === "Yes") {
+                return true;
+            } else if (val === "0" || val === "false" || val === "No" || val === "-") {
+                return false;
+            }
         }
-        return spec.value;
+        
+        return val;
     };
 
-    const features = [
-        { label: "Screen Size" },
-        { label: "Suitable For" },
-        { label: "I/O Capacity" },
-        { label: "Wi-Fi" },
-    ];
+    const features = config.features;
 
     if (loading) return null;
 

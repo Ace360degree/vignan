@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 function useInView(options = { threshold: 0.25 }) {
   const ref = useRef(null);
@@ -73,9 +74,9 @@ export default function AboutHeart() {
           </div>
 
           <div className="mt-6">
-            <a href="#" className="inline-block bg-gradient-to-r from-[#3ea3d6] to-[#f6b88f] text-white px-6 py-2 rounded-full text-sm">
+            <Link href="/careers" className="inline-block bg-gradient-to-r from-[#3ea3d6] to-[#f6b88f] text-white px-6 py-2 rounded-full text-sm">
               LIFE @ VIGNAN
-            </a>
+            </Link>
           </div>
         </div>
 

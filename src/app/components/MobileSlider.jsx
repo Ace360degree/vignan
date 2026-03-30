@@ -20,16 +20,17 @@ const MobileSlider = () => {
                 className="w-full h-[300px]"
             >
                 {[
-                    "/images/homepage/slider-images/Flexem 1.png",
-                    "/images/homepage/slider-images/SG101NOBGL 1.png",
-                    "/images/homepage/slider-images/SG101NOBGR 1.png",
-                    "/images/homepage/slider-images/SG12F.png",
-                    "/images/homepage/slider-images/SG12NOBG 1.png",
-                    "/images/homepage/slider-images/SG12nobgL 1.png",
-                    "/images/homepage/slider-images/SS57F 1.png",
-                    "/images/homepage/slider-images/SS57L 1.png",
-                    "/images/homepage/slider-images/SS57RL 1.png",
-                    "/images/homepage/slider-images/SS7 1.png",
+                    "/images/homepage/final/FLEXEM Double Station Station Screen and flexem iob.png",
+                    "/images/homepage/final/FLEXEM Single Station Screen and flexem iob.png",
+                    "/images/homepage/final/sa50.png",
+                    "/images/homepage/final/sg101 + iob 32.png",
+                    "/images/homepage/final/sg12 and ob 40.png",
+                    "/images/homepage/final/ss57 and iob 32.png",
+                    "/images/homepage/final/ssb.png",
+                    "/images/homepage/final/super.png",
+                    "/images/homepage/final/sv 121 & iob 40.png",
+                    "/images/homepage/final/sv7 and sv7 iob.png",
+                    "/images/homepage/final/sv84 and sv84 iob.png"
                 ].map((img, i) => (
                     <SwiperSlide key={i}>
                         <div className="relative w-full h-full flex items-center justify-center">
