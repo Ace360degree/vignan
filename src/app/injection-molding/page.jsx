@@ -14,7 +14,7 @@ const page = () => {
         <div className='font-outfit'>
             <InjectionMoldingHero />
             <VisionCards />
-            <InjectionMoldingSection id="products" />
+            <InjectionMoldingSection />
             <InjectionSmartControlSection />
             <AdvancedFeaturesSection />
             <GlobalModelComparison />
