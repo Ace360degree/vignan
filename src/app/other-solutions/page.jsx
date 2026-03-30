@@ -61,11 +61,11 @@ export default function OtherSolutionsPage() {
                 ]}
                 primaryBtn={{
                     text: "REQUEST A CUSTOM SOLUTION",
-                    link: "#"
+                    link: "/Contact"
                 }}
                 secondaryBtn={{
                     text: "TALK TO AN ENGINEER",
-                    link: "#"
+                    link: "/Contact"
                 }}
                 showStats={false}
             />

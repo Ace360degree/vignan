@@ -18,7 +18,7 @@ const SupportPage = () => {
                 }}
                 secondaryBtn={{
                     text: "REQUEST SUPPORT",
-                    link: "/contact#contact-form"
+                    link: "/Contact"
                 }}
             />
 

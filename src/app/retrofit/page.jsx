@@ -115,11 +115,11 @@ export default function RetrofitPage() {
                 ]}
                 primaryBtn={{
                     text: "REQUEST A RETROFIT EVALUATION",
-                    link: "/contact"
+                    link: "/Contact"
                 }}
                 secondaryBtn={{
                     text: "CONTACT ENGINEERING TEAM",
-                    link: "/contact"
+                    link: "/Contact"
                 }}
                 showStats={true}
                 stats={retrofitStats}

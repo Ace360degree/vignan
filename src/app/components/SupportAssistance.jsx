@@ -17,13 +17,13 @@ const SupportAssistance = () => {
 
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
                     <Link
-                        href="/contact#contact-form"
+                        href="/Contact"
                         className="theme-btn px-10 py-4 uppercase text-xs tracking-widest min-w-[240px]"
                     >
                         REQUEST SUPPORT
                     </Link>
                     <Link
-                        href="/download-center"
+                        href="/Support/downloads"
                         className="px-10 py-4 border border-white/20 hover:border-white/40 rounded-full text-white text-xs font-bold uppercase tracking-widest transition-all duration-300 hover:bg-white/5 min-w-[240px]"
                     >
                         GO TO DOWNLOAD CENTER

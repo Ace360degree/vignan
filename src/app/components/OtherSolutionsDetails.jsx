@@ -15,7 +15,7 @@ const OtherSolutionsDetails = ({
     capabilities = [],
     industries = [],
     ctaText = "ENQUIRE ABOUT THIS SOLUTION",
-    ctaLink = "#"
+    ctaLink = "/Contact"
 }) => {
     return (
         <section className={`py-24 px-6 md:px-12 ${isDarker ? "bg-[#01080e]" : "bg-[#02101c]"}`}>
