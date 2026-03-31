@@ -108,7 +108,7 @@ export default function ProductMainHero() {
                 alt="Product"
                 width={920}
                 height={600}
-                className="relative w-full h-auto rounded-xl object-contain drop-shadow-[0_0_18px_rgba(142,211,227,1)] drop-shadow-[0_0_45px_rgba(142,211,227,0.7)]"
+                className="relative w-full h-auto rounded-4xl object-contain drop-shadow-[0_0_18px_rgba(142,211,227,1)] drop-shadow-[0_0_45px_rgba(142,211,227,0.7)]"
               />
             </div>
           </div>
