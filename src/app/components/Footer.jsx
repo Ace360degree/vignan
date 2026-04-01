@@ -249,7 +249,7 @@ export default function Footer() {
 
         {/* === Bottom Footer === */}
         <div className="mt-8 border-t border-gray-700 pt-4 flex flex-col md:flex-row justify-between items-center text-xs gap-2 text-[#8ED3E3]">
-          <p>© 2025 Vignan Electronics Pvt. Ltd. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Vignan Electronics Pvt. Ltd. All rights reserved.</p>
           <div className="space-x-4 hidden">
             <Link href="#" className="hover:text-yellow-400 transition-colors">
               Terms of Use
