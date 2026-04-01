@@ -29,7 +29,7 @@ const CommonHero = ({
                 <div className="absolute inset-0 bg-[#02101c]/10" />
             </div>
 
-            <div className="relative z-20 max-w-[86rem] mx-auto px-6 w-full pt-12">
+            <div className="relative z-20 max-w-[86rem] mx-auto px-6 md:px-10 w-full pt-12">
                 <div className={`flex flex-col lg:flex-row items-center gap-12 lg:gap-16`}>
                     <div className={contentWrapperClass}>
                         {/* Badge */}
