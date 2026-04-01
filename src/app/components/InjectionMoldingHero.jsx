@@ -4,8 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 
-import BrandGrid from "./BrandGrid";
-
 export default function InjectionMoldingHero() {
     return (
         <section className="relative overflow-hidden bg-[#0a1929] py-40 md:py-62">
@@ -22,7 +20,7 @@ export default function InjectionMoldingHero() {
             <div className="max-w-[86rem] mx-auto px-6 relative z-20">
                 <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
                     {/* Left content */}
-                    <div className="w-full lg:w-1/2 text-white">
+                    <div className="w-full lg:max-w-3xl text-white">
                         <div className="inline-flex items-center px-4 py-2 rounded-full border border-[#d7b264]  text-xs mb-6">
                             <span className="w-2 h-2 bg-[#d7b264] rounded-full mr-2"></span>
                             <span className=" font-medium tracking-wide">INJECTION MOLDING SOLUTIONS</span>
@@ -57,13 +55,6 @@ export default function InjectionMoldingHero() {
                             </Link>
                         </div>
                     </div>
-                    {/* Right: Brand Grid */}
-                    <div className="w-full lg:w-1/2 flex justify-center lg:justify-end">
-                        <div className=" backdrop-blur-sm p-4 rounded-2xl shadow-2xl border border-white/10 fade-in-up">
-                            <BrandGrid />
-                        </div>
-                    </div>
-
                 </div>
             </div>
 

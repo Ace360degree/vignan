@@ -14,6 +14,18 @@ export default function WhyVignan() {
       icon: "/images/icon-support.png",
       title: "Engineering excellence \n with local support",
     },
+    {
+      icon: "/images/india.png",
+      title: "Made in India, Built \n for Industry",
+    },
+    {
+      icon: "/images/support.png",
+      title: "Long-Term Support & \n Stability",
+    },
+    {
+      icon: "/images/speed.png",
+      title: "High-Speed Precision \n Control",
+    },
   ];
 
   return (
@@ -37,7 +49,7 @@ export default function WhyVignan() {
         </p>
 
         {/* Features grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-0 relative">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-x-0 md:gap-y-20 relative">
           {features.map((feature, index) => (
             <div
               key={index}
@@ -58,8 +70,8 @@ export default function WhyVignan() {
                 {feature.title}
               </p>
 
-              {/* Vertical divider (except last) */}
-              {index < features.length - 1 && (
+              {/* Vertical divider (except last in each row) */}
+              {(index + 1) % 3 !== 0 && (
                 <div className="hidden md:block absolute right-0 top-1/2 transform -translate-y-1/2 h-32 w-px bg-white/50"></div>
               )}
             </div>

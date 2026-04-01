@@ -2,6 +2,7 @@
 
 import React from "react";
 import CommonHero from "@/app/components/CommonHero";
+import BrandGrid from "@/app/components/BrandGrid";
 import CommonFeatureGrid from "@/app/components/CommonFeatureGrid";
 import SupportedBrands from "@/app/components/SupportedBrands";
 import RetrofitPackageSection from "@/app/components/RetrofitPackageSection";
@@ -123,6 +124,11 @@ export default function RetrofitPage() {
                 }}
                 showStats={true}
                 stats={retrofitStats}
+                rightContent={
+                    <div className="backdrop-blur-sm p-4 rounded-2xl shadow-2xl border border-white/10 fade-in-up">
+                        <BrandGrid />
+                    </div>
+                }
             />
 
             <CommonFeatureGrid
