@@ -24,12 +24,6 @@ export default function ApplicationsSection() {
       bgColor: "#d7b264",
     },
     {
-      title: "CNC Machinery",
-      image: "/images/product-main/cnc-machinery.png",
-      icon: "/images/product-main/cnc.png",
-      bgColor: "#d7b264",
-    },
-    {
       title: "Packaging Automation",
       image: "/images/product-main/packaging-automation.png",
       icon: "/images/product-main/pack.png",

@@ -48,13 +48,13 @@ const industriesData = [
     },
     {
         title: "Electronics & Electrical",
-        description: "Precision driver cards and HMIs used in electrohydraulic, CNC & specialized assembly equipment for small-component production.",
+        description: "Precision driver cards and HMIs used in electrohydraulic & specialized assembly equipment for small-component production.",
         icon: <LuCpu size={28} />,
         hidden: false
     },
     {
-        title: "Tooling, CNC & Metal-Forming",
-        description: "Reliable control modules for hydraulic presses, punching systems, and CNC machinery—ensuring consistency and operator-friendly performance.",
+        title: "Tooling & Metal-Forming",
+        description: "Reliable control modules for hydraulic presses and punching systems—ensuring consistency and operator-friendly performance.",
         icon: <LuSettings size={28} />,
         hidden: true
     },

@@ -43,11 +43,11 @@ const applicationItems = [
         tags: ["Rubber seals", "Automotive components", "Industrial rubber"]
     },
     {
-        title: "CNC Machines",
+        title: "Custom Electronics",
         image: "/images/application/bg.png", // Using hero bg as placeholder
         icon: <LuArrowDownToDot size={28} />,
-        description: "Reliable controllers for punching machines, press automation, and CNC machinery.",
-        tags: ["Metal forming", "Toolmaking", "Component pressing"]
+        description: "Tailored electronic solutions and embedded systems designed for specialized industrial and commercial requirements.",
+        tags: ["Embedded systems", "Circuit boards", "IoT devices"]
     },
     {
         title: "Packaging & Labeling Automation",
@@ -99,16 +99,8 @@ const matchedSolutionsData = [
         models: "FLEXEM SERIES, SG101, SS57"
     },
     {
-        application: "CNC",
-        models: "CUSTOM HMI, DRIVER CARDS, 40 I/O, 32 I/O"
-    },
-    {
         application: "Packaging Automation",
         models: "FLEXEM, CUSTOM HMI"
-    },
-    {
-        application: "Diamond Tool Automation",
-        models: "CUSTOM CONTROLLERS, DRIVER CARDS"
     },
     {
         application: "Number of Keys",

@@ -67,7 +67,7 @@ const ExploreProducts = () => {
                   Other Solutions
                 </h3>
                 <p className="text-[12px] leading-relaxed opacity-85 mb-3">
-                  Custom controllers for packaging, CNC, and industrial software.
+                  Custom controllers for packaging and industrial software.
                 </p>
                 <Link
                   href="/other-solutions"

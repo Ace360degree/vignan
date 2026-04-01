@@ -50,7 +50,7 @@ const AboutDetails = () => {
                             Founded in 1991, Vignan Electronics (P) Ltd. has grown into a market leader in servo-based and hydraulic-based motion control systems.
                         </p>
                         <p>
-                            Our technologies power thousands of machines across India and international markets — from plastics and hydraulics to packaging, CNC, and specialized industrial automation.
+                            Our technologies power thousands of machines across India and international markets — from plastics and hydraulics to packaging and specialized industrial automation.
                         </p>
                         <p>
                             We combine engineering depth with real-world application expertise, helping clients achieve:

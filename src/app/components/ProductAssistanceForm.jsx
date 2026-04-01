@@ -14,7 +14,6 @@ const ProductAssistanceForm = ({
     selectOptions = [
         "Injection Molding Machine",
         "Blow Molding Machine",
-        "CNC Machine",
         "Hydraulic Press",
         "Packaging Machine",
         "Other"

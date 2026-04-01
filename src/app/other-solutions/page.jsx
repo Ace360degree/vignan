@@ -34,7 +34,7 @@ const specializedNeedsItems = [
     {
         icon: <FaShieldAlt size={36} />,
         title: "Industry-Proven Reliability",
-        description: "Used across packaging units, CNC workshops, and precision-tool industries."
+        description: "Used across packaging units and precision-tool industries."
     },
     {
         icon: <FaSlidersH size={36} />,
@@ -56,7 +56,7 @@ export default function OtherSolutionsPage() {
                 badge="CUSTOM AUTOMATION"
                 title={<>Other Automation <span className="text-[#8ed3e3]">Solutions</span></>}
                 description={[
-                    "Tailored control systems for packaging, CNC machinery, diamond tool processing, and industrial software applications.",
+                    "Tailored control systems for packaging and industrial software applications.",
                     "Vignan delivers specialized automation modules built to meet specific industry needs — providing better control, higher accuracy, and improved operational efficiency across a range of niche manufacturing processes."
                 ]}
                 primaryBtn={{
@@ -97,49 +97,12 @@ export default function OtherSolutionsPage() {
                 industries={["FMCG", "Food & Beverage", "Consumer Goods"]}
             />
 
-            {/* Diamond Tool */}
-            {/* <OtherSolutionsDetails
-                image="/images/other-solutions/diamong.png"
-                imageRight={true}
-                isDarker={true}
-                badge="DIAMOND TOOL SOLUTIONS"
-                title={<>Diamond Tool <span className="text-[#8ed3e3]">Automation Solutions</span></>}
-                description={[
-                    "Vignan's solutions for diamond tool production support high-precision processes such as cold compact pressing and hot sintering.",
-                    "These controllers ensure stable output, controlled temperature/pressure cycles, and improved tool quality."
-                ]}
-                capabilities={[
-                    "Cold-Compact Press Controller",
-                    "Hot Sintering Process Controller",
-                    "Dual Axis RAM & Punch Controller"
-                ]}
-                industries={["Diamond Tooling", "Powder Metallurgy"]}
-            /> */}
 
-            {/* CNC Machinery */}
-            <OtherSolutionsDetails
-                image="/images/other-solutions/cnc.png"
-                imageRight={true}
-                isDarker={false}
-                badge="CNC SOLUTIONS"
-                title={<>CNC Machinery <span className="text-[#8ed3e3]">Automation Solutions</span></>}
-                description={[
-                    "Our CNC automation modules support hydraulic presses, NC-CNC machines, punching systems, and bending machines.",
-                    "These solutions offer accurate cycle control and consistent performance based on machinery mechanics and production requirements."
-                ]}
-                capabilities={[
-                    "Motion and cycle sequencing",
-                    "Punching, bending, and forming logic",
-                    "Pressure and timing control",
-                    "Operator-safe automation features"
-                ]}
-                industries={["Metal Fabrication", "Tooling", "Manufacturing"]}
-            />
 
             {/* Industrial Software */}
             <OtherSolutionsDetails
                 image="/images/other-solutions/industrial.png"
-                imageRight={false}
+                imageRight={true}
                 isDarker={true}
                 badge="SOFTWARE SOLUTIONS"
                 title={<>Industrial <span className="text-[#8ed3e3]">Software Solutions</span></>}
@@ -153,7 +116,7 @@ export default function OtherSolutionsPage() {
                     "Alarm/event tracking",
                     "Production analytics"
                 ]}
-                industries={["Plastics", "Automation", "Packaging", "CNC"]}
+                industries={["Plastics", "Automation", "Packaging"]}
             />
             <IndustriesSection />
 
