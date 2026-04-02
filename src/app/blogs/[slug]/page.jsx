@@ -144,7 +144,7 @@ export default async function BlogInnerPage({ params }) {
                             <ul className="space-y-3 text-sm text-slate-400">
                                 <li><Link href="/solutions" className="hover:text-[#8ed3e3] transition-colors">Our Solutions</Link></li>
                                 <li><Link href="/industries" className="hover:text-[#8ed3e3] transition-colors">Industries We Serve</Link></li>
-                                <li><Link href="/contact" className="hover:text-[#8ed3e3] transition-colors">Request Demo</Link></li>
+                                <li><Link href="/Contact" className="hover:text-[#8ed3e3] transition-colors">Request Demo</Link></li>
                             </ul>
                         </div>
 
