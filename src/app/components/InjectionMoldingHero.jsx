@@ -48,7 +48,7 @@ export default function InjectionMoldingHero() {
                             </Link>
 
                             <Link
-                                href="/contact"
+                                href="/Contact"
                                 className="inline-flex items-center justify-center px-6 py-3 border border-white/30 hover:border-white/50 hover:bg-white/5 rounded-full text-sm font-semibold transition-all"
                             >
                                 REQUEST ASSISTANCE

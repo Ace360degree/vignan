@@ -143,7 +143,7 @@ export default async function BlogInnerPage({ params }) {
                             <h3 className="text-white font-bold mb-4 text-lg">Quick Links</h3>
                             <ul className="space-y-3 text-sm text-slate-400">
                                 <li><Link href="/Solutions" className="hover:text-[#8ed3e3] transition-colors">Our Solutions</Link></li>
-                                <li><Link href="/Industries" className="hover:text-[#8ed3e3] transition-colors">Industries We Serve</Link></li>
+                                <li><Link href="/industries" className="hover:text-[#8ed3e3] transition-colors">Industries We Serve</Link></li>
                                 <li><Link href="/Contact" className="hover:text-[#8ed3e3] transition-colors">Request Demo</Link></li>
                             </ul>
                         </div>
