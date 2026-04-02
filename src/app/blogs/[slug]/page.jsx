@@ -125,7 +125,7 @@ export default async function BlogInnerPage({ params }) {
                                 <p className="text-blue-100 mb-6 text-sm leading-relaxed">
                                     Discover How Our Automation Solutions Can Transform Your Manufacturing Operations.
                                 </p>
-                                <Link href="/contact" className="inline-block theme-btn text-xs font-bold tracking-wider hover:scale-105 active:scale-95 transition-all text-center">
+                                <Link href="/Contact" className="inline-block theme-btn text-xs font-bold tracking-wider hover:scale-105 active:scale-95 transition-all text-center">
                                     Contact Us
                                 </Link>
                             </div>
@@ -142,8 +142,8 @@ export default async function BlogInnerPage({ params }) {
                         <div className="bg-[#0a1926] border border-slate-800 p-6 rounded-2xl">
                             <h3 className="text-white font-bold mb-4 text-lg">Quick Links</h3>
                             <ul className="space-y-3 text-sm text-slate-400">
-                                <li><Link href="/solutions" className="hover:text-[#8ed3e3] transition-colors">Our Solutions</Link></li>
-                                <li><Link href="/industries" className="hover:text-[#8ed3e3] transition-colors">Industries We Serve</Link></li>
+                                <li><Link href="/Solutions" className="hover:text-[#8ed3e3] transition-colors">Our Solutions</Link></li>
+                                <li><Link href="/Industries" className="hover:text-[#8ed3e3] transition-colors">Industries We Serve</Link></li>
                                 <li><Link href="/Contact" className="hover:text-[#8ed3e3] transition-colors">Request Demo</Link></li>
                             </ul>
                         </div>
