@@ -37,9 +37,15 @@ const DownloadCenterPage = () => {
 
     const handleFormSubmitSuccess = () => {
         if (selectedDownload) {
-            // In a real scenario, you might want to open a dynamic path 
-            // or trigger an actual download after form submission.
-            window.open(selectedDownload.file_path, "_blank");
+            const storageBase = process.env.NEXT_PUBLIC_STORAGE_BASE_URL || "";
+            let finalPath = selectedDownload.file_path;
+
+            // If the path starts with /downloads/, it's a backend storage path
+            if (finalPath.startsWith("/downloads/")) {
+                finalPath = `${storageBase}${finalPath}`;
+            }
+
+            window.open(finalPath, "_blank");
             setIsModalOpen(false);
         }
     };
