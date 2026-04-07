@@ -14,6 +14,8 @@ const DownloadCenterPage = () => {
     const [searchQuery, setSearchQuery] = useState("");
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [selectedDownload, setSelectedDownload] = useState(null);
+    const [selectedSeries, setSelectedSeries] = useState("All Products");
+    const [availableSeries, setAvailableSeries] = useState([]);
 
     useEffect(() => {
         fetchDownloadsData();
@@ -23,6 +25,12 @@ const DownloadCenterPage = () => {
         try {
             const data = await fetchDownloads();
             setDownloadGroups(data);
+
+            // Extract unique series from all categories
+            const allItems = Object.values(data).flat();
+            const seriesSet = new Set(allItems.map(item => item.series).filter(Boolean));
+            setAvailableSeries(Array.from(seriesSet).sort());
+
             setLoading(false);
         } catch (error) {
             console.error("Error fetching downloads:", error);
@@ -51,10 +59,15 @@ const DownloadCenterPage = () => {
     };
 
     const filteredGroups = Object.entries(downloadGroups).reduce((acc, [category, items]) => {
-        const filteredItems = items.filter(item =>
-            item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            item.series?.toLowerCase().includes(searchQuery.toLowerCase())
-        );
+        const filteredItems = items.filter(item => {
+            const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                item.series?.toLowerCase().includes(searchQuery.toLowerCase());
+            
+            const matchesSeries = selectedSeries === "All Products" || item.series === selectedSeries;
+
+            return matchesSearch && matchesSeries;
+        });
+
         if (filteredItems.length > 0) {
             acc[category] = filteredItems;
         }
@@ -90,18 +103,40 @@ const DownloadCenterPage = () => {
                     </p>
                 </div>
 
-                {/* Search Bar */}
-                <div className="relative max-w-2xl mb-20 group">
-                    <div className="absolute inset-y-0 left-6 flex items-center pointer-events-none text-white/20 group-focus-within:text-cyan-400 transition-colors">
-                        <FaSearch size={18} />
+                {/* Filters Section */}
+                <div className="flex flex-col md:flex-row gap-4 mb-20 max-w-4xl">
+                    {/* Search Bar */}
+                    <div className="relative flex-1 group">
+                        <div className="absolute inset-y-0 left-6 flex items-center pointer-events-none text-white/20 group-focus-within:text-cyan-400 transition-colors">
+                            <FaSearch size={18} />
+                        </div>
+                        <input
+                            type="text"
+                            placeholder="Search Resources......"
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            className="w-full bg-[#030d16]/50 border border-white/10 rounded-2xl py-5 pl-16 pr-6 outline-none focus:border-cyan-500/50 transition-all text-lg placeholder:text-white/20 backdrop-blur-xl shadow-2xl focus:ring-1 focus:ring-cyan-500/10"
+                        />
                     </div>
-                    <input
-                        type="text"
-                        placeholder="Search Resources......"
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full bg-[#030d16]/50 border border-white/10 rounded-2xl py-5 pl-16 pr-6 outline-none focus:border-cyan-500/50 transition-all text-lg placeholder:text-white/20 backdrop-blur-xl shadow-2xl focus:ring-1 focus:ring-cyan-500/10"
-                    />
+
+                    {/* Product Filter */}
+                    <div className="relative min-w-[240px] group">
+                        <select
+                            value={selectedSeries}
+                            onChange={(e) => setSelectedSeries(e.target.value)}
+                            className="w-full h-full bg-[#030d16]/50 border border-white/10 rounded-2xl py-5 px-6 outline-none focus:border-cyan-500/50 transition-all text-lg appearance-none cursor-pointer text-white/60 hover:text-white backdrop-blur-xl shadow-2xl focus:ring-1 focus:ring-cyan-500/10"
+                        >
+                            <option value="All Products">All Products</option>
+                            {availableSeries.map(series => (
+                                <option key={series} value={series}>{series}</option>
+                            ))}
+                        </select>
+                        <div className="absolute inset-y-0 right-6 flex items-center pointer-events-none text-white/20 group-hover:text-[#8ed3e3] transition-colors">
+                            <svg className="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" />
+                            </svg>
+                        </div>
+                    </div>
                 </div>
 
                 {/* Accordion Categories */}
