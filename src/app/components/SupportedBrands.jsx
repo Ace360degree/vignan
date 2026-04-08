@@ -17,8 +17,12 @@ const brands = [
     { name: "electronica", file: "electronica.png" },
     { name: "NIGATA", file: "nigata.png" },
     { name: "REMO", file: "remo.png" },
-    { name: "HMT", file: "hmt.png" },
-    { name: "NISSEI", file: "nissei.png" }
+    // { name: "HMT", file: "hmt.png" },
+    { name: "NISSEI", file: "nissei.png" },
+    { name: "PASL", file: "PASL.jpeg" },
+    { name: "FERROMATIC", file: "Ferromatic.jpeg" },
+    { name: "TEDRICK", file: "Tedrick.jpeg" }
+
 ];
 
 const SupportedBrands = () => {
