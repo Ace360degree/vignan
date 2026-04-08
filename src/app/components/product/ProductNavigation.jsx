@@ -8,7 +8,7 @@ const ProductNavigation = () => {
     const navItems = [
         { id: "key-features", label: "Key Features" },
         { id: "specifications", label: "Specifications" },
-        { id: "unboxing", label: "Unboxing" },
+        { id: "unboxing", label: "What's in the Box" },
         { id: "technical-documents", label: "Technical Documents" },
         { id: "product-comparison", label: "Product Comparison" },
         { id: "application", label: "Application" },
