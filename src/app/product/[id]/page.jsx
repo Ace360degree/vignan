@@ -1,4 +1,4 @@
-import { fetchProduct } from "@/lib/api";
+import { fetchProduct, fetchDownloads } from "@/lib/api";
 import HeroSection from "@/app/components/product/HeroSection";
 import ProductNavigation from "@/app/components/product/ProductNavigation";
 import KeyFeaturesSection from "@/app/components/product/KeyFeaturesSection";
@@ -16,6 +16,13 @@ export default async function ProductPage({ params }) {
     const { id } = await params;
     const product = await fetchProduct(id);
 
+    // Fetch and filter series documents from Download Center
+    const allDownloadsGrouped = await fetchDownloads();
+    const allDownloads = allDownloadsGrouped ? Object.values(allDownloadsGrouped).flat() : [];
+    const seriesDownloads = product.series
+        ? allDownloads.filter(doc => doc.series === product.series)
+        : [];
+
     return (
         <main className="text-white bg-[#0a0a0a]">
             <HeroSection product={product} />
@@ -28,7 +35,12 @@ export default async function ProductPage({ params }) {
 
             <div id="unboxing"><ProductComponentsSection product={product} /></div>
 
-            <div id="technical-documents"><DownloadsSection product={product} /></div>
+            <div id="technical-documents">
+                <DownloadsSection
+                    product={product}
+                    seriesDownloads={seriesDownloads}
+                />
+            </div>
 
             {/* <div id="product-comparison"><GlobalModelComparison /></div> */}
 
