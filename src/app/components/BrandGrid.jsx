@@ -20,7 +20,10 @@ const brands = [
   { name: "NISSEI", file: "nissei.png" },
   { name: "PASL", file: "PASL.jpeg" },
   { name: "FERROMATIC", file: "Ferromatic.jpeg" },
-  { name: "TEDRICK", file: "Tedrick.jpeg" }
+  { name: "TEDRICK", file: "Tedrick.jpeg" },
+  { name: "RANASONS", file: "Ranasons.jpeg" },
+  { name: "JAGMOHAN", file: "Jagmohan.jpeg" },
+  { name: "CMP", file: "CMP.jpeg" }
 ];
 
 export default function BrandGrid({ className = "" }) {
