@@ -11,11 +11,11 @@ const categoryConfigs = {
             // { label: "Model Feature" },
             { label: "Screen Size" },
             { label: "Suitable For" },
-            { label: "I/O Capacity" },
+            { label: "I/O Compatibility" },
             // { label: "Year of Release" },
             { label: "Wi-Fi" },
         ],
-        filterLabels: ['Screen Size', 'Suitable For', 'I/O Capacity', 'Wi-Fi']
+        filterLabels: ['Screen Size', 'Suitable For', 'I/O Compatibility', 'Wi-Fi']
     },
     'blow-moulding-solutions': {
         features: [
