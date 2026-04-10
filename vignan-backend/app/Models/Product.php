@@ -21,6 +21,7 @@ class Product extends Model
         'hero_description',
         'image',
         'download_image',
+        'series',
         'sort_order',
         'status'
     ];

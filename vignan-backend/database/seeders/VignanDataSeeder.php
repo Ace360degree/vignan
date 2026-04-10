@@ -59,7 +59,8 @@ class VignanDataSeeder extends Seeder
                     ['label' => 'Suitable For', 'value' => 'All IM'],
                     ['label' => 'I/O Capacity', 'value' => 'Up to 64'],
                     ['label' => 'Wi-Fi', 'value' => '1'],
-                ]
+                ],
+                'series' => 'SG101'
             ],
             [
                 'category_id' => $injectionCategory->id,
@@ -79,7 +80,8 @@ class VignanDataSeeder extends Seeder
                     ['label' => 'Suitable For', 'value' => 'All IM'],
                     ['label' => 'I/O Capacity', 'value' => 'High'],
                     ['label' => 'Wi-Fi', 'value' => '1'],
-                ]
+                ],
+                'series' => 'SG121'
             ],
             // Blow Molding Products
             [
@@ -145,7 +147,8 @@ class VignanDataSeeder extends Seeder
                     ['label' => 'Parison Programming', 'value' => 'No'],
                     ['label' => 'I/O Support', 'value' => 'Upto 24'],
                     ['label' => 'Wi-Fi Ready', 'value' => 'No'],
-                ]
+                ],
+                'series' => 'SSB-BLUE'
             ],
             [
                 'category_id' => $blowCategory->id,
@@ -164,7 +167,8 @@ class VignanDataSeeder extends Seeder
                     ['label' => 'Parison Programming', 'value' => 'No'],
                     ['label' => 'I/O Support', 'value' => 'Upto 24'],
                     ['label' => 'Wi-Fi Ready', 'value' => 'No'],
-                ]
+                ],
+                'series' => 'SSB-GREEN'
             ],
             // ... Adding others back to Injection Molding for completeness
             [
@@ -177,7 +181,8 @@ class VignanDataSeeder extends Seeder
                     'Compact design',
                     'Toggle machine optimized',
                     'Cost-effective solution',
-                ]
+                ],
+                'series' => 'SUPER'
             ],
             [
                 'category_id' => $injectionCategory->id,
@@ -189,7 +194,8 @@ class VignanDataSeeder extends Seeder
                     'Space-saving design',
                     'Essential features',
                     'Easy integration',
-                ]
+                ],
+                'series' => 'SV84'
             ],
             [
                 'category_id' => $injectionCategory->id,
@@ -201,7 +207,8 @@ class VignanDataSeeder extends Seeder
                     'Budget-friendly',
                     'Core functionality',
                     'Simple operation',
-                ]
+                ],
+                'series' => 'SS57'
             ],
         ];
 
@@ -212,6 +219,19 @@ class VignanDataSeeder extends Seeder
 
             $pData['status'] = 'active';
             $pData['sort_order'] = $pData['sort_order'] ?? ($index + 1);
+
+            // Dynamically determine image path if it exists
+            $imageDirName = $pData['model'] ?? $pData['name'];
+            // Clean up name for directory check (remove Series, etc.)
+            $cleanName = str_replace(' Series', '', $imageDirName);
+            $potentialImagePath = "/images/products-inner/{$cleanName}/product.png";
+            
+            // Check in the root public directory (one level up from backend)
+            $absolutePath = base_path('../public' . $potentialImagePath);
+
+            if (file_exists($absolutePath)) {
+                $pData['image'] = $potentialImagePath;
+            }
 
             $product = Product::updateOrCreate(
                 ['name' => $pData['name']],

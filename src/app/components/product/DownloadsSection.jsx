@@ -3,8 +3,36 @@
 import React from "react";
 import { FaFileAlt, FaDownload } from "react-icons/fa";
 
-const DownloadsSection = ({ product }) => {
-    if (!product || !product.downloads) return null;
+const DownloadsSection = ({ product, seriesDownloads = [] }) => {
+    if (!product) return null;
+
+    // Normalize and merge downloads
+    const productSpecificDocs = (product.downloads || []).map(doc => ({
+        id: `prod-${doc.id}`,
+        title: doc.title,
+        file_path: doc.file_path,
+        type: 'product'
+    }));
+
+    const seriesDocs = seriesDownloads.map(doc => {
+        const storageBase = process.env.NEXT_PUBLIC_STORAGE_BASE_URL || "";
+        let finalPath = doc.file_path;
+        if (finalPath.startsWith("/downloads/")) {
+            finalPath = `${storageBase}${finalPath}`;
+        }
+
+        return {
+            id: `series-${doc.id}`,
+            title: doc.name,
+            file_path: finalPath,
+            type: 'series'
+        };
+    });
+
+    // Combine all documents
+    const allDocuments = [...productSpecificDocs, ...seriesDocs];
+
+    if (allDocuments.length === 0) return null;
 
     return (
         <section className="bg-[#09243d] text-white py-24 px-6 md:px-12 relative overflow-hidden">
@@ -41,7 +69,7 @@ const DownloadsSection = ({ product }) => {
 
                     {/* Documents List */}
                     <div className="space-y-4">
-                        {product.downloads.map((doc) => (
+                        {allDocuments.map((doc) => (
                             <a
                                 key={doc.id}
                                 href={doc.file_path}
@@ -53,9 +81,16 @@ const DownloadsSection = ({ product }) => {
                                     <div className="w-12 h-12 flex items-center justify-center rounded-lg bg-blue-500/20 text-blue-300 border border-blue-500/30">
                                         <FaFileAlt size={20} />
                                     </div>
-                                    <span className="text-white font-medium group-hover:text-cyan-300 transition-colors">
-                                        {doc.title}
-                                    </span>
+                                    <div className="flex flex-col">
+                                        <span className="text-white font-medium group-hover:text-cyan-300 transition-colors">
+                                            {doc.title}
+                                        </span>
+                                        {doc.type === 'series' && (
+                                            <span className="text-[10px] text-blue-400/60 uppercase tracking-widest font-bold">
+                                                Series Resource
+                                            </span>
+                                        )}
+                                    </div>
                                 </div>
                                 <div className="flex items-center gap-2 text-gray-400 group-hover:text-white transition-colors">
                                     <span className="text-xs font-bold tracking-widest uppercase">PDF</span>
