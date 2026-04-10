@@ -8,14 +8,14 @@ import { fetchProductsByCategory } from "@/lib/api";
 const categoryConfigs = {
     'injection-moulding-solutions': {
         features: [
-            { label: "Model Feature" },
+            // { label: "Model Feature" },
             { label: "Screen Size" },
-            { label: "Suitable for Machines" },
-            { label: "I/O Compatibility" },
-            { label: "Year of Release" },
+            { label: "Suitable For" },
+            { label: "I/O Capacity" },
+            // { label: "Year of Release" },
             { label: "Wi-Fi" },
         ],
-        filterLabels: ['Model Feature', 'Screen Size', 'Suitable for Machines', 'I/O Compatibility', 'Year of Release', 'Wi-Fi']
+        filterLabels: ['Screen Size', 'Suitable For', 'I/O Capacity', 'Wi-Fi']
     },
     'blow-moulding-solutions': {
         features: [
