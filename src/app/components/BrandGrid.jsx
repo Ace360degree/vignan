@@ -23,7 +23,8 @@ const brands = [
   { name: "TEDRICK", file: "Tedrick.jpeg" },
   { name: "RANASONS", file: "Ranasons.jpeg" },
   { name: "JAGMOHAN", file: "Jagmohan.jpeg" },
-  { name: "CMP", file: "CMP.jpeg" }
+  { name: "CMP", file: "CMP.jpeg" },
+  { name: "LTDEMAG", file: "LTDemag.jpeg" }
 ];
 
 export default function BrandGrid({ className = "" }) {

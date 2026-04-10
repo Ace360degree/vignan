@@ -80,7 +80,7 @@ const ComparisonSection = ({ product }) => {
                 return false;
             }
         }
-        
+
         return val;
     };
 
