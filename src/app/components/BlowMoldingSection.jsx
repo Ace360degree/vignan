@@ -88,7 +88,7 @@ const BlowMoldingSection = () => {
                                             </div>
 
                                             <p className="text-xs md:text-sm text-[#7cc6ff] mb-3 md:mb-4">
-                                                {product.display_subtitle}
+                                                {product.subtitle}
                                             </p>
 
                                             <ul className="text-xs md:text-sm text-white/90 space-y-1">
