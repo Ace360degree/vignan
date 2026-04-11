@@ -104,73 +104,80 @@ const VideoTutorialsPage = () => {
                         ))}
                     </div>
 
-                    {/* Video Grid */}
-                    {loading ? (
-                        <div className="flex justify-center py-20">
-                            <div className="w-12 h-12 border-4 border-[#8ed3e3]/20 border-t-[#8ed3e3] rounded-full animate-spin"></div>
-                        </div>
-                    ) : (
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-4">
-                            {filteredVideos.map((video) => (
-                                <div
-                                    key={video.id}
-                                    onClick={() => setSelectedVideo(video)}
-                                    className="group bg-[#0a1a2a]/40 backdrop-blur-md border border-[#1e293b] rounded-[1.5rem] overflow-hidden hover:border-[#8ed3e3]/30 transition-all duration-500 flex flex-col h-full cursor-pointer hover:shadow-[0_0_30px_rgba(142,211,227,0.1)]"
-                                >
-                                    {/* Thumbnail container */}
-                                    <div className="relative aspect-video overflow-hidden">
-                                        <Image
-                                            src={video.thumbnail_url}
-                                            alt={video.title}
-                                            fill
-                                            className="object-cover group-hover:scale-105 transition-transform duration-700"
-                                        />
-
-                                        {/* Video Tutorial Badge */}
-                                        <div className="absolute top-4 left-4 flex items-center gap-1.5 px-2.5 py-1 bg-black/40 backdrop-blur-md border border-white/20 rounded-md">
-                                            <FaPlay className="text-[8px] text-[#8ed3e3]" />
-                                            <span className="text-[9px] font-bold tracking-widest text-white uppercase">Video Tutorial</span>
-                                        </div>
-
-
-
-                                        <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                            <div className="w-16 h-16 bg-[#8ed3e3] rounded-full flex items-center justify-center shadow-xl transform scale-90 group-hover:scale-100 transition-transform duration-300">
-                                                <FaPlay className="text-[#02101c] text-xl ml-1" />
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    {/* Content */}
-                                    <div className="p-8 flex flex-col flex-grow items-start text-left">
-                                        <h3 className="text-lg font-bold mb-4 group-hover:text-[#8ed3e3] transition-colors leading-tight">
-                                            {video.title}
-                                        </h3>
-                                        <p className="text-gray-400 text-[13px] mb-8 line-clamp-2 flex-grow leading-relaxed font-medium">
-                                            {video.description}
-                                        </p>
-
-                                        <div className="w-full pt-6 border-t border-[#1e293b] flex items-center justify-between">
-                                            <span className="text-[10px] font-bold tracking-[0.1em] text-gray-500 uppercase">{video.series}</span>
-                                            <div className="flex gap-4">
-                                                {video.tags && video.tags.slice(0, 2).map(tag => (
-                                                    <span key={tag} className="text-[10px] font-bold tracking-[0.1em] text-[#8ed3e3] uppercase">
-                                                        {tag}
-                                                    </span>
-                                                ))}
-                                            </div>
-                                        </div>
-                                    </div>
+                    {/* Video Grid - Temporarily Hidden by user request */}
+                    {false && (
+                        <>
+                            {loading ? (
+                                <div className="flex justify-center py-20">
+                                    <div className="w-12 h-12 border-4 border-[#8ed3e3]/20 border-t-[#8ed3e3] rounded-full animate-spin"></div>
                                 </div>
-                            ))}
-                        </div>
+                            ) : (
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-4">
+                                    {filteredVideos.map((video) => (
+                                        <div
+                                            key={video.id}
+                                            onClick={() => setSelectedVideo(video)}
+                                            className="group bg-[#0a1a2a]/40 backdrop-blur-md border border-[#1e293b] rounded-[1.5rem] overflow-hidden hover:border-[#8ed3e3]/30 transition-all duration-500 flex flex-col h-full cursor-pointer hover:shadow-[0_0_30px_rgba(142,211,227,0.1)]"
+                                        >
+                                            {/* Thumbnail container */}
+                                            <div className="relative aspect-video overflow-hidden">
+                                                <Image
+                                                    src={video.thumbnail_url}
+                                                    alt={video.title}
+                                                    fill
+                                                    className="object-cover group-hover:scale-105 transition-transform duration-700"
+                                                />
+
+                                                {/* Video Tutorial Badge */}
+                                                <div className="absolute top-4 left-4 flex items-center gap-1.5 px-2.5 py-1 bg-black/40 backdrop-blur-md border border-white/20 rounded-md">
+                                                    <FaPlay className="text-[8px] text-[#8ed3e3]" />
+                                                    <span className="text-[9px] font-bold tracking-widest text-white uppercase">Video Tutorial</span>
+                                                </div>
+
+                                                <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                                    <div className="w-16 h-16 bg-[#8ed3e3] rounded-full flex items-center justify-center shadow-xl transform scale-90 group-hover:scale-100 transition-transform duration-300">
+                                                        <FaPlay className="text-[#02101c] text-xl ml-1" />
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            {/* Content */}
+                                            <div className="p-8 flex flex-col flex-grow items-start text-left">
+                                                <h3 className="text-lg font-bold mb-4 group-hover:text-[#8ed3e3] transition-colors leading-tight">
+                                                    {video.title}
+                                                </h3>
+                                                <p className="text-gray-400 text-[13px] mb-8 line-clamp-2 flex-grow leading-relaxed font-medium">
+                                                    {video.description}
+                                                </p>
+
+                                                <div className="w-full pt-6 border-t border-[#1e293b] flex items-center justify-between">
+                                                    <span className="text-[10px] font-bold tracking-[0.1em] text-gray-500 uppercase">{video.series}</span>
+                                                    <div className="flex gap-4">
+                                                        {video.tags && video.tags.slice(0, 2).map(tag => (
+                                                            <span key={tag} className="text-[10px] font-bold tracking-[0.1em] text-[#8ed3e3] uppercase">
+                                                                {tag}
+                                                            </span>
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+
+                            {filteredVideos.length === 0 && !loading && (
+                                <div className="text-center py-20 text-gray-500 italic">
+                                    No tutorials found matching your criteria.
+                                </div>
+                            )}
+                        </>
                     )}
 
-                    {filteredVideos.length === 0 && !loading && (
-                        <div className="text-center py-20 text-gray-500 italic">
-                            No tutorials found matching your criteria.
-                        </div>
-                    )}
+                    {/* Placeholder when videos are hidden */}
+                    <div className="text-center py-20 bg-[#0a1a2a]/20 rounded-3xl border border-dashed border-[#1e293b]">
+                        <p className="text-gray-500 italic">Video Tutorials are currently unavailable. Please check back later.</p>
+                    </div>
                 </div>
             </section>
 
