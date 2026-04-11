@@ -14,6 +14,7 @@ class Product extends Model
         'name',
         'model',
         'subtitle',
+        'display_subtitle',
         'tagline',
         'badge',
         'list_badge',

@@ -3,28 +3,40 @@ import Image from "next/image";
 export default function WhyVignan() {
   const features = [
     {
-      icon: "/images/icon-cost.png",
-      title: "Cost-effective,\n reliable solutions",
+      icon: "/images/whyvignan/1.png",
+      title: "35+ Years Expertise",
     },
     {
-      icon: "/images/icon-handshake.png",
-      title: "Trusted by top OEMs \n and machine builders",
+      icon: "/images/whyvignan/2.png",
+      title: "No Forced Upgrades",
     },
     {
-      icon: "/images/icon-support.png",
-      title: "Engineering excellence \n with local support",
+      icon: "/images/whyvignan/3.png",
+      title: "Euromap67 \n Compatible Systems",
     },
     {
-      icon: "/images/india.png",
-      title: "Made in India, Built \n for Industry",
+      icon: "/images/whyvignan/4.png",
+      title: "High-Speed \n Performance Control",
     },
     {
-      icon: "/images/support.png",
-      title: "Long-Term Support & \n Stability",
+      icon: "/images/whyvignan/5.png",
+      title: "Rugged & Easy Controls",
     },
     {
-      icon: "/images/speed.png",
-      title: "High-Speed Precision \n Control",
+      icon: "/images/whyvignan/6.png",
+      title: "15+ Years \n Service & Reliability",
+    },
+    {
+      icon: "/images/whyvignan/7.png",
+      title: "Fast Service Support",
+    },
+    {
+      icon: "/images/whyvignan/8.png",
+      title: "Remote reprogramming via \n USB & WiFi capability",
+    },
+    {
+      icon: "/images/whyvignan/9.png",
+      title: "Made in India \n Engineering",
     },
   ];
 
