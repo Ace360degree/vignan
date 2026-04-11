@@ -92,11 +92,11 @@ const whyChooseItems = [
 const matchedSolutionsData = [
     {
         application: "Injection Molding",
-        models: "SG101, SV121, SV84, SS57, SUPER, FLEXEM"
+        models: "SG101, SV121, SV84, SS57, SUPER, SSB"
     },
     {
         application: "Blow Molding",
-        models: "FLEXEM SERIES, SG101, SS57"
+        models: "FLEXEM SERIES, SSB"
     },
     {
         application: "Packaging Automation",
