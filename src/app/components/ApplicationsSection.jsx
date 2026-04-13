@@ -7,32 +7,32 @@ export default function ApplicationsSection() {
   const applications = [
     {
       title: "Injection Molding",
-      image: "/images/product-main/injection-molding.png",
+      image: "/images/product-main/Vignan Proven Legacy/1.png",
       icon: "/images/product-main/factory.png",
       bgColor: "#d7b264",
     },
     {
       title: "Blow Molding",
-      image: "/images/product-main/blow-moluding.png",
+      image: "/images/product-main/Vignan Proven Legacy/2.png",
       icon: "/images/product-main/wind.png",
       bgColor: "#d7b264",
     },
     {
       title: "Rubber Molding",
-      image: "/images/product-main/rubber-molding.png",
+      image: "/images/product-main/Vignan Proven Legacy/3.png",
       icon: "/images/product-main/factory.png",
       bgColor: "#d7b264",
     },
     {
       title: "Packaging Automation",
-      image: "/images/product-main/packaging-automation.png",
+      image: "/images/product-main/Vignan Proven Legacy/4.png",
       icon: "/images/product-main/pack.png",
       bgColor: "#d7b264",
     },
 
     {
       title: "Tool Processing",
-      image: "/images/product-main/tool-processing.png",
+      image: "/images/product-main/Vignan Proven Legacy/5.png",
       icon: "/images/product-main/gears.png",
       bgColor: "#d7b264",
     },
