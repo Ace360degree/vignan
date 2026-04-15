@@ -1,5 +1,6 @@
 import React from 'react'
 import InjectionMoldingHero from '../components/InjectionMoldingHero'
+import MachineVariantsSection from '../components/MachineVariantsSection'
 import VisionCards from '../components/VisionCards'
 import InjectionMoldingSection from '../components/InjectionMoldingSection'
 import InjectionSmartControlSection from '../components/InjectionSmartControlSection'
@@ -13,6 +14,7 @@ const page = () => {
     return (
         <div className='font-outfit'>
             <InjectionMoldingHero />
+            <MachineVariantsSection />
             <VisionCards />
             <InjectionMoldingSection />
             <InjectionSmartControlSection />
