@@ -7,6 +7,8 @@ import WhyChooseVignanGrid from "@/app/components/WhyChooseVignanGrid";
 import ProductAssistanceForm from "@/app/components/ProductAssistanceForm";
 import MatchedSolutionsTable from "@/app/components/MatchedSolutionsTable";
 import IndustriesSection from "@/app/components/IndustriesSection";
+import CoreApplicationAreasSection from "@/app/components/CoreApplicationAreasSection";
+import CapabilityDrivenSection from "@/app/components/CapabilityDrivenSection";
 import {
     LuSettings2,
     LuWind,
@@ -116,8 +118,8 @@ export default function ApplicationsPage() {
                 badge="PRECISION AUTOMATION SOLUTIONS"
                 title={<>Applications Powered by <span className="text-[#8ed3e3]">Precision Automation</span></>}
                 description={[
-                    "vignan electronics enables machine builders, oems, and factories to achieve higher productivity, better process control, and long-term reliability across a wide range of industrial applications.",
-                    "From plastics processing to hydraulic machinery, our controllers, HMIs, driver cards, and retrofit systems deliver stable, intelligent automation performance."
+                    "From machine control to real-time monitoring, Vignan systems are designed to enhance performance, improve efficiency, and bring intelligence to industrial operations.",
+                    "From plastics processing to rubber moulding machinery, our controllers, HMIs, driver cards, and retrofit systems deliver stable, intelligent automation performance."
                 ]}
                 primaryBtn={{
                     text: "EXPLORE HOW VIGNAN SUPPORTS YOUR INDUSTRY.",
@@ -130,9 +132,13 @@ export default function ApplicationsPage() {
                 showStats={false}
             />
 
-            <IndustrialApplicationsGrid id="industries" items={applicationItems} />
+            <CoreApplicationAreasSection />
 
-            <WhyChooseVignanGrid items={whyChooseItems} />
+            <CapabilityDrivenSection />
+
+            {/* <IndustrialApplicationsGrid id="industries" items={applicationItems} /> */}
+
+            {/* <WhyChooseVignanGrid items={whyChooseItems} /> */}
 
             <MatchedSolutionsTable data={matchedSolutionsData} />
 
