@@ -16,7 +16,7 @@ const cards = [
         title: "Machine Automation",
         description:
             "Automating machine functions to reduce manual dependency and improve speed.",
-        image: "/images/application/corecard2.jpeg",
+        image: "/images/application/3.png",
         icon: "/images/application/core2.png",
         tags: ["Injection & Blow Moulding Automation", "Sequential Control Logic", "Robotics Integration"],
     },
@@ -24,7 +24,7 @@ const cards = [
         title: "Monitoring & Diagnostics",
         description:
             "Real-time visibility into machine performance and production output.",
-        image: "/images/application/corecard3.jpeg",
+        image: "/images/application/4.png",
         icon: "/images/application/core3.png",
         tags: ["Production Monitoring", "Alarm Systems", "Fault Detection"],
     },
@@ -32,7 +32,7 @@ const cards = [
         title: "System Integration",
         description:
             "Seamless integration with existing machines and factory systems.",
-        image: "/images/application/corecard4.jpeg",
+        image: "/images/application/5.png",
         icon: "/images/application/core4.png",
         tags: ["PLC / HMI Integration", "Sensor & Actuator Integration", "Legacy Machine Upgrades"],
     },
@@ -40,7 +40,7 @@ const cards = [
         title: "Custom Control Solutions",
         description:
             "Tailored automation logic built specifically for your machine requirements.",
-        image: "/images/application/corecard5.jpeg",
+        image: "/images/application/6.png",
         icon: "/images/application/core5.png",
         tags: ["Custom-PLC Programming", "Machine-Specific Tuning", "OEM-Level Customization"],
     },
@@ -48,7 +48,7 @@ const cards = [
         title: "Remote Monitor & IoT Connect",
         description:
             "Enable real-time remote access, data tracking, and machine connectivity for smarter and more efficient operations.",
-        image: "/images/application/corecard6.jpeg",
+        image: "/images/application/7.png",
         icon: "/images/application/core6.png",
         tags: ["Remote Machine Monitoring", "Cloud Data Access", "IoT Integration", "Mobile Dashboard"],
     },
@@ -299,8 +299,8 @@ export default function CoreApplicationAreasSection() {
 
                 /* Description */
                 .core-card-desc {
-                    font-size: 13.5px;
-                    color: rgba(255, 255, 255, 0.70);
+                    font-size: 14px;
+                    color: #ffffff;
                     line-height: 1.65;
                     margin: 0;
                 }
