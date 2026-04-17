@@ -77,32 +77,32 @@ export default function Footer() {
               OEMs globally.
             </p>
             <div className="flex space-x-2 text-lg">
-              <Link href="#" aria-label="LinkedIn">
+              <Link href="https://www.linkedin.com/in/brij-lavu/" aria-label="LinkedIn">
                 <img
                   src="/images/linkedin.png"
                   alt="LinkedIn"
-                  className="w-8 h-8 cursor-pointer"
+                  className="w-8 h-8 cursor-pointer transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.8)] hover:scale-110"
                 />
               </Link>
-              <Link href="#" aria-label="Instagram">
+              <Link href="https://www.instagram.com/vignan.026/" aria-label="Instagram">
                 <img
                   src="/images/instagram.png"
                   alt="Instagram"
-                  className="w-8 h-8 cursor-pointer"
+                  className="w-8 h-8 cursor-pointer transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.8)] hover:scale-110"
                 />
               </Link>
-              <Link href="#" aria-label="Facebook">
+              <Link href="https://www.facebook.com/profile.php?id=61568850713498" aria-label="Facebook">
                 <img
                   src="/images/facebook.png"
                   alt="Facebook"
-                  className="w-8 h-8 cursor-pointer"
+                  className="w-8 h-8 cursor-pointer transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.8)] hover:scale-110"
                 />
               </Link>
-              <Link href="#" aria-label="YouTube">
+              <Link href="https://www.youtube.com/@Vignan26" aria-label="YouTube">
                 <img
                   src="/images/youtube.png"
                   alt="YouTube"
-                  className="w-8 h-8 cursor-pointer"
+                  className="w-8 h-8 cursor-pointer transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.8)] hover:scale-110"
                 />
               </Link>
             </div>
@@ -196,6 +196,12 @@ export default function Footer() {
               <Phone className="text-[#D7B264] shrink-0" size={20} />
               <Link href="tel:+9102240030193" className="text-sm underline hover:text-yellow-400">
                 +91 022 40030193
+              </Link>
+            </div>
+            <div className="flex items-center gap-3 mt-2 border-t border-gray-700/50 pt-4">
+              <MapPin className="text-[#D7B264] shrink-0" size={20} />
+              <Link href="https://maps.app.goo.gl/xe836sXvbkHpeySE9" target="_blank" rel="noopener noreferrer" className="text-sm hover:text-yellow-400 font-medium text-[#8ED3E3] transition-colors">
+                View on Google Maps
               </Link>
             </div>
           </div>
