@@ -77,28 +77,28 @@ export default function Footer() {
               OEMs globally.
             </p>
             <div className="flex space-x-2 text-lg">
-              <Link href="https://www.linkedin.com/in/brij-lavu/" aria-label="LinkedIn">
+              <Link href="https://www.linkedin.com/in/brij-lavu/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
                 <img
                   src="/images/linkedin.png"
                   alt="LinkedIn"
                   className="w-8 h-8 cursor-pointer transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.8)] hover:scale-110"
                 />
               </Link>
-              <Link href="https://www.instagram.com/vignan.026/" aria-label="Instagram">
+              <Link href="https://www.instagram.com/vignan.026/" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
                 <img
                   src="/images/instagram.png"
                   alt="Instagram"
                   className="w-8 h-8 cursor-pointer transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.8)] hover:scale-110"
                 />
               </Link>
-              <Link href="https://www.facebook.com/profile.php?id=61568850713498" aria-label="Facebook">
+              <Link href="https://www.facebook.com/profile.php?id=61568850713498" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
                 <img
                   src="/images/facebook.png"
                   alt="Facebook"
                   className="w-8 h-8 cursor-pointer transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.8)] hover:scale-110"
                 />
               </Link>
-              <Link href="https://www.youtube.com/@Vignan26" aria-label="YouTube">
+              <Link href="https://www.youtube.com/@Vignan26" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
                 <img
                   src="/images/youtube.png"
                   alt="YouTube"
