@@ -48,7 +48,7 @@ const DownloadsSection = ({ product, seriesDownloads = [] }) => {
                         <img
                             src={product.download_image || product.image}
                             alt={product.name}
-                            className="w-full h-[700px] object-contain drop-shadow-2xl transition-transform duration-700 group-hover:scale-105"
+                            className="w-full h-[700px] object-contain drop-shadow-2xl transform-gpu scale-120 origin-center transition-all duration-700"
                         />
                     </div>
                 </div>
