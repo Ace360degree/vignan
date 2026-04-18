@@ -8,7 +8,7 @@ const productRange = [
         id: "01",
         icon: <FaBolt />,
         title: "Proportional Amplifier Cards",
-        image: "/images/edriver-cards/cards/amplifiercard.png",
+        image: "/images/edriver-cards/cards/Amplifier.png",
         headline: "For linear amplification and PWM control with or without feedback.",
         description: "Engineered for precision valve management, these cards deliver stable, low-noise amplification suitable for high-performance hydraulic controls.",
         capabilities: [
@@ -24,7 +24,7 @@ const productRange = [
         id: "02",
         icon: <FaPowerOff />,
         title: "Relay Driver Cards",
-        image: "/images/edriver-cards/cards/relaydrivercard.png",
+        image: "/images/edriver-cards/cards/Relay.png",
         headline: "Reliable ON/OFF switching for industrial machine operations.",
         description: "Designed for applications requiring durable relay control, these cards provide consistent output switching even under high-load cycles.",
         capabilities: [
@@ -39,7 +39,7 @@ const productRange = [
         id: "03",
         icon: <FaSignal />,
         title: "Transistor Driver Cards",
-        image: "/images/edriver-cards/cards/transistordrivercard.png",
+        image: "/images/edriver-cards/cards/Transistor.png",
         headline: "Stable, high-response current-driven control.",
         description: "These cards offer smooth, consistent current output ideal for systems requiring load current driving and fast response characteristics.",
         capabilities: [
@@ -54,7 +54,7 @@ const productRange = [
         id: "04",
         icon: <FaWaveSquare />,
         title: "Triac Driver Cards",
-        image: "/images/edriver-cards/cards/triacdrivercard.png",
+        image: "/images/edriver-cards/cards/Triac Driver Cards.png",
         headline: "High-frequency ON/OFF switching for AC-powered systems.",
         description: "Built for rapidly switching AC loads, these cards maintain reliability and performance even under demanding operating conditions.",
         capabilities: [
