@@ -17,8 +17,8 @@ export default function HeroSection({ product }) {
                     {/* Badge */}
                     <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full border border-white/20 bg-white/5 backdrop-blur-sm">
                         <span className="w-1.5 h-1.5 rounded-full bg-yellow-400" />
-                        <span className="text-white text-[10px] font-bold tracking-[0.2em] uppercase">
-                            Injection Molding Controllers
+                        <span className="text-white text-xs md:text-sm font-bold tracking-[0.2em] uppercase">
+                            {product.badge || product.category?.name || "Injection Molding Controllers"}
                         </span>
                     </div>
 
