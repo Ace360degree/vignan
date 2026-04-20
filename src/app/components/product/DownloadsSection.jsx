@@ -68,7 +68,7 @@ const DownloadsSection = ({ product, seriesDownloads = [] }) => {
                     </div>
 
                     {/* Documents List */}
-                    <div className="space-y-4">
+                    <div className="space-y-4 max-h-[400px] overflow-y-auto pr-2 custom-scrollbar">
                         {allDocuments.map((doc) => (
                             <a
                                 key={doc.id}
