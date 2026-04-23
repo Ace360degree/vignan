@@ -1,8 +1,9 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import { FaFilePdf, FaDownload } from "react-icons/fa";
+import DownloadFormModal from "./DownloadFormModal";
 
 const downloadItems = [
     {
@@ -32,6 +33,26 @@ const downloadItems = [
 ];
 
 const RetrofitDownloads = () => {
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [selectedDownload, setSelectedDownload] = useState(null);
+
+    const handleDownloadClick = (doc) => {
+        setSelectedDownload({
+            name: doc.title,
+            file_path: doc.link
+        });
+        setIsModalOpen(true);
+    };
+
+    const handleFormSubmitSuccess = () => {
+        if (selectedDownload && selectedDownload.file_path !== "#") {
+            window.open(selectedDownload.file_path, "_blank");
+            setIsModalOpen(false);
+        } else {
+            setIsModalOpen(false);
+        }
+    };
+
     return (
         <section className="bg-[#02101c] py-20 px-6">
             <div className="max-w-7xl mx-auto">
@@ -70,15 +91,15 @@ const RetrofitDownloads = () => {
                                         {item.description}
                                     </p>
                                 </div>
-                                <a
-                                    href={item.link}
+                                <button
+                                    onClick={() => handleDownloadClick(item)}
                                     className="flex items-center gap-3 text-white text-sm font-bold mt-auto group/btn transition-all"
                                 >
                                     <span className="group-hover/btn:underline flex items-center gap-2">
                                         download PDF
                                         <FaDownload className="text-cyan-400 text-xs" />
                                     </span>
-                                </a>
+                                </button>
                             </div>
                         ))}
                     </div>
@@ -107,6 +128,12 @@ const RetrofitDownloads = () => {
                     </button>
                 </div>
             </div>
+            <DownloadFormModal
+                isOpen={isModalOpen}
+                onClose={() => setIsModalOpen(false)}
+                download={selectedDownload}
+                onSubmitSuccess={handleFormSubmitSuccess}
+            />
         </section>
     );
 };

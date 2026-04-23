@@ -1,12 +1,16 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { FaFileAlt, FaDownload } from "react-icons/fa";
+import DownloadFormModal from "../DownloadFormModal";
 
 const DownloadsSection = ({ product, seriesDownloads = [] }) => {
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [selectedDownload, setSelectedDownload] = useState(null);
+
     if (!product) return null;
 
-    // Normalize and merge downloads
+    // ... (rest of normalization logic remains same)
     const productSpecificDocs = (product.downloads || []).map(doc => ({
         id: `prod-${doc.id}`,
         title: doc.title,
@@ -29,8 +33,19 @@ const DownloadsSection = ({ product, seriesDownloads = [] }) => {
         };
     });
 
-    // Combine all documents
     const allDocuments = [...productSpecificDocs, ...seriesDocs];
+
+    const handleDownloadClick = (doc) => {
+        setSelectedDownload(doc);
+        setIsModalOpen(true);
+    };
+
+    const handleFormSubmitSuccess = () => {
+        if (selectedDownload) {
+            window.open(selectedDownload.file_path, "_blank");
+            setIsModalOpen(false);
+        }
+    };
 
     if (allDocuments.length === 0) return null;
 
@@ -70,18 +85,16 @@ const DownloadsSection = ({ product, seriesDownloads = [] }) => {
                     {/* Documents List */}
                     <div className="space-y-4 max-h-[400px] overflow-y-auto pr-2 custom-scrollbar">
                         {allDocuments.map((doc) => (
-                            <a
+                            <button
                                 key={doc.id}
-                                href={doc.file_path}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-center justify-between p-5 rounded-xl border border-blue-500/20 bg-blue-900/10 hover:bg-blue-500/20 hover:border-blue-500/40 transition-all duration-300 group"
+                                onClick={() => handleDownloadClick(doc)}
+                                className="w-full flex items-center justify-between p-5 rounded-xl border border-blue-500/20 bg-blue-900/10 hover:bg-blue-500/20 hover:border-blue-500/40 transition-all duration-300 group"
                             >
                                 <div className="flex items-center gap-4">
                                     <div className="w-12 h-12 flex items-center justify-center rounded-lg bg-blue-500/20 text-blue-300 border border-blue-500/30">
                                         <FaFileAlt size={20} />
                                     </div>
-                                    <div className="flex flex-col">
+                                    <div className="flex flex-col text-left">
                                         <span className="text-white font-medium group-hover:text-cyan-300 transition-colors">
                                             {doc.title}
                                         </span>
@@ -96,7 +109,7 @@ const DownloadsSection = ({ product, seriesDownloads = [] }) => {
                                     <span className="text-xs font-bold tracking-widest uppercase">PDF</span>
                                     <FaDownload size={16} />
                                 </div>
-                            </a>
+                            </button>
                         ))}
                     </div>
 
@@ -108,6 +121,12 @@ const DownloadsSection = ({ product, seriesDownloads = [] }) => {
                     </div>
                 </div>
             </div>
+            <DownloadFormModal
+                isOpen={isModalOpen}
+                onClose={() => setIsModalOpen(false)}
+                download={selectedDownload}
+                onSubmitSuccess={handleFormSubmitSuccess}
+            />
         </section>
     );
 };

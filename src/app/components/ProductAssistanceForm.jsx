@@ -14,13 +14,12 @@ const ProductAssistanceForm = ({
     selectOptions = [
         "Injection Molding Machine",
         "Blow Molding Machine",
-        "Hydraulic Press",
         "Packaging Machine",
         "Other"
     ]
 }) => {
     return (
-        <section className="relative w-full py-28 px-6 bg-gradient-to-b from-[#061629] via-[#071d33] to-[#061629] overflow-hidden">
+        <section id="request-quote" className="relative w-full py-28 px-6 bg-gradient-to-b from-[#061629] via-[#071d33] to-[#061629] overflow-hidden">
 
             {/* Background glow */}
             <div className="absolute inset-0 pointer-events-none">

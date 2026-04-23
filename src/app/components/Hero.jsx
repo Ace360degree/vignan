@@ -10,17 +10,17 @@ import MobileSlider from "./MobileSlider";
 
 const Hero = () => {
   const products = [
-    "/images/homepage/final/sg101 + iob 32.png",
-    "/images/homepage/final/sg12 and ob 40.png",
-    "/images/homepage/final/ss57 and iob 32.png",
-    "/images/homepage/final/sv 121 & iob 40.png",
-    "/images/homepage/final/sv7 and sv7 iob.png",
-    "/images/homepage/final/sv84 and sv84 iob.png",
-    "/images/homepage/final/sa50.png",
-    "/images/homepage/final/ssb.png",
-    "/images/homepage/final/super.png",
-    "/images/homepage/final/FLEXEM Single Station Screen and flexem iob.png",
-    "/images/homepage/final/FLEXEM Double Station Station Screen and flexem iob.png",
+    { img: "/images/homepage/final/sg101 + iob 32.png", href: "/product/1" },
+    { img: "/images/homepage/final/sg12 and ob 40.png", href: "/product/18" },
+    { img: "/images/homepage/final/ss57 and iob 32.png", href: "/product/6" },
+    { img: "/images/homepage/final/sv 121 & iob 40.png", href: "/product/2" },
+    { img: "/images/homepage/final/sv7 and sv7 iob.png", href: "/product/19" },
+    { img: "/images/homepage/final/sv84 and sv84 iob.png", href: "/product/5" },
+    { img: "/images/homepage/final/sa50.png", href: "/product/20" },
+    { img: "/images/homepage/final/ssb.png", href: "/product/7" },
+    { img: "/images/homepage/final/super.png", href: "/product/3" },
+    { img: "/images/homepage/final/FLEXEM Single Station Screen and flexem iob.png", href: "/product/4" },
+    { img: "/images/homepage/final/FLEXEM Double Station Station Screen and flexem iob.png", href: "/product/29" },
   ];
 
   return (
@@ -54,19 +54,19 @@ const Hero = () => {
                 pagination={{ clickable: true }}
                 className="h-full w-full custom-hero-swiper"
               >
-                {products.map((img, i) => (
+                {products.map((item, i) => (
                   <SwiperSlide key={i}>
-                    <div className="relative w-full h-full flex items-center justify-center">
-                      <div className="relative w-[100%] h-[100%]">
+                    <Link href={item.href} className="relative w-full h-full flex items-center justify-center block cursor-pointer group/product">
+                      <div className="relative w-[100%] h-[100%] transition-transform duration-500 group-hover/product:scale-[1.02]">
                         <Image
-                          src={img}
+                          src={item.img}
                           alt={`Product ${i + 1}`}
                           fill
                           className="p-4 object-contain drop-shadow-[0_0_10px_rgba(0,255,255,0.6)] scale-[1.0]"
                           priority
                         />
                       </div>
-                    </div>
+                    </Link>
                   </SwiperSlide>
                 ))}
               </Swiper>

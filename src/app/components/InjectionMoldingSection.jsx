@@ -4,10 +4,13 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { fetchProductsByCategory } from "@/lib/api";
+import DownloadFormModal from "./DownloadFormModal";
 
 const InjectionMoldingSection = () => {
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [selectedDownload, setSelectedDownload] = useState(null);
 
     useEffect(() => {
         const loadProducts = async () => {
@@ -24,6 +27,18 @@ const InjectionMoldingSection = () => {
         };
         loadProducts();
     }, []);
+
+    const handleDownloadClick = (download) => {
+        setSelectedDownload(download);
+        setIsModalOpen(true);
+    };
+
+    const handleFormSubmitSuccess = () => {
+        if (selectedDownload) {
+            window.open(selectedDownload.file_path, "_blank");
+            setIsModalOpen(false);
+        }
+    };
 
     return (
         <section id="products" className="relative bg-[radial-gradient(circle_at_center,#061023,#072138)] text-white py-12 md:py-24 px-4 md:px-12 overflow-hidden">
@@ -51,8 +66,7 @@ const InjectionMoldingSection = () => {
                 ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
                         {products.map((product) => (
-                            <Link
-                                href={`/product/${product.id}`}
+                            <div
                                 key={product.id}
                                 className="group relative rounded-2xl transition-all duration-300 hover:-translate-y-1"
                             >
@@ -99,31 +113,39 @@ const InjectionMoldingSection = () => {
 
                                         {/* Buttons */}
                                         <div className="flex flex-col sm:flex-row gap-2 md:gap-4 mt-4 md:mt-6">
-                                            <button className="theme-btn tracking-widest text-[10px] md:text-sm px-3 md:px-7 py-1.5 md:py-2 text-center whitespace-nowrap">
+                                            <Link href={`/product/${product.id}`} className="theme-btn tracking-widest text-[10px] md:text-sm px-3 md:px-7 py-1.5 md:py-2 text-center whitespace-nowrap">
                                                 VIEW DETAILS
+                                            </Link>
+                                            <button
+                                                className="px-3 md:px-5 py-1.5 md:py-4 text-[10px] md:text-xs rounded-full border border-white/40 text-white tracking-widest hover:opacity-90 hover:scale-105 active:scale-95 text-center whitespace-nowrap"
+                                                onClick={(e) => {
+                                                    e.preventDefault();
+                                                    if (product.downloads && product.downloads.length > 0) {
+                                                        handleDownloadClick(product.downloads[0]);
+                                                    } else {
+                                                        window.location.href = `/product/${product.id}#technical-documents`;
+                                                    }
+                                                }}
+                                            >
+                                                DOWNLOAD PDF
                                             </button>
-                                            {product.downloads && product.downloads.length > 0 && (
-                                                <button
-                                                    className="px-3 md:px-5 py-1.5 md:py-4 text-[10px] md:text-xs rounded-full border border-white/40 text-white tracking-widest hover:opacity-90 hover:scale-105 active:scale-95 text-center whitespace-nowrap"
-                                                    onClick={(e) => {
-                                                        e.preventDefault();
-                                                        window.open(product.downloads[0].file_path, '_blank');
-                                                    }}
-                                                >
-                                                    DOWNLOAD PDF
-                                                </button>
-                                            )}
                                         </div>
                                     </div>
 
                                     {/* Inner Glow */}
                                     <div className="absolute top-0 right-0 w-40 h-40 bg-white/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
                                 </div>
-                            </Link>
+                            </div>
                         ))}
                     </div>
                 )}
             </div>
+            <DownloadFormModal
+                isOpen={isModalOpen}
+                onClose={() => setIsModalOpen(false)}
+                download={selectedDownload}
+                onSubmitSuccess={handleFormSubmitSuccess}
+            />
         </section>
     );
 };

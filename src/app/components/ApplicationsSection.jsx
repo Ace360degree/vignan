@@ -73,7 +73,7 @@ export default function ApplicationsSection() {
                 src={app.image}
                 alt={app.title}
                 fill
-                className="object-cover"
+                className="object-cover transition-transform duration-500 group-hover:scale-110"
                 unoptimized
               />
 

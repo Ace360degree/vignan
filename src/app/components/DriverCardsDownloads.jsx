@@ -1,8 +1,9 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import { FaFileAlt, FaDownload } from "react-icons/fa";
+import DownloadFormModal from "./DownloadFormModal";
 
 const downloadItems = [
     {
@@ -38,6 +39,23 @@ const downloadItems = [
 ];
 
 const DriverCardsDownloads = () => {
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [selectedDownload, setSelectedDownload] = useState(null);
+
+    const handleDownloadClick = (doc) => {
+        setSelectedDownload(doc);
+        setIsModalOpen(true);
+    };
+
+    const handleFormSubmitSuccess = () => {
+        if (selectedDownload && selectedDownload.file_path !== "#") {
+            window.open(selectedDownload.file_path, "_blank");
+            setIsModalOpen(false);
+        } else {
+            setIsModalOpen(false);
+        }
+    };
+
     return (
         <section className="bg-[#02101c] text-white py-24 px-6 md:px-12 relative overflow-hidden">
             {/* Subtle Background Accent */}
@@ -78,18 +96,16 @@ const DriverCardsDownloads = () => {
                     {/* Documents List */}
                     <div className="space-y-4">
                         {downloadItems.map((doc) => (
-                            <a
+                            <button
                                 key={doc.id}
-                                href={doc.file_path}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-center justify-between p-4 md:p-5 rounded-2xl border border-blue-500/20 bg-[#051625] hover:bg-blue-500/10 hover:border-cyan-500/40 transition-all duration-300 group"
+                                onClick={() => handleDownloadClick(doc)}
+                                className="w-full flex items-center justify-between p-4 md:p-5 rounded-2xl border border-blue-500/20 bg-[#051625] hover:bg-blue-500/10 hover:border-cyan-500/40 transition-all duration-300 group"
                             >
                                 <div className="flex items-center gap-4">
                                     <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-blue-900/40 text-[#8ed3e3] border border-blue-500/20 group-hover:bg-cyan-500 group-hover:text-[#02101c] transition-all duration-500">
                                         <FaFileAlt size={20} />
                                     </div>
-                                    <div className="flex flex-col">
+                                    <div className="flex flex-col text-left">
                                         <span className="text-white font-bold text-sm md:text-base group-hover:text-[#8ed3e3] transition-colors font-outfit">
                                             {doc.title}
                                         </span>
@@ -102,7 +118,7 @@ const DriverCardsDownloads = () => {
                                     <span className="text-[10px] font-bold tracking-widest uppercase">PDF</span>
                                     <FaDownload size={14} />
                                 </div>
-                            </a>
+                            </button>
                         ))}
                     </div>
 
@@ -114,6 +130,12 @@ const DriverCardsDownloads = () => {
                     </div>
                 </div>
             </div>
+            <DownloadFormModal
+                isOpen={isModalOpen}
+                onClose={() => setIsModalOpen(false)}
+                download={selectedDownload}
+                onSubmitSuccess={handleFormSubmitSuccess}
+            />
         </section>
     );
 };

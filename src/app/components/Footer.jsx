@@ -198,7 +198,7 @@ export default function Footer() {
                 +91 022 40030193
               </Link>
             </div>
-            <div className="flex items-center gap-3 mt-2 border-t border-gray-700/50 pt-4">
+            <div className="flex items-center gap-3">
               <MapPin className="text-[#D7B264] shrink-0" size={20} />
               <Link href="https://maps.app.goo.gl/xe836sXvbkHpeySE9" target="_blank" rel="noopener noreferrer" className="text-sm hover:text-yellow-400 font-medium text-[#8ED3E3] transition-colors">
                 View on Google Maps
@@ -256,6 +256,16 @@ export default function Footer() {
         {/* === Bottom Footer === */}
         <div className="mt-8 border-t border-gray-700 pt-4 flex flex-col md:flex-row justify-between items-center text-xs gap-2 text-[#8ED3E3]">
           <p>© {new Date().getFullYear()} Vignan Electronics Pvt. Ltd. All rights reserved.</p>
+          <div className="md:text-right">
+            <Link
+              href="https://ace360degree.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-yellow-400 transition-colors"
+            >
+              Managed by <span className="text-[#D7B264] font-medium">Ace 360°</span> – Web Design, Development & SEO Agency in India
+            </Link>
+          </div>
           <div className="space-x-4 hidden">
             <Link href="#" className="hover:text-yellow-400 transition-colors">
               Terms of Use
