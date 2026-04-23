@@ -48,77 +48,15 @@ const VideoShowcase = () => {
                     </h2>
                 </div>
 
-                {/* Bento Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {/* 1. Top Left */}
-                    <div
-                        onClick={() => setSelectedVideo(videos[0].url)}
-                        className="relative aspect-video rounded-2xl overflow-hidden cursor-pointer group border border-white/10"
-                    >
-                        <Image src={videos[0].thumbnail} alt={videos[0].title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
-                        <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors" />
-                        <div className="absolute inset-0 flex items-center justify-center">
-                            <div className="w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/30 group-hover:scale-110 transition-transform">
-                                <FaPlay className="text-white ml-1" size={24} />
-                            </div>
-                        </div>
+                {/* Videos hidden as per request */}
+                <div className="relative py-20 px-8 rounded-3xl border border-dashed border-white/20 bg-white/5 backdrop-blur-sm flex flex-col items-center justify-center text-center">
+                    <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mb-6 border border-white/10">
+                        <FaPlay className="text-white/20" size={24} />
                     </div>
-
-                    {/* 3. Top Right (Spanning 2 rows heights) */}
-                    <div
-                        onClick={() => setSelectedVideo(videos[1].url)}
-                        className="relative hidden md:block md:row-span-2 rounded-2xl overflow-hidden cursor-pointer group border border-white/10"
-                    >
-                        <Image src={videos[1].thumbnail} alt={videos[1].title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
-                        <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors" />
-                        <div className="absolute inset-0 flex items-center justify-center">
-                            <div className="w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/30 group-hover:scale-110 transition-transform">
-                                <FaPlay className="text-white ml-1" size={24} />
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Mobile version of Top Right (shown on small screens) */}
-                    <div
-                        onClick={() => setSelectedVideo(videos[1].url)}
-                        className="relative block md:hidden aspect-video rounded-2xl overflow-hidden cursor-pointer group border border-white/10"
-                    >
-                        <Image src={videos[1].thumbnail} alt={videos[1].title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
-                        <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors" />
-                        <div className="absolute inset-0 flex items-center justify-center">
-                            <div className="w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/30 group-hover:scale-110 transition-transform">
-                                <FaPlay className="text-white ml-1" size={24} />
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* 2. Below Top Left */}
-                    <div
-                        onClick={() => setSelectedVideo(videos[2].url)}
-                        className="relative aspect-video rounded-2xl overflow-hidden cursor-pointer group border border-white/10"
-                    >
-                        <Image src={videos[2].thumbnail} alt={videos[2].title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
-                        <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors" />
-                        <div className="absolute inset-0 flex items-center justify-center">
-                            <div className="w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/30 group-hover:scale-110 transition-transform">
-                                <FaPlay className="text-white ml-1" size={24} />
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* 4. Bottom Full Width */}
-                    <div
-                        onClick={() => setSelectedVideo(videos[3].url)}
-                        className="relative col-span-1 md:col-span-2 aspect-video rounded-2xl overflow-hidden cursor-pointer group border border-white/10"
-                    >
-                        <Image src={videos[3].thumbnail} alt={videos[3].title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
-                        <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors" />
-                        <div className="absolute inset-0 flex items-center justify-center">
-                            <div className="w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/30 group-hover:scale-110 transition-transform">
-                                <FaPlay className="text-white ml-1" size={24} />
-                            </div>
-                        </div>
-                    </div>
+                    <h3 className="text-xl font-bold text-gray-400 mb-2">Videos are currently unavailable</h3>
+                    <p className="text-gray-500 text-sm max-w-md">
+                        We are currently updating our video library to bring you the latest demonstrations of our motion control technology.
+                    </p>
                 </div>
             </div>
 

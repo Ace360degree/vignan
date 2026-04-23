@@ -21,7 +21,7 @@ const page = () => {
             <AdvancedFeaturesSection />
             <GlobalModelComparison />
             <IndustriesSection />
-            {/* <VideoShowcase /> */}
+            <VideoShowcase />
             <ProductAssistanceForm
                 badge="GET IN TOUCH"
                 title={<>Request a <span className="text-cyan-300">Quote</span></>}

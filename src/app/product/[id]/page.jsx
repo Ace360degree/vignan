@@ -48,7 +48,7 @@ export default async function ProductPage({ params }) {
 
             <div id="application"><UseCasesSection product={product} /></div>
             <IndustriesSection />
-            {/* <div id="in-action"><VideoShowcase /></div> */}
+            <div id="in-action"><VideoShowcase /></div>
             <ProductAssistanceForm
                 badge="GET IN TOUCH"
                 title={<>Request a <span className="text-[#82caf9]">Quote</span></>}
