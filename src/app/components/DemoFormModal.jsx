@@ -24,7 +24,7 @@ const DemoFormModal = ({ isOpen, onClose }) => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        
+
         try {
             const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/appointments`, {
                 method: "POST",
@@ -47,7 +47,7 @@ const DemoFormModal = ({ isOpen, onClose }) => {
                     showConfirmButton: false
                 }).then(() => {
                     // Open Calendly in a new tab
-                    window.open("https://calendly.com/shankara-hospital", "_blank");
+                    window.open("https://calendly.com/vignan-electronics", "_blank");
                     onClose();
                 });
             } else {
