@@ -1,6 +1,43 @@
-import React from 'react';
+"use client";
+
+import React, { useState } from 'react';
+import Swal from 'sweetalert2';
 
 const BlogTopicRequest = () => {
+    const [formData, setFormData] = useState({
+        email: "",
+        country: "",
+        privacy: false
+    });
+
+    const handleChange = (e) => {
+        const { name, value, type, checked } = e.target;
+        setFormData(prev => ({
+            ...prev,
+            [name]: type === 'checkbox' ? checked : value
+        }));
+    };
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        console.log("Blog Topic Request Submitted:", formData);
+
+        Swal.fire({
+            title: "Thank You!",
+            text: "You have been subscribed to our newsletter.",
+            icon: "success",
+            background: "#0a1926",
+            color: "#fff",
+            confirmButtonColor: "#8ed3e3"
+        }).then(() => {
+            setFormData({
+                email: "",
+                country: "",
+                privacy: false
+            });
+            e.target.reset();
+        });
+    };
     return (
         <div className="mt-16 p-8 border border-slate-700/50 rounded-2xl bg-[#0a1926] relative overflow-hidden">
             {/* Background Glow */}
@@ -27,9 +64,13 @@ const BlogTopicRequest = () => {
                         Stay tuned about upcoming events, industry news, product launches and more!
                     </p>
 
-                    <form className="space-y-4">
+                    <form onSubmit={handleSubmit} className="space-y-4">
                         <div>
                             <input
+                                required
+                                name="email"
+                                value={formData.email}
+                                onChange={handleChange}
                                 type="email"
                                 placeholder="Enter your business email id"
                                 className="w-full bg-transparent border border-slate-600 rounded-lg px-4 py-3 text-white text-sm placeholder:text-slate-500 focus:outline-none focus:border-[#8ed3e3] transition-colors"
@@ -37,8 +78,11 @@ const BlogTopicRequest = () => {
                         </div>
                         <div className="relative">
                             <select
+                                required
+                                name="country"
+                                value={formData.country}
+                                onChange={handleChange}
                                 className="w-full bg-transparent border border-slate-600 rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#8ed3e3] transition-colors appearance-none cursor-pointer"
-                                defaultValue=""
                             >
                                 <option value="" disabled className="bg-[#02101c]">Select Country</option>
                                 <option value="India" className="bg-[#02101c]">India</option>
@@ -52,11 +96,15 @@ const BlogTopicRequest = () => {
 
                         <div className="flex items-start gap-2 mt-2">
                             <input
+                                required
+                                name="privacy"
+                                checked={formData.privacy}
+                                onChange={handleChange}
                                 type="checkbox"
-                                id="privacy"
+                                id="privacy-blog"
                                 className="mt-1 w-4 h-4 rounded border-slate-600 bg-transparent text-[#8ed3e3] focus:ring-0 focus:ring-offset-0"
                             />
-                            <label htmlFor="privacy" className="text-[10px] text-slate-500 leading-tight cursor-pointer select-none">
+                            <label htmlFor="privacy-blog" className="text-[10px] text-slate-500 leading-tight cursor-pointer select-none">
                                 I have read and agree to this site's Privacy Policy
                             </label>
                         </div>

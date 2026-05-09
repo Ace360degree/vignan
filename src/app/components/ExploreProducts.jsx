@@ -43,16 +43,16 @@ const ExploreProducts = () => {
               className="relative rounded-xl p-5 bg-[#d7b264] text-[#07172c] shadow-md order-1 md:order-4 transition-all duration-300 hover:shadow-xl flex flex-col"
             >
               {/* Electronic Drivers Section */}
-              <div className="pb-2 border-b border-[#07172c]/20">
+              <div className="pb-2 border-b border-[#07172c]/20 flex-1 flex flex-col">
                 <h3 className="text-base md:text-lg font-bold mb-2">
                   Electronic Driver Cards
                 </h3>
-                <p className="text-[12px] leading-relaxed opacity-85 mb-3">
+                <p className="text-[12px] leading-relaxed opacity-85 mb-3 flex-grow">
                   Analogue & digital cards for precise valve control and robust field I/O.
                 </p>
                 <Link
                   href="/electronic-driver-cards"
-                  className="inline-flex items-center gap-1.5 bg-[#0d273f] text-white text-[10px] font-bold px-3 py-1.5 rounded-lg hover:bg-black transition-colors uppercase tracking-wider"
+                  className="inline-flex items-center gap-1.5 bg-[#0d273f] text-white text-[10px] font-bold px-3 py-1.5 rounded-lg hover:bg-black transition-colors uppercase tracking-wider w-fit mt-auto"
                 >
                   View Details
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
@@ -62,16 +62,16 @@ const ExploreProducts = () => {
               </div>
 
               {/* Other Solutions Section */}
-              <div className="pt-2">
+              <div className="pt-2 flex-1 flex flex-col">
                 <h3 className="text-base md:text-lg font-bold mb-2">
                   Other Solutions
                 </h3>
-                <p className="text-[12px] leading-relaxed opacity-85 mb-3">
+                <p className="text-[12px] leading-relaxed opacity-85 mb-3 flex-grow">
                   Custom controllers for packaging and industrial software.
                 </p>
                 <Link
                   href="/other-solutions"
-                  className="inline-flex items-center gap-1.5 bg-[#0d273f] text-white text-[10px] font-bold px-3 py-1.5 rounded-lg hover:bg-black transition-colors uppercase tracking-wider"
+                  className="inline-flex items-center gap-1.5 bg-[#0d273f] text-white text-[10px] font-bold px-3 py-1.5 rounded-lg hover:bg-black transition-colors uppercase tracking-wider w-fit mt-auto"
                 >
                   View Details
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">

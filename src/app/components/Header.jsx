@@ -97,7 +97,7 @@ export default function Header() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setProductsOpen(false)}
-                  className={`block px-5 py-2.5 transition-colors ${isActive(link.href) ? "bg-white/10 text-yellow-400" : "hover:bg-white/5 hover:text-yellow-400"}`}
+                  className={`block px-5 py-2.5 rounded-lg transition-colors ${isActive(link.href) ? "bg-white/10 text-yellow-400" : "hover:bg-white/5 hover:text-yellow-400"}`}
                 >
                   {link.label}
                 </Link>

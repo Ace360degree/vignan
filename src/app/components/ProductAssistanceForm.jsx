@@ -1,6 +1,7 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
+import Swal from "sweetalert2";
 
 const ProductAssistanceForm = ({
     badge = "Get Assistance",
@@ -18,6 +19,49 @@ const ProductAssistanceForm = ({
         "Other"
     ]
 }) => {
+    const [formData, setFormData] = useState({
+        name: "",
+        company: "",
+        phone: "",
+        email: "",
+        machineType: "",
+        controller: "",
+        solution: "",
+        message: ""
+    });
+
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setFormData(prev => ({ ...prev, [name]: value }));
+    };
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        console.log("Product Assistance Form Submitted:", formData);
+
+        Swal.fire({
+            title: 'Thank You!',
+            text: 'Your enquiry has been successfully submitted. Our team will contact you shortly.',
+            icon: 'success',
+            background: '#061629',
+            color: '#fff',
+            confirmButtonColor: '#06b6d4'
+        }).then(() => {
+            // Reset form
+            setFormData({
+                name: "",
+                company: "",
+                phone: "",
+                email: "",
+                machineType: "",
+                controller: "",
+                solution: "",
+                message: ""
+            });
+            e.target.reset();
+        });
+    };
+
     return (
         <section id="request-quote" className="relative w-full py-28 px-6 bg-gradient-to-b from-[#061629] via-[#071d33] to-[#061629] overflow-hidden">
 
@@ -46,24 +90,56 @@ const ProductAssistanceForm = ({
                         {formTitle}
                     </h3>
 
-                    <form className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
 
                         {/* Inputs */}
-                        {["Your Name", "Company", "Phone", "Email"].map((placeholder, i) => (
-                            <input
-                                key={i}
-                                type="text"
-                                placeholder={placeholder}
-                                className="bg-transparent border border-cyan-300/40 rounded-full px-5 py-3 text-sm text-white placeholder:text-gray-400 focus:outline-none focus:border-cyan-300 focus:ring-2 focus:ring-cyan-300/20 transition"
-                            />
-                        ))}
+                        <input
+                            required
+                            name="name"
+                            value={formData.name}
+                            onChange={handleChange}
+                            type="text"
+                            placeholder="Your Name"
+                            className="bg-transparent border border-cyan-300/40 rounded-full px-5 py-3 text-sm text-white placeholder:text-gray-400 focus:outline-none focus:border-cyan-300 focus:ring-2 focus:ring-cyan-300/20 transition"
+                        />
+                        <input
+                            required
+                            name="company"
+                            value={formData.company}
+                            onChange={handleChange}
+                            type="text"
+                            placeholder="Company"
+                            className="bg-transparent border border-cyan-300/40 rounded-full px-5 py-3 text-sm text-white placeholder:text-gray-400 focus:outline-none focus:border-cyan-300 focus:ring-2 focus:ring-cyan-300/20 transition"
+                        />
+                        <input
+                            required
+                            name="phone"
+                            value={formData.phone}
+                            onChange={handleChange}
+                            type="text"
+                            placeholder="Phone"
+                            className="bg-transparent border border-cyan-300/40 rounded-full px-5 py-3 text-sm text-white placeholder:text-gray-400 focus:outline-none focus:border-cyan-300 focus:ring-2 focus:ring-cyan-300/20 transition"
+                        />
+                        <input
+                            required
+                            name="email"
+                            value={formData.email}
+                            onChange={handleChange}
+                            type="email"
+                            placeholder="Email"
+                            className="bg-transparent border border-cyan-300/40 rounded-full px-5 py-3 text-sm text-white placeholder:text-gray-400 focus:outline-none focus:border-cyan-300 focus:ring-2 focus:ring-cyan-300/20 transition"
+                        />
 
                         {/* Machine Type Select */}
                         <div className={`relative ${showControllerSelect ? "md:col-span-1" : "md:col-span-2"}`}>
                             <select
+                                required
+                                name="machineType"
+                                value={formData.machineType}
+                                onChange={handleChange}
                                 className="w-full bg-transparent border border-cyan-300/40 rounded-full px-5 pr-12 py-3 text-sm text-white focus:outline-none focus:border-cyan-300 focus:ring-2 focus:ring-cyan-300/20 transition appearance-none"
                             >
-                                <option className="bg-[#071d33]" value="" disabled selected>{selectPlaceholder}</option>
+                                <option className="bg-[#071d33]" value="" disabled>{selectPlaceholder}</option>
                                 {selectOptions.map((option, i) => (
                                     <option key={i} value={option} className="bg-[#071d33]">{option}</option>
                                 ))}
@@ -79,13 +155,17 @@ const ProductAssistanceForm = ({
                         {showControllerSelect && (
                             <div className="relative md:col-span-1">
                                 <select
+                                    required
+                                    name="controller"
+                                    value={formData.controller}
+                                    onChange={handleChange}
                                     className="w-full bg-transparent border border-cyan-300/40 rounded-full px-5 pr-12 py-3 text-sm text-white focus:outline-none focus:border-cyan-300 focus:ring-2 focus:ring-cyan-300/20 transition appearance-none"
                                 >
-                                    <option className="bg-[#071d33]">Select Controller</option>
-                                    <option className="bg-[#071d33]">Vignan SG101</option>
-                                    <option className="bg-[#071d33]">Vignan SG200</option>
-                                    <option className="bg-[#071d33]">Vignan Elite Series</option>
-                                    <option className="bg-[#071d33]">Other</option>
+                                    <option className="bg-[#071d33]" value="" disabled>Select Controller</option>
+                                    <option className="bg-[#071d33]" value="Vignan SG101">Vignan SG101</option>
+                                    <option className="bg-[#071d33]" value="Vignan SG200">Vignan SG200</option>
+                                    <option className="bg-[#071d33]" value="Vignan Elite Series">Vignan Elite Series</option>
+                                    <option className="bg-[#071d33]" value="Other">Other</option>
                                 </select>
 
                                 {/* Yellow Dropdown Arrow */}
@@ -97,6 +177,10 @@ const ProductAssistanceForm = ({
 
                         {/* Required Solution */}
                         <input
+                            required
+                            name="solution"
+                            value={formData.solution}
+                            onChange={handleChange}
                             type="text"
                             placeholder="Required Solution"
                             className="md:col-span-2 bg-transparent border border-cyan-300/40 rounded-full px-5 py-3 text-sm text-white placeholder:text-gray-400 focus:outline-none focus:border-cyan-300 focus:ring-2 focus:ring-cyan-300/20 transition"
@@ -104,6 +188,10 @@ const ProductAssistanceForm = ({
 
                         {/* Message */}
                         <textarea
+                            required
+                            name="message"
+                            value={formData.message}
+                            onChange={handleChange}
                             rows={4}
                             placeholder="Your Message"
                             className="md:col-span-2 bg-transparent border border-cyan-300/40 rounded-xl px-5 py-4 text-sm text-white placeholder:text-gray-400 focus:outline-none focus:border-cyan-300 focus:ring-2 focus:ring-cyan-300/20 transition resize-none"
@@ -111,7 +199,7 @@ const ProductAssistanceForm = ({
 
                         {/* Button */}
                         <div className="md:col-span-2 mt-4 space-y-4">
-                            <button className="theme-btn w-full py-3 tracking-widest text-sm flex items-center justify-center gap-2">
+                            <button type="submit" className="theme-btn w-full py-3 tracking-widest text-sm flex items-center justify-center gap-2">
                                 {mainBtnText}
                                 {mainBtnText === "Request a demo" && <span className="text-white">🚀</span>}
                             </button>

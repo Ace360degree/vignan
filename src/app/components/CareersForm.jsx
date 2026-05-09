@@ -1,8 +1,44 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
+import Swal from "sweetalert2";
 
 const CareersForm = () => {
+    const [formData, setFormData] = useState({
+        name: "",
+        location: "",
+        phone: "",
+        email: "",
+        designation: ""
+    });
+
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setFormData(prev => ({ ...prev, [name]: value }));
+    };
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        console.log("Careers Form Submitted:", formData);
+
+        Swal.fire({
+            title: "Thank You!",
+            text: "Your application has been received. Our HR team will review it and get back to you.",
+            icon: "success",
+            background: "#061629",
+            color: "#fff",
+            confirmButtonColor: "#06b6d4"
+        }).then(() => {
+            setFormData({
+                name: "",
+                location: "",
+                phone: "",
+                email: "",
+                designation: ""
+            });
+            e.target.reset();
+        });
+    };
     return (
         <section className="relative w-full py-28 px-6 bg-gradient-to-b from-[#061629] via-[#071d33] to-[#061629] overflow-hidden font-outfit">
 
@@ -32,11 +68,15 @@ const CareersForm = () => {
                         LIVE DEMOS • EXHIBITIONS • EVENT MEETINGS • ON-SITE DISCUSSIONS
                     </p>
 
-                    <form className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6">
 
                         {/* Top inputs */}
                         <div className="relative group">
                             <input
+                                required
+                                name="name"
+                                value={formData.name}
+                                onChange={handleChange}
                                 type="text"
                                 placeholder="Your Name"
                                 className="w-full bg-transparent border border-cyan-300/30 rounded-2xl px-6 py-4 text-sm text-white placeholder:text-gray-400 focus:outline-none focus:border-[#8ed3e3] focus:ring-2 focus:ring-[#8ed3e3]/20 transition shadow-[0_0_15px_rgba(142,211,227,0)] focus:shadow-[0_0_15px_rgba(142,211,227,0.2)]"
@@ -44,6 +84,10 @@ const CareersForm = () => {
                         </div>
                         <div className="relative group">
                             <input
+                                required
+                                name="location"
+                                value={formData.location}
+                                onChange={handleChange}
                                 type="text"
                                 placeholder="location"
                                 className="w-full bg-transparent border border-cyan-300/30 rounded-2xl px-6 py-4 text-sm text-white placeholder:text-gray-400 focus:outline-none focus:border-[#8ed3e3] focus:ring-2 focus:ring-[#8ed3e3]/20 transition shadow-[0_0_15px_rgba(142,211,227,0)] focus:shadow-[0_0_15px_rgba(142,211,227,0.2)]"
@@ -52,6 +96,10 @@ const CareersForm = () => {
 
                         <div className="relative group">
                             <input
+                                required
+                                name="phone"
+                                value={formData.phone}
+                                onChange={handleChange}
                                 type="text"
                                 placeholder="Phone"
                                 className="w-full bg-transparent border border-cyan-300/30 rounded-2xl px-6 py-4 text-sm text-white placeholder:text-gray-400 focus:outline-none focus:border-[#8ed3e3] focus:ring-2 focus:ring-[#8ed3e3]/20 transition shadow-[0_0_15px_rgba(142,211,227,0)] focus:shadow-[0_0_15px_rgba(142,211,227,0.2)]"
@@ -59,6 +107,10 @@ const CareersForm = () => {
                         </div>
                         <div className="relative group">
                             <input
+                                required
+                                name="email"
+                                value={formData.email}
+                                onChange={handleChange}
                                 type="email"
                                 placeholder="Email"
                                 className="w-full bg-transparent border border-cyan-300/30 rounded-2xl px-6 py-4 text-sm text-white placeholder:text-gray-400 focus:outline-none focus:border-[#8ed3e3] focus:ring-2 focus:ring-[#8ed3e3]/20 transition shadow-[0_0_15px_rgba(142,211,227,0)] focus:shadow-[0_0_15px_rgba(142,211,227,0.2)]"
@@ -68,6 +120,10 @@ const CareersForm = () => {
                         {/* Full width inputs */}
                         <div className="md:col-span-2 relative group">
                             <input
+                                required
+                                name="designation"
+                                value={formData.designation}
+                                onChange={handleChange}
                                 type="text"
                                 placeholder="Designation"
                                 className="w-full bg-transparent border border-cyan-300/30 rounded-2xl px-6 py-4 text-sm text-white placeholder:text-gray-400 focus:outline-none focus:border-[#8ed3e3] focus:ring-2 focus:ring-[#8ed3e3]/20 transition shadow-[0_0_15px_rgba(142,211,227,0)] focus:shadow-[0_0_15px_rgba(142,211,227,0.2)]"
@@ -91,7 +147,7 @@ const CareersForm = () => {
 
                         {/* Submit Button */}
                         <div className="md:col-span-2 mt-8">
-                            <button className="theme-btn w-full py-4 tracking-[0.2em] text-sm font-bold uppercase">
+                            <button type="submit" className="theme-btn w-full py-4 tracking-[0.2em] text-sm font-bold uppercase">
                                 submit
                             </button>
                         </div>

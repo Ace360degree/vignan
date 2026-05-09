@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { IoClose } from "react-icons/io5";
 import { FaFileDownload } from "react-icons/fa";
+import Swal from "sweetalert2";
 
 const DownloadFormModal = ({ isOpen, onClose, download, onSubmitSuccess }) => {
     const [formData, setFormData] = useState({
@@ -27,8 +28,21 @@ const DownloadFormModal = ({ isOpen, onClose, download, onSubmitSuccess }) => {
         // Here you would typically send data to an API
         console.log("Form submitted for download:", download.name, formData);
 
-        // Temporarily just close and trigger success to open file
-        onSubmitSuccess();
+        // Show SweetAlert
+        Swal.fire({
+            title: 'Thank You!',
+            text: 'Your document is being prepared for download.',
+            icon: 'success',
+            background: '#0a1622',
+            color: '#fff',
+            confirmButtonColor: '#06b6d4',
+            timer: 3000,
+            timerProgressBar: true,
+            showConfirmButton: false
+        }).then(() => {
+            // Trigger success to open file and close modal
+            onSubmitSuccess();
+        });
     };
 
     if (!isOpen) return null;

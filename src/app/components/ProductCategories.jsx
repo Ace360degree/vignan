@@ -79,7 +79,7 @@ export default function ProductCategories() {
               </div>
 
               {/* Icon and Description */}
-              <div className="space-y-4">
+              <div className="space-y-4 flex-grow">
                 {!c.isSimple && c.icon && (
                   <div className="w-12 h-12 rounded-xl bg-black/5 flex items-center justify-center backdrop-blur-sm border border-black/5">
                     <img src={c.icon} alt={`icon-${i}`} className="w-7 h-7 object-contain opacity-80" />
@@ -120,10 +120,10 @@ export default function ProductCategories() {
               <h3 className="font-bold text-[22px] md:text-2xl text-[#07172c] leading-tight font-outfit mb-3">
                 Electronic Driver Cards
               </h3>
-              <p className="text-[#07172c]/80 text-[15px] leading-relaxed font-medium mb-6">
+              <p className="text-[#07172c]/80 text-[15px] leading-relaxed font-medium mb-6 flex-grow">
                 Analogue & digital cards for precise valve control and robust field I/O.
               </p>
-              <Link href="/electronic-driver-cards" className="inline-flex items-center gap-2 bg-[#07172c] text-white px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-widest w-fit hover:bg-[#0a2342] transition-colors group/btn">
+              <Link href="/electronic-driver-cards" className="inline-flex items-center gap-2 bg-[#07172c] text-white px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-widest w-fit hover:bg-[#0a2342] transition-colors group/btn mt-auto">
                 VIEW DETAILS
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="transition-transform group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1">
                   <path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -136,10 +136,10 @@ export default function ProductCategories() {
               <h3 className="font-bold text-[22px] md:text-2xl text-[#07172c] leading-tight font-outfit mb-3">
                 Other Solutions
               </h3>
-              <p className="text-[#07172c]/80 text-[15px] leading-relaxed font-medium mb-6">
+              <p className="text-[#07172c]/80 text-[15px] leading-relaxed font-medium mb-6 flex-grow">
                 Custom controllers for packaging, CNC, and industrial software.
               </p>
-              <Link href="/other-solutions" className="inline-flex items-center gap-2 bg-[#07172c] text-white px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-widest w-fit hover:bg-[#0a2342] transition-colors group/btn">
+              <Link href="/other-solutions" className="inline-flex items-center gap-2 bg-[#07172c] text-white px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-widest w-fit hover:bg-[#0a2342] transition-colors group/btn mt-auto">
                 VIEW DETAILS
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="transition-transform group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1">
                   <path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />

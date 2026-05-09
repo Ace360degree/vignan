@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { IoClose } from "react-icons/io5";
 import { FaEnvelope, FaPhoneAlt, FaPaperPlane, FaUser, FaGlobe, FaAlignLeft } from "react-icons/fa";
+import Swal from "sweetalert2";
 
 const DemoFormModal = ({ isOpen, onClose }) => {
     const [formData, setFormData] = useState({
@@ -34,15 +35,41 @@ const DemoFormModal = ({ isOpen, onClose }) => {
             });
 
             if (response.ok) {
-                // Open Calendly in a new tab
-                window.open("https://calendly.com/shankara-hospital", "_blank");
-                onClose();
+                Swal.fire({
+                    title: "Success!",
+                    text: "Your request has been submitted. Opening scheduling link...",
+                    icon: "success",
+                    background: "#0a1622",
+                    color: "#fff",
+                    confirmButtonColor: "#8ed3e3",
+                    timer: 2000,
+                    timerProgressBar: true,
+                    showConfirmButton: false
+                }).then(() => {
+                    // Open Calendly in a new tab
+                    window.open("https://calendly.com/shankara-hospital", "_blank");
+                    onClose();
+                });
             } else {
-                alert("Submission failed. Please try again.");
+                Swal.fire({
+                    title: "Error!",
+                    text: "Submission failed. Please try again.",
+                    icon: "error",
+                    background: "#0a1622",
+                    color: "#fff",
+                    confirmButtonColor: "#8ed3e3"
+                });
             }
         } catch (error) {
             console.error("Submission error:", error);
-            alert("Network error. Please check your connection.");
+            Swal.fire({
+                title: "Error!",
+                text: "Network error. Please check your connection.",
+                icon: "error",
+                background: "#0a1622",
+                color: "#fff",
+                confirmButtonColor: "#8ed3e3"
+            });
         }
     };
 

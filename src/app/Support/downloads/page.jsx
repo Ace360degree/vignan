@@ -16,6 +16,7 @@ const DownloadCenterPage = () => {
     const [selectedDownload, setSelectedDownload] = useState(null);
     const [selectedSeries, setSelectedSeries] = useState("All Products");
     const [availableSeries, setAvailableSeries] = useState([]);
+    const [isFilterOpen, setIsFilterOpen] = useState(false);
 
     useEffect(() => {
         fetchDownloadsData();
@@ -120,22 +121,42 @@ const DownloadCenterPage = () => {
                     </div>
 
                     {/* Product Filter */}
-                    <div className="relative min-w-[240px] group">
-                        <select
-                            value={selectedSeries}
-                            onChange={(e) => setSelectedSeries(e.target.value)}
-                            className="w-full h-full bg-[#030d16]/50 border border-white/10 rounded-2xl py-5 px-6 outline-none focus:border-cyan-500/50 transition-all text-lg appearance-none cursor-pointer text-white/60 hover:text-white backdrop-blur-xl shadow-2xl focus:ring-1 focus:ring-cyan-500/10"
+                    <div className="relative min-w-[240px] z-20">
+                        <div
+                            onClick={() => setIsFilterOpen(!isFilterOpen)}
+                            className="w-full bg-[#030d16]/50 border border-white/10 rounded-2xl py-5 px-6 outline-none hover:border-cyan-500/50 transition-all text-lg cursor-pointer text-white/60 hover:text-white backdrop-blur-xl shadow-2xl flex items-center justify-between"
                         >
-                            <option value="All Products">All Products</option>
-                            {availableSeries.map(series => (
-                                <option key={series} value={series}>{series}</option>
-                            ))}
-                        </select>
-                        <div className="absolute inset-y-0 right-6 flex items-center pointer-events-none text-white/20 group-hover:text-[#8ed3e3] transition-colors">
-                            <svg className="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" />
+                            <span>{selectedSeries}</span>
+                            <svg className={`w-4 h-4 transition-transform duration-300 ${isFilterOpen ? "rotate-180" : ""}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path>
                             </svg>
                         </div>
+                        
+                        {isFilterOpen && (
+                            <div className="absolute top-full left-0 w-full mt-2 bg-[#0a1622] border border-white/10 rounded-2xl shadow-2xl py-3 z-30 backdrop-blur-xl animate-fade-down animate-duration-200">
+                                <div
+                                    onClick={() => {
+                                        setSelectedSeries("All Products");
+                                        setIsFilterOpen(false);
+                                    }}
+                                    className={`px-6 py-3 cursor-pointer transition-colors ${selectedSeries === "All Products" ? "bg-white/10 text-cyan-400" : "hover:bg-white/5 hover:text-cyan-400"}`}
+                                >
+                                    All Products
+                                </div>
+                                {availableSeries.map(series => (
+                                    <div
+                                        key={series}
+                                        onClick={() => {
+                                            setSelectedSeries(series);
+                                            setIsFilterOpen(false);
+                                        }}
+                                        className={`px-6 py-3 cursor-pointer transition-colors ${selectedSeries === series ? "bg-white/10 text-cyan-400" : "hover:bg-white/5 hover:text-cyan-400"}`}
+                                    >
+                                        {series}
+                                    </div>
+                                ))}
+                            </div>
+                        )}
                     </div>
                 </div>
 
