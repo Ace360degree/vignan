@@ -37,7 +37,7 @@ const DemoFormModal = ({ isOpen, onClose }) => {
             if (response.ok) {
                 Swal.fire({
                     title: "Success!",
-                    text: "Your request has been submitted. Opening scheduling link...",
+                    text: "Your request has been submitted successfully.",
                     icon: "success",
                     background: "#0a1622",
                     color: "#fff",
@@ -46,8 +46,6 @@ const DemoFormModal = ({ isOpen, onClose }) => {
                     timerProgressBar: true,
                     showConfirmButton: false
                 }).then(() => {
-                    // Open Calendly in a new tab
-                    window.open("https://calendly.com/vignan-electronics", "_blank");
                     onClose();
                 });
             } else {
