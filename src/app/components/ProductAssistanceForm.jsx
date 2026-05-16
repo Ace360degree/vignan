@@ -217,17 +217,17 @@ const ProductAssistanceForm = ({
 
                         {/* Button */}
                         <div className="md:col-span-2 mt-4 space-y-4">
-                            <button 
-                                type="submit" 
+                            <button
+                                type="submit"
                                 disabled={isSubmitting}
-                                className={`theme-btn w-full py-3 tracking-widest text-sm flex items-center justify-center gap-2 ${isSubmitting ? 'opacity-50 cursor-not-allowed' : ''}`}
+                                className={`theme-btn w-full py-3 tracking-widest text-sm flex items-center justify-center gap-2 ${isSubmitting ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
                             >
                                 {isSubmitting ? "Submitting..." : mainBtnText}
                                 {mainBtnText === "Request a demo" && !isSubmitting && <span className="text-white">🚀</span>}
                             </button>
 
                             {secondaryBtnText && (
-                                <button className="w-full py-3 border border-cyan-300/40 rounded-full text-xs font-bold tracking-widest text-white uppercase hover:bg-white/5 transition-all">
+                                <button className="w-full py-3 border border-cyan-300/40 rounded-full text-xs font-bold tracking-widest text-white uppercase hover:bg-white/5 transition-all cursor-pointer">
                                     {secondaryBtnText}
                                 </button>
                             )}

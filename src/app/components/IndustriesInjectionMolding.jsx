@@ -76,7 +76,7 @@ const IndustriesInjectionMolding = () => {
                 {/* Right Image */}
                 <div className="relative h-[400px] lg:h-[500px] w-full rounded-3xl overflow-hidden border-2 border-[#8ed3e3]/20 shadow-[0_0_40px_rgba(142,211,227,0.1)] group">
                     <Image
-                        src="/images/product-main/injection-molding.png"
+                        src="/images/retrofit/retrofitapplications/2.png"
                         alt="Injection Molding Automation"
                         fill
                         className="object-cover transition-transform duration-700 group-hover:scale-105"

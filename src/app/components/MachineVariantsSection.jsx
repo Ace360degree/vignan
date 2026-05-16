@@ -71,7 +71,7 @@ export default function MachineVariantsSection() {
                     {variants.map((variant, index) => (
                         <div
                             key={index}
-                            className="group relative rounded-2xl overflow-hidden border-[3px] border-[#8ED3E3]/40 hover:border-[#4ab8d4] transition-all duration-500 hover:-translate-y-2 cursor-pointer"
+                            className="group relative rounded-2xl overflow-hidden border-[3px] border-[#8ED3E3]/40 hover:border-[#4ab8d4] transition-all duration-500 hover:-translate-y-2"
                         >
 
                             {/* Image */}

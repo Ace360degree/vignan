@@ -8,25 +8,25 @@ const applications = [
     {
         title: "Injection Moulding Machines",
         description: "Complete retrofit for all tonnages",
-        image: "/images/retrofit/injection-moulding-machines.png",
+        image: "/images/retrofit/retrofitapplications/2.png",
         icon: <FaIndustry className="text-[#8ed3e3] text-2xl" />,
     },
     {
         title: "Rubber Molding",
         description: "Precision control for rubber molding",
-        image: "/images/product-main/rubber-molding.png",
+        image: "/images/retrofit/retrofitapplications/4.png",
         icon: <FaCogs className="text-[#8ed3e3] text-2xl" />,
     },
     {
         title: "Blow Moulding Lines",
         description: "Process optimization",
-        image: "/images/retrofit/blow-moulding-lines.png",
+        image: "/images/retrofit/retrofitapplications/6.png",
         icon: <FaWind className="text-[#8ed3e3] text-2xl" />,
     },
     {
         title: "Packaging Systems",
         description: "Automated packaging lines",
-        image: "/images/retrofit/packaging-systems.png",
+        image: "/images/retrofit/retrofitapplications/5.png",
         icon: <FaBox className="text-[#8ed3e3] text-2xl" />,
     },
 ];

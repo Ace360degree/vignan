@@ -62,7 +62,7 @@ export default async function BlogsInsights() {
 
         {/* CTA Button */}
         <Link href="/blogs-main">
-          <button className="theme-btn tracking-widest">
+          <button className="theme-btn tracking-widest cursor-pointer">
             READ OUR BLOGS
           </button>
         </Link>

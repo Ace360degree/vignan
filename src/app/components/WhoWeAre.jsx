@@ -60,7 +60,7 @@ const WhoWeAre = () => {
           </div>
 
           <div className="mt-6 flex flex-wrap gap-3 items-center">
-            <Link href="/applications" className="tracking-widest text-xs md:text-sm rounded-full border border-[#F5F0E6] text-[#8ED3E3] px-8 py-3 font-semibold bg-transparent hover:bg-white/5 transition-colors uppercase">
+            <Link href="/applications" className="tracking-widest text-xs md:text-sm rounded-full border border-[#FFF] text-[#FFF] px-8 py-3 font-semibold bg-transparent hover:bg-white hover:text-[#2A1A10] transition-colors uppercase">
               DISCOVER OUR CAPABILITIES
             </Link>
           </div>

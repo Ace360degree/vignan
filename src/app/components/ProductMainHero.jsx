@@ -99,7 +99,7 @@ export default function ProductMainHero() {
 
           {/* Right image */}
           <div className="w-full lg:w-1/2 flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[820px] lg:max-w-[920px] transition-all duration-700 hover:scale-[1.02] cursor-pointer">
+            <div className="relative w-full max-w-[820px] lg:max-w-[920px] transition-all duration-700 hover:scale-[1.02]">
               {/* Neon glow bloom behind image */}
               <div className="absolute inset-0 rounded-2xl bg-[#8ed3e3] opacity-30 blur-[60px] scale-95 pointer-events-none" />
               <div className="absolute inset-0 rounded-2xl bg-[#8ed3e3] opacity-20 blur-[100px] pointer-events-none" />

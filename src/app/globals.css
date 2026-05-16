@@ -37,7 +37,7 @@
 
 @layer components {
   .theme-btn {
-    @apply text-white uppercase font-outfit text-sm px-7 py-2 rounded-full shadow-md hover:opacity-90 hover:scale-105 active:scale-95;
+    @apply inline-flex items-center justify-center text-white uppercase font-outfit text-sm px-7 py-2 rounded-full shadow-md hover:opacity-90 hover:scale-105 active:scale-95;
     background: linear-gradient(90deg, #2974B3 0%, #68ADCE 63%, #97D0DA 82%, #FFB07B 100%);
   }
 }
