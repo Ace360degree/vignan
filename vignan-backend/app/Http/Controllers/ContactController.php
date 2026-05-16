@@ -29,7 +29,8 @@ class ContactController extends Controller
         // Send Emails
         try {
             // To Admin
-            Mail::to(config('mail.from.address'))->send(new AdminNotification($data, 'General Contact Enquiry'));
+            $adminEmail = env('ADMIN_NOTIFICATION_EMAIL', config('mail.from.address'));
+            Mail::to($adminEmail)->send(new AdminNotification($data, 'General Contact Enquiry'));
 
             // To Sender
             Mail::to($data['email'])->send(new SenderAutoResponder($data['name'], 'Contact Enquiry'));
