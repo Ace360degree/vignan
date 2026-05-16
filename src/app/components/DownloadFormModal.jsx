@@ -5,8 +5,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { IoClose } from "react-icons/io5";
 import { FaFileDownload } from "react-icons/fa";
 import Swal from "sweetalert2";
+import { trackDownload } from "@/lib/api";
 
 const DownloadFormModal = ({ isOpen, onClose, download, onSubmitSuccess }) => {
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const [formData, setFormData] = useState({
         name: "",
         email: "",
@@ -23,26 +25,45 @@ const DownloadFormModal = ({ isOpen, onClose, download, onSubmitSuccess }) => {
         }));
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        // Here you would typically send data to an API
-        console.log("Form submitted for download:", download.name, formData);
+        setIsSubmitting(true);
 
-        // Show SweetAlert
-        Swal.fire({
-            title: 'Thank You!',
-            text: 'Your document is being prepared for download.',
-            icon: 'success',
-            background: '#0a1622',
-            color: '#fff',
-            confirmButtonColor: '#06b6d4',
-            timer: 3000,
-            timerProgressBar: true,
-            showConfirmButton: false
-        }).then(() => {
-            // Trigger success to open file and close modal
-            onSubmitSuccess();
-        });
+        try {
+            await trackDownload({
+                ...formData,
+                download_name: download.name
+            });
+
+            // Show SweetAlert
+            Swal.fire({
+                title: 'Thank You!',
+                text: 'Your document is being prepared for download.',
+                icon: 'success',
+                background: '#0a1622',
+                color: '#fff',
+                confirmButtonColor: '#06b6d4',
+                timer: 3000,
+                timerProgressBar: true,
+                showConfirmButton: false
+            }).then(() => {
+                // Trigger success to open file and close modal
+                onSubmitSuccess();
+            });
+        } catch (error) {
+            console.error("Download tracking error:", error);
+            // Even if tracking fails, we might want to let them download, but let's show an error for now
+            Swal.fire({
+                title: 'Error!',
+                text: 'Something went wrong. Please try again.',
+                icon: 'error',
+                background: '#0a1622',
+                color: '#fff',
+                confirmButtonColor: '#06b6d4'
+            });
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     if (!isOpen) return null;
@@ -173,9 +194,10 @@ const DownloadFormModal = ({ isOpen, onClose, download, onSubmitSuccess }) => {
                         {/* Submit Button */}
                         <button
                             type="submit"
-                            className="w-full bg-cyan-500 hover:bg-cyan-400 text-black font-bold py-4 rounded-xl transition-all transform hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2 shadow-[0_8px_30px_rgb(6,182,212,0.3)] mt-2"
+                            disabled={isSubmitting}
+                            className={`w-full bg-cyan-500 hover:bg-cyan-400 text-black font-bold py-4 rounded-xl transition-all transform hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2 shadow-[0_8px_30px_rgb(6,182,212,0.3)] mt-2 ${isSubmitting ? 'opacity-50 cursor-not-allowed' : ''}`}
                         >
-                            Submit <FaFileDownload size={18} />
+                            {isSubmitting ? "PREPARING..." : "Submit"} <FaFileDownload size={18} />
                         </button>
                     </form>
                 </motion.div>

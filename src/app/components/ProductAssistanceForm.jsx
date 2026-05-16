@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Swal from "sweetalert2";
+import { submitProductAssistance } from "@/lib/api";
 
 const ProductAssistanceForm = ({
     badge = "Get Assistance",
@@ -19,6 +20,7 @@ const ProductAssistanceForm = ({
         "Other"
     ]
 }) => {
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const [formData, setFormData] = useState({
         name: "",
         company: "",
@@ -35,31 +37,47 @@ const ProductAssistanceForm = ({
         setFormData(prev => ({ ...prev, [name]: value }));
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        console.log("Product Assistance Form Submitted:", formData);
+        setIsSubmitting(true);
 
-        Swal.fire({
-            title: 'Thank You!',
-            text: 'Your enquiry has been successfully submitted. Our team will contact you shortly.',
-            icon: 'success',
-            background: '#061629',
-            color: '#fff',
-            confirmButtonColor: '#06b6d4'
-        }).then(() => {
-            // Reset form
-            setFormData({
-                name: "",
-                company: "",
-                phone: "",
-                email: "",
-                machineType: "",
-                controller: "",
-                solution: "",
-                message: ""
+        try {
+            await submitProductAssistance(formData);
+
+            Swal.fire({
+                title: 'Thank You!',
+                text: 'Your enquiry has been successfully submitted. Our team will contact you shortly.',
+                icon: 'success',
+                background: '#061629',
+                color: '#fff',
+                confirmButtonColor: '#06b6d4'
+            }).then(() => {
+                // Reset form
+                setFormData({
+                    name: "",
+                    company: "",
+                    phone: "",
+                    email: "",
+                    machineType: "",
+                    controller: "",
+                    solution: "",
+                    message: ""
+                });
+                e.target.reset();
             });
-            e.target.reset();
-        });
+        } catch (error) {
+            console.error("Submission error:", error);
+            Swal.fire({
+                title: 'Error!',
+                text: 'Something went wrong. Please try again later.',
+                icon: 'error',
+                background: '#061629',
+                color: '#fff',
+                confirmButtonColor: '#06b6d4'
+            });
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     return (
@@ -199,9 +217,13 @@ const ProductAssistanceForm = ({
 
                         {/* Button */}
                         <div className="md:col-span-2 mt-4 space-y-4">
-                            <button type="submit" className="theme-btn w-full py-3 tracking-widest text-sm flex items-center justify-center gap-2">
-                                {mainBtnText}
-                                {mainBtnText === "Request a demo" && <span className="text-white">🚀</span>}
+                            <button 
+                                type="submit" 
+                                disabled={isSubmitting}
+                                className={`theme-btn w-full py-3 tracking-widest text-sm flex items-center justify-center gap-2 ${isSubmitting ? 'opacity-50 cursor-not-allowed' : ''}`}
+                            >
+                                {isSubmitting ? "Submitting..." : mainBtnText}
+                                {mainBtnText === "Request a demo" && !isSubmitting && <span className="text-white">🚀</span>}
                             </button>
 
                             {secondaryBtnText && (

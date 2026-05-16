@@ -4,8 +4,10 @@ import React, { useState } from "react";
 import { IoClose } from "react-icons/io5";
 import { FaEnvelope, FaPhoneAlt, FaPaperPlane, FaUser, FaGlobe, FaAlignLeft } from "react-icons/fa";
 import Swal from "sweetalert2";
+import { submitAppointment } from "@/lib/api";
 
 const DemoFormModal = ({ isOpen, onClose }) => {
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const [formData, setFormData] = useState({
         name: "",
         email: "",
@@ -24,50 +26,36 @@ const DemoFormModal = ({ isOpen, onClose }) => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setIsSubmitting(true);
 
         try {
-            const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/appointments`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify(formData),
+            await submitAppointment(formData);
+            
+            Swal.fire({
+                title: "Success!",
+                text: "Your request has been submitted successfully.",
+                icon: "success",
+                background: "#0a1622",
+                color: "#fff",
+                confirmButtonColor: "#8ed3e3",
+                timer: 2000,
+                timerProgressBar: true,
+                showConfirmButton: false
+            }).then(() => {
+                onClose();
             });
-
-            if (response.ok) {
-                Swal.fire({
-                    title: "Success!",
-                    text: "Your request has been submitted successfully.",
-                    icon: "success",
-                    background: "#0a1622",
-                    color: "#fff",
-                    confirmButtonColor: "#8ed3e3",
-                    timer: 2000,
-                    timerProgressBar: true,
-                    showConfirmButton: false
-                }).then(() => {
-                    onClose();
-                });
-            } else {
-                Swal.fire({
-                    title: "Error!",
-                    text: "Submission failed. Please try again.",
-                    icon: "error",
-                    background: "#0a1622",
-                    color: "#fff",
-                    confirmButtonColor: "#8ed3e3"
-                });
-            }
         } catch (error) {
             console.error("Submission error:", error);
             Swal.fire({
                 title: "Error!",
-                text: "Network error. Please check your connection.",
+                text: "Submission failed. Please try again later.",
                 icon: "error",
                 background: "#0a1622",
                 color: "#fff",
                 confirmButtonColor: "#8ed3e3"
             });
+        } finally {
+            setIsSubmitting(false);
         }
     };
 
@@ -188,9 +176,10 @@ const DemoFormModal = ({ isOpen, onClose }) => {
                     {/* Submit Button */}
                     <button
                         type="submit"
-                        className="w-full bg-[#8ed3e3] hover:bg-[#a5e1ef] text-[#021B3A] font-bold py-3.5 rounded-xl transition-all shadow-[0_8px_20px_rgba(142,211,227,0.2)] mt-2 text-xs flex items-center justify-center gap-2"
+                        disabled={isSubmitting}
+                        className={`w-full bg-[#8ed3e3] hover:bg-[#a5e1ef] text-[#021B3A] font-bold py-3.5 rounded-xl transition-all shadow-[0_8px_20px_rgba(142,211,227,0.2)] mt-2 text-xs flex items-center justify-center gap-2 ${isSubmitting ? 'opacity-50 cursor-not-allowed' : ''}`}
                     >
-                        Confirm Appointment <FaPaperPlane size={12} />
+                        {isSubmitting ? "Processing..." : "Confirm Appointment"} <FaPaperPlane size={12} />
                     </button>
                 </form>
             </div>

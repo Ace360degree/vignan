@@ -119,3 +119,57 @@ export async function fetchCareer(id) {
     if (!data) throw new Error(`Failed to fetch career ${id}`);
     return data;
 }
+
+/* ===============================
+   Form Submissions
+================================ */
+
+export async function submitAppointment(data) {
+    const res = await fetch(`${API_BASE}/appointments`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+    });
+    if (!res.ok) throw new Error("Failed to submit appointment request");
+    return res.json();
+}
+
+export async function submitCareerApplication(formData) {
+    // Note: formData should be a FormData object for file uploads
+    const res = await fetch(`${API_BASE}/career-apply`, {
+        method: "POST",
+        body: formData, // Browser sets Content-Type to multipart/form-data automatically
+    });
+    if (!res.ok) throw new Error("Failed to submit career application");
+    return res.json();
+}
+
+export async function submitProductAssistance(data) {
+    const res = await fetch(`${API_BASE}/product-assistance`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+    });
+    if (!res.ok) throw new Error("Failed to submit product assistance request");
+    return res.json();
+}
+
+export async function trackDownload(data) {
+    const res = await fetch(`${API_BASE}/track-download`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+    });
+    if (!res.ok) throw new Error("Failed to track download");
+    return res.json();
+}
+
+export async function subscribeNewsletter(data) {
+    const res = await fetch(`${API_BASE}/newsletter-subscribe`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+    });
+    if (!res.ok) throw new Error("Failed to subscribe to newsletter");
+    return res.json();
+}

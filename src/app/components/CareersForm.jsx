@@ -2,8 +2,10 @@
 
 import React, { useState } from "react";
 import Swal from "sweetalert2";
+import { submitCareerApplication } from "@/lib/api";
 
 const CareersForm = () => {
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const [formData, setFormData] = useState({
         name: "",
         location: "",
@@ -11,33 +13,59 @@ const CareersForm = () => {
         email: "",
         designation: ""
     });
+    const [resume, setResume] = useState(null);
 
     const handleChange = (e) => {
-        const { name, value } = e.target;
-        setFormData(prev => ({ ...prev, [name]: value }));
+        const { name, value, files } = e.target;
+        if (name === 'resume') {
+            setResume(files[0]);
+        } else {
+            setFormData(prev => ({ ...prev, [name]: value }));
+        }
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        console.log("Careers Form Submitted:", formData);
+        setIsSubmitting(true);
 
-        Swal.fire({
-            title: "Thank You!",
-            text: "Your application has been received. Our HR team will review it and get back to you.",
-            icon: "success",
-            background: "#061629",
-            color: "#fff",
-            confirmButtonColor: "#06b6d4"
-        }).then(() => {
-            setFormData({
-                name: "",
-                location: "",
-                phone: "",
-                email: "",
-                designation: ""
+        const data = new FormData();
+        Object.keys(formData).forEach(key => data.append(key, formData[key]));
+        if (resume) data.append('resume', resume);
+
+        try {
+            await submitCareerApplication(data);
+
+            Swal.fire({
+                title: "Thank You!",
+                text: "Your application has been received. Our HR team will review it and get back to you.",
+                icon: "success",
+                background: "#061629",
+                color: "#fff",
+                confirmButtonColor: "#06b6d4"
+            }).then(() => {
+                setFormData({
+                    name: "",
+                    location: "",
+                    phone: "",
+                    email: "",
+                    designation: ""
+                });
+                setResume(null);
+                e.target.reset();
             });
-            e.target.reset();
-        });
+        } catch (error) {
+            console.error("Submission error:", error);
+            Swal.fire({
+                title: "Error!",
+                text: "Something went wrong. Please try again later.",
+                icon: "error",
+                background: "#061629",
+                color: "#fff",
+                confirmButtonColor: "#06b6d4"
+            });
+        } finally {
+            setIsSubmitting(false);
+        }
     };
     return (
         <section className="relative w-full py-28 px-6 bg-gradient-to-b from-[#061629] via-[#071d33] to-[#061629] overflow-hidden font-outfit">
@@ -134,21 +162,28 @@ const CareersForm = () => {
                             <div className="relative flex items-center">
                                 <input
                                     type="text"
-                                    placeholder="Upload Resume"
+                                    placeholder={resume ? resume.name : "Upload Resume"}
                                     readOnly
                                     className="w-full bg-transparent border border-cyan-300/30 rounded-2xl px-6 py-4 text-sm text-white placeholder:text-gray-400 focus:outline-none transition cursor-pointer"
                                 />
                                 <input
                                     type="file"
+                                    name="resume"
+                                    onChange={handleChange}
                                     className="absolute inset-0 opacity-0 cursor-pointer"
+                                    accept=".pdf,.doc,.docx"
                                 />
                             </div>
                         </div>
 
                         {/* Submit Button */}
                         <div className="md:col-span-2 mt-8">
-                            <button type="submit" className="theme-btn w-full py-4 tracking-[0.2em] text-sm font-bold uppercase">
-                                submit
+                            <button 
+                                type="submit" 
+                                disabled={isSubmitting}
+                                className={`theme-btn w-full py-4 tracking-[0.2em] text-sm font-bold uppercase ${isSubmitting ? 'opacity-50 cursor-not-allowed' : ''}`}
+                            >
+                                {isSubmitting ? "Submitting..." : "submit"}
                             </button>
                         </div>
 

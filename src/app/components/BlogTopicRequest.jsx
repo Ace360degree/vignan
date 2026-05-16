@@ -2,8 +2,10 @@
 
 import React, { useState } from 'react';
 import Swal from 'sweetalert2';
+import { subscribeNewsletter } from '@/lib/api';
 
 const BlogTopicRequest = () => {
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const [formData, setFormData] = useState({
         email: "",
         country: "",
@@ -18,25 +20,41 @@ const BlogTopicRequest = () => {
         }));
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        console.log("Blog Topic Request Submitted:", formData);
+        setIsSubmitting(true);
 
-        Swal.fire({
-            title: "Thank You!",
-            text: "You have been subscribed to our newsletter.",
-            icon: "success",
-            background: "#0a1926",
-            color: "#fff",
-            confirmButtonColor: "#8ed3e3"
-        }).then(() => {
-            setFormData({
-                email: "",
-                country: "",
-                privacy: false
+        try {
+            await subscribeNewsletter(formData);
+
+            Swal.fire({
+                title: "Thank You!",
+                text: "You have been subscribed to our newsletter.",
+                icon: "success",
+                background: "#0a1926",
+                color: "#fff",
+                confirmButtonColor: "#8ed3e3"
+            }).then(() => {
+                setFormData({
+                    email: "",
+                    country: "",
+                    privacy: false
+                });
+                e.target.reset();
             });
-            e.target.reset();
-        });
+        } catch (error) {
+            console.error("Subscription error:", error);
+            Swal.fire({
+                title: "Error!",
+                text: "Subscription failed. You might already be subscribed.",
+                icon: "error",
+                background: "#0a1926",
+                color: "#fff",
+                confirmButtonColor: "#8ed3e3"
+            });
+        } finally {
+            setIsSubmitting(false);
+        }
     };
     return (
         <div className="mt-16 p-8 border border-slate-700/50 rounded-2xl bg-[#0a1926] relative overflow-hidden">
@@ -109,8 +127,12 @@ const BlogTopicRequest = () => {
                             </label>
                         </div>
 
-                        <button type="submit" className="w-full mt-2 theme-btn">
-                            Submit
+                        <button 
+                            type="submit" 
+                            disabled={isSubmitting}
+                            className={`w-full mt-2 theme-btn ${isSubmitting ? 'opacity-50 cursor-not-allowed' : ''}`}
+                        >
+                            {isSubmitting ? "Subscribing..." : "Submit"}
                         </button>
                     </form>
                 </div>

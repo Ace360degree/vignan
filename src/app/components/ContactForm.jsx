@@ -2,8 +2,10 @@
 
 import React, { useState } from "react";
 import Swal from "sweetalert2";
+import { sendEnquiry } from "@/lib/api";
 
 export default function ContactForm() {
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -22,29 +24,51 @@ export default function ContactForm() {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Contact Form Submitted:", formData);
+    setIsSubmitting(true);
 
-    Swal.fire({
-      title: "Thank You!",
-      text: "Your message has been received. We will get back to you shortly.",
-      icon: "success",
-      background: "#02101c",
-      color: "#fff",
-      confirmButtonColor: "#8ed3e3"
-    }).then(() => {
-      setFormData({
-        firstName: "",
-        lastName: "",
-        phone: "",
-        email: "",
-        company: "",
-        message: "",
-        privacy: false
+    try {
+      // Merge first and last name for backend 'name' field
+      const submissionData = {
+        ...formData,
+        name: `${formData.firstName} ${formData.lastName}`
+      };
+
+      await sendEnquiry(submissionData);
+
+      Swal.fire({
+        title: "Thank You!",
+        text: "Your message has been received. We will get back to you shortly.",
+        icon: "success",
+        background: "#02101c",
+        color: "#fff",
+        confirmButtonColor: "#8ed3e3"
+      }).then(() => {
+        setFormData({
+          firstName: "",
+          lastName: "",
+          phone: "",
+          email: "",
+          company: "",
+          message: "",
+          privacy: false
+        });
+        e.target.reset();
       });
-      e.target.reset();
-    });
+    } catch (error) {
+      console.error("Submission error:", error);
+      Swal.fire({
+        title: "Error!",
+        text: "Something went wrong. Please try again later.",
+        icon: "error",
+        background: "#02101c",
+        color: "#fff",
+        confirmButtonColor: "#8ed3e3"
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
   return (
     <section
@@ -187,9 +211,10 @@ export default function ContactForm() {
             <div className="pt-4">
               <button
                 type="submit"
-                className="theme-btn w-full md:w-auto px-12 py-4 tracking-[0.2em] text-xs font-bold uppercase transition-all"
+                disabled={isSubmitting}
+                className={`theme-btn w-full md:w-auto px-12 py-4 tracking-[0.2em] text-xs font-bold uppercase transition-all ${isSubmitting ? 'opacity-50 cursor-not-allowed' : ''}`}
               >
-                GET IN TOUCH!
+                {isSubmitting ? "SENDING..." : "GET IN TOUCH!"}
               </button>
             </div>
           </form>

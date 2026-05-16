@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\AdminNotification;
+use App\Mail\SenderAutoResponder;
+use App\Models\ContactSubmission;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 
@@ -18,16 +21,21 @@ class ContactController extends Controller
             'phone'   => 'nullable|string|max:30',
             'company' => 'nullable|string|max:150',
             'message' => 'nullable|string',
-            'product' => 'nullable|string'
         ]);
 
-        Mail::raw(
-            json_encode($data, JSON_PRETTY_PRINT),
-            function ($mail) {
-                $mail->to('sales@yourdomain.com')
-                     ->subject('New Product Enquiry');
-            }
-        );
+        // Save to DB
+        ContactSubmission::create($data);
+
+        // Send Emails
+        try {
+            // To Admin
+            Mail::to(config('mail.from.address'))->send(new AdminNotification($data, 'General Contact Enquiry'));
+
+            // To Sender
+            Mail::to($data['email'])->send(new SenderAutoResponder($data['name'], 'Contact Enquiry'));
+        } catch (\Exception $e) {
+            \Log::error("Contact Mail failed: " . $e->getMessage());
+        }
 
         return response()->json([
             'success' => true,
